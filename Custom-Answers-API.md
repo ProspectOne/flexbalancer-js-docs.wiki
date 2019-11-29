@@ -99,7 +99,7 @@ declare interface IResponse {
      * List should contains only hostnames
      * or only IPs but not mixed.
      */
-    addr: TIp[] | string[];
+    addr: string | string[];
 
     /**
      * Time to live in seconds

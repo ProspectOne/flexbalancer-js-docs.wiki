@@ -6,6 +6,9 @@
     * [Types](#types)
     * [Functions](#functions)
         * [fetchMonitorUptime](#fetchmonitoruptime)
+        * [isMonitorOnline](#ismonitoronline)
+        * [fetchCdnRumUptime](#fetchcdnrumuptime)
+        * [fetchCdnRumPerformance](#fetchcdnrumperformance)
 
 ## Application 
 
@@ -226,7 +229,7 @@ async function onRequest(req: IRequest, res: IResponse) {
 }
 ```
 
-**isMonitorOnline(monitor: TMonitor): boolean**
+**isMonitorOnline(monitor: TMonitor): boolean** <a name="ismonitoronline"></a>
 
 * **monitor** - *(TMonitor)* - User Monitor ID.
 
@@ -244,7 +247,7 @@ async function onRequest(req: IRequest, res: IResponse) {
 }
 ```
 
-**fetchCdnRumUptime(provider: TCDNProvider): number**
+**fetchCdnRumUptime(provider: TCDNProvider): number** <a name="fetchcdnrumuptime"></a>
 
 * **provider** - *(TCDNProvider)* - provider alias, described at `Types` section.
 
@@ -282,7 +285,7 @@ async function onRequest(req: IRequest, res: IResponse) {
 }
 ```
 
-**fetchCdnRumPerformance(provider: TCDNProvider): number**
+**fetchCdnRumPerformance(provider: TCDNProvider): number** <a name="fetchcdnrumperformance"></a>
 
 * **provider** - *(TCDNProvider)* - provider alias, described at `Types` section.
 

@@ -9,7 +9,7 @@ First of all, log in and proceed to `FlexBalancers` page:
 
 ![Alt text](img/create_page_1.png?raw=true "Create Step 1")
 
-Select name for your Balancer, `Custom code` button and press `Next step`:
+Select name for your Balancer, `Custom code` button and press `Next Step`:
 
 ![Alt text](img/create_page_2.png?raw=true "Create Step 2")
 

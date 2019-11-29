@@ -1,6 +1,9 @@
 # Create and manage Custom FlexBalancer Answer
+1. [Create FlexBalancer with Custom Answer](#create-flexbalancer-with-custom-answer)
+2. [Edit FlexBalancer with Custom Answer](#edit-flexbalancer-with-custom-answer)
+3. [Delete FlexBalancer](#delete-flexbalancer)
 
-## Create FlexBalancer with custom answer 
+## Create FlexBalancer with custom answer
 
 First of all, log in and proceed to `FlexBalancers` page:
 

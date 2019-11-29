@@ -175,7 +175,7 @@ Aliases for CDN Providers:
 | jsdelivr-cdn | jsDelivr CDN |
 | stackpath-cdn | StackPath CDN |
 | cdnnet | CDN.NET |
-| quantil | Quantil CDN |
+| cdnetworks| CDNetworks |
 | verizon-edgecast-cdn | Verizon (Edgecast) CDN |
 | azure-cdn | Azure CDN |
 | cachefly | CacheFly |

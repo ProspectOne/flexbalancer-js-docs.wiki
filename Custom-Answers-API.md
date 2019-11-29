@@ -1,6 +1,6 @@
 # FlexBalancer Custom Answers API
 1. [Application](#application)
-    * [onRequest (main function)](#main-function)
+    * [Main function (onRequest)](#main-function)
     * [Interfaces](#interfaces)
 2. [Provided functions](#provided-functions)
     * [Types](#types)

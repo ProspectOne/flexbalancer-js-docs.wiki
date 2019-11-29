@@ -44,7 +44,7 @@ For example, you want to set particular answer for users from `France`.
 
 ```typescript
 async function onRequest(req: IRequest, res: IResponse) {
-    if(req.location.country == 'FR') {
+    if(req.location.country && req.location.country == 'FR') {
         res.addr = 'answer.mysite.fr';
         res.ttl = 25;
 

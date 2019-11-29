@@ -34,7 +34,7 @@ As you can see, we have chosen [TypeScript](https://www.typescriptlang.org/) as 
 
 ### Main Function
 
-*async* **onRequest(request: IRequest, response: IResponse): Promise<IResponse>**
+*async* **onRequest(request: IRequest, response: IResponse): Promise< IResponse >**
 
 * **request** - *(IRequest)* - User request data passed to answer by flexbalancer.
 * **response** - *(IResponse)* - Answer response, that is modified by custom answer logic.
@@ -90,7 +90,7 @@ declare interface IRequest {
     };
 }
 ```
-
+***
 **IResponse**
 
 ```typescript
@@ -121,7 +121,7 @@ Type for IP-address.
 ```typescript
 declare type TIp = string;
 ```
-
+***
 **TCountry**
 
 Enumeration contains countries ISO-codes.
@@ -129,14 +129,14 @@ Enumeration contains countries ISO-codes.
 declare type TCountry = 'DZ' | 'AO' | 'BJ' | 'BW' | 'BF' ...  'PR' | 'GU';
 ```
 See [ISO codes on Wikipedia](http://en.wikipedia.org/wiki/ISO_3166-1_alpha-2#Officially_assigned_code_elements) for the full list.
-
+***
 **TContinent**
 
 ISO codes for continents enumeration.
 ```typescript
 declare type TContinent = 'AF' | 'AS' | 'EU' | 'NA' | 'OC' | 'SA';
 ```
-
+***
 **TState**
 
 ISO codes for the US states.
@@ -144,7 +144,7 @@ ISO codes for the US states.
 declare type TState = 'AL' | 'AK' | 'AZ' | 'AR' | 'CA' ...  'WI' | 'WY';
 ```
 See [US-states ISO codes on Wikipedia](https://en.wikipedia.org/wiki/ISO_3166-2:US#Current_codes) for the full list.
-
+***
 **TCDNProvider**
 
 Type represent list of CDN providers aliases.
@@ -181,7 +181,7 @@ Aliases for CDN Providers:
 | azure-cdn | Azure CDN |
 | cachefly | CacheFly |
 | medianova | Medianova |
-
+***
 **TMonitor**
 
 User monitors ids. Type is generated based on list of your monitors IDs. If you don't have any - it is empty.
@@ -200,7 +200,7 @@ For example, can be
 declare type TMonitor = 307 | 308;
 ```
 If user created monitors that got ids 307 and 308.
-
+***
 **TSubnetMask**
 
 Implement if you need to use subnet parameter.
@@ -208,7 +208,7 @@ Implement if you need to use subnet parameter.
 ```typescript
 declare type TSubnetMask = string;
 ```
-
+***
 **TRUMLocationSelectorState**
 **TRUMLocationSelectorCountry**
 **TRUMLocationSelectorContinent**
@@ -240,7 +240,7 @@ async function onRequest(req: IRequest, res: IResponse) {
 ...
 }
 ```
-
+***
 **isMonitorOnline(monitor: TMonitor): boolean** <a name="ismonitoronline"></a>
 
 * **monitor** - *(TMonitor)* - User Monitor ID.
@@ -258,7 +258,7 @@ async function onRequest(req: IRequest, res: IResponse) {
 ...
 }
 ```
-
+***
 **fetchCdnRumUptime(provider: TCDNProvider): number** <a name="fetchcdnrumuptime"></a>
 
 * **provider** - *(TCDNProvider)* - provider alias, described at `Types` section.
@@ -296,7 +296,7 @@ async function onRequest(req: IRequest, res: IResponse) {
 ...
 }
 ```
-
+***
 **fetchCdnRumPerformance(provider: TCDNProvider): number** <a name="fetchcdnrumperformance"></a>
 
 * **provider** - *(TCDNProvider)* - provider alias, described at `Types` section.
@@ -334,7 +334,7 @@ async function onRequest(req: IRequest, res: IResponse) {
 ...
 }
 ```
-
+***
 *async* **lookupCity(ip: string):Promise<ICityResponse | null>** <a name="lookupcity"></a>
 
 * **ip** - *(string)* - IP to find result for.
@@ -364,7 +364,7 @@ async function onRequest(req: IRequest, res: IResponse) {
 
 Function also accepts additional parameters `target` and `threshold`:
 
-*async* **lookupCity(ip: string, target: number, threshold: number):Promise<boolean>**
+*async* **lookupCity(ip: string, target: number, threshold: number):Promise< boolean >**
 
 * **ip** - *(string)* - IP to find result for.
 * **target** - *(number)* - targeted city geoname id. Can be found at [MaxMind GeoLite2 Databases](https://dev.maxmind.com/geoip/geoip2/geolite2/)
@@ -383,7 +383,7 @@ async function onRequest(req: IRequest, res: IResponse) {
 ...
 }
 ```
-
+***
 *async* **lookupState(ip: string):Promise<IStateResponse | null>** <a name="lookupstate"></a>
 
 * **ip** - *(string)* - IP to find result for.
@@ -414,7 +414,7 @@ async function onRequest(req: IRequest, res: IResponse) {
 
 Function also accepts additional parameters `target` and `threshold`:
 
-*async* **lookupState(ip: string, target: TState, threshold: number):Promise<boolean>**
+*async* **lookupState(ip: string, target: TState, threshold: number):Promise< boolean >**
 
 * **ip** - *(string)* - IP to find result for.
 * **target** - *(TState)* - Country ISO code.
@@ -433,8 +433,8 @@ async function onRequest(req: IRequest, res: IResponse) {
 ...
 }
 ```
-
-*async* **lookupCountry(ip: string):Promise<ICountryResponse>** <a name="lookupcountry"></a>
+***
+*async* **lookupCountry(ip: string):Promise< ICountryResponse >** <a name="lookupcountry"></a>
 
 * **ip** - *(string)* - IP to find result for.
 
@@ -462,7 +462,7 @@ async function onRequest(req: IRequest, res: IResponse) {
 
 Function also accepts additional parameters `target` and `threshold`:
 
-*async* **lookupCountry(ip: string, target: TCountry, threshold: number):Promise<boolean>**
+*async* **lookupCountry(ip: string, target: TCountry, threshold: number):Promise< boolean >**
 
 * **ip** - *(string)* - IP to find result for.
 * **target** - *(TCountry)* - Country ISO code.
@@ -481,8 +481,8 @@ async function onRequest(req: IRequest, res: IResponse) {
 ...
 }
 ```
-
-*async* **lookupContinent(ip: string): Promise<IContinentResponse>** <a name="lookupcontinent"></a>
+***
+*async* **lookupContinent(ip: string): Promise< IContinentResponse >** <a name="lookupcontinent"></a>
 
 * **ip** - *(string)* - IP to find result for.
 
@@ -510,7 +510,7 @@ async function onRequest(req: IRequest, res: IResponse) {
 
 Function also accepts additional parameters `target` and `threshold`:
 
-*async* **lookupContinent(ip: string, target: TContinent, threshold: number): Promise<boolean>**
+*async* **lookupContinent(ip: string, target: TContinent, threshold: number): Promise< boolean >**
 
 * **ip** - *(string)* - IP to find result for.
 * **target** - *(TContinent)* - Continent ISO code.
@@ -529,7 +529,7 @@ async function onRequest(req: IRequest, res: IResponse) {
 ...
 }
 ```
-
+***
 **lookupAsn(ip: string): IAsnResponse** <a name="lookupasn"></a>
 
 * **ip** - *(string)* - IP to find ASN for.
@@ -556,7 +556,7 @@ async function onRequest(req: IRequest, res: IResponse) {
 ...
 }
 ```
-
+***
 **isIpInRange(ip: TIp, startIp: TIp, endIp: TIp): boolean** <a name="isipinrange"></a>
 
 * **ip** - *(TIp)* - Ip to check, `needle`.
@@ -576,7 +576,7 @@ async function onRequest(req: IRequest, res: IResponse) {
 ...
 }
 ```
-
+***
 **isIpInMask(ip: TIp, ipMask: TSubnetMask): boolean** <a name="isipinmask"></a>
 
 * **ip** - *(TIp)* - Ip to check, `needle`.

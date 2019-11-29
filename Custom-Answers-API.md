@@ -9,6 +9,13 @@
         * [isMonitorOnline](#ismonitoronline)
         * [fetchCdnRumUptime](#fetchcdnrumuptime)
         * [fetchCdnRumPerformance](#fetchcdnrumperformance)
+        * [lookupCity](#lookupcity)
+        * [lookupState](#lookupstate)
+        * [lookupCountry](#lookupcountry)
+        * [lookupContinent](#lookupContinent)
+        * [lookupAsn](#lookupasn)
+        * [isIpInRange](#isipinrange)
+        * [isIpInMask](#isipinmask)
 
 ## Application 
 
@@ -323,7 +330,7 @@ async function onRequest(req: IRequest, res: IResponse) {
 }
 ```
 
-*async* **lookupCity(ip: string):Promise<ICityResponse | null>**
+*async* **lookupCity(ip: string):Promise<ICityResponse | null>** <a name="lookupcity"></a>
 
 * **ip** - *(string)* - IP to find result for.
 
@@ -372,7 +379,7 @@ async function onRequest(req: IRequest, res: IResponse) {
 }
 ```
 
-*async* **lookupState(ip: string):Promise<IStateResponse | null>**
+*async* **lookupState(ip: string):Promise<IStateResponse | null>** <a name="lookupstate"></a>
 
 * **ip** - *(string)* - IP to find result for.
 
@@ -422,7 +429,7 @@ async function onRequest(req: IRequest, res: IResponse) {
 }
 ```
 
-*async* **lookupCountry(ip: string):Promise<ICountryResponse>**
+*async* **lookupCountry(ip: string):Promise<ICountryResponse>** <a name="lookupcountry"></a>
 
 * **ip** - *(string)* - IP to find result for.
 
@@ -470,7 +477,7 @@ async function onRequest(req: IRequest, res: IResponse) {
 }
 ```
 
-*async* **lookupContinent(ip: string): Promise<IContinentResponse>**
+*async* **lookupContinent(ip: string): Promise<IContinentResponse>** <a name="lookupcontinent"></a>
 
 * **ip** - *(string)* - IP to find result for.
 
@@ -518,7 +525,7 @@ async function onRequest(req: IRequest, res: IResponse) {
 }
 ```
 
-**lookupAsn(ip: string): IAsnResponse**
+**lookupAsn(ip: string): IAsnResponse** <a name="lookupasn"></a>
 
 * **ip** - *(string)* - IP to find ASN for.
 
@@ -545,7 +552,7 @@ async function onRequest(req: IRequest, res: IResponse) {
 }
 ```
 
-**isIpInRange(ip: TIp, startIp: TIp, endIp: TIp): boolean**
+**isIpInRange(ip: TIp, startIp: TIp, endIp: TIp): boolean** <a name="isipinrange"></a>
 
 * **ip** - *(TIp)* - Ip to check, `needle`.
 * **startIp** - *(TIp)* - `haystack` start.
@@ -565,7 +572,7 @@ async function onRequest(req: IRequest, res: IResponse) {
 }
 ```
 
-**isIpInMask(ip: TIp, ipMask: TSubnetMask): boolean**
+**isIpInMask(ip: TIp, ipMask: TSubnetMask): boolean** <a name="isipinmask"></a>
 
 * **ip** - *(TIp)* - Ip to check, `needle`.
 * **ipMask** - *(TSubnetMask)* - `haystack`.

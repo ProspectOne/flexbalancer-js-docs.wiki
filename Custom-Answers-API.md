@@ -34,7 +34,7 @@ As you can see, we have chosen [TypeScript](https://www.typescriptlang.org/) as 
 
 ### Main Function
 
-*async* **onRequest(request: IRequest, response: IResponse): Promise< IResponse >**
+*async* **onRequest(request: IRequest, response: IResponse): Promise\<IResponse>**
 
 * **request** - *(IRequest)* - User request data passed to answer by flexbalancer.
 * **response** - *(IResponse)* - Answer response, that is modified by custom answer logic.
@@ -176,7 +176,6 @@ Aliases for CDN Providers:
 | stackpath-cdn | StackPath CDN |
 | cdnnet | CDN.NET |
 | quantil | Quantil CDN |
-| azion | Azion |
 | verizon-edgecast-cdn | Verizon (Edgecast) CDN |
 | azure-cdn | Azure CDN |
 | cachefly | CacheFly |
@@ -364,7 +363,7 @@ async function onRequest(req: IRequest, res: IResponse) {
 
 Function also accepts additional parameters `target` and `threshold`:
 
-*async* **lookupCity(ip: string, target: number, threshold: number):Promise< boolean >**
+*async* **lookupCity(ip: string, target: number, threshold: number):Promise\<boolean>**
 
 * **ip** - *(string)* - IP to find result for.
 * **target** - *(number)* - targeted city geoname id. Can be found at [MaxMind GeoLite2 Databases](https://dev.maxmind.com/geoip/geoip2/geolite2/)
@@ -414,7 +413,7 @@ async function onRequest(req: IRequest, res: IResponse) {
 
 Function also accepts additional parameters `target` and `threshold`:
 
-*async* **lookupState(ip: string, target: TState, threshold: number):Promise< boolean >**
+*async* **lookupState(ip: string, target: TState, threshold: number):Promise\<boolean>**
 
 * **ip** - *(string)* - IP to find result for.
 * **target** - *(TState)* - Country ISO code.
@@ -434,7 +433,7 @@ async function onRequest(req: IRequest, res: IResponse) {
 }
 ```
 ***
-*async* **lookupCountry(ip: string):Promise< ICountryResponse >** <a name="lookupcountry"></a>
+*async* **lookupCountry(ip: string):Promise\<ICountryResponse>** <a name="lookupcountry"></a>
 
 * **ip** - *(string)* - IP to find result for.
 
@@ -462,7 +461,7 @@ async function onRequest(req: IRequest, res: IResponse) {
 
 Function also accepts additional parameters `target` and `threshold`:
 
-*async* **lookupCountry(ip: string, target: TCountry, threshold: number):Promise< boolean >**
+*async* **lookupCountry(ip: string, target: TCountry, threshold: number):Promise\<boolean>**
 
 * **ip** - *(string)* - IP to find result for.
 * **target** - *(TCountry)* - Country ISO code.
@@ -482,7 +481,7 @@ async function onRequest(req: IRequest, res: IResponse) {
 }
 ```
 ***
-*async* **lookupContinent(ip: string): Promise< IContinentResponse >** <a name="lookupcontinent"></a>
+*async* **lookupContinent(ip: string): Promise\<IContinentResponse>** <a name="lookupcontinent"></a>
 
 * **ip** - *(string)* - IP to find result for.
 
@@ -510,7 +509,7 @@ async function onRequest(req: IRequest, res: IResponse) {
 
 Function also accepts additional parameters `target` and `threshold`:
 
-*async* **lookupContinent(ip: string, target: TContinent, threshold: number): Promise< boolean >**
+*async* **lookupContinent(ip: string, target: TContinent, threshold: number): Promise\<boolean>**
 
 * **ip** - *(string)* - IP to find result for.
 * **target** - *(TContinent)* - Continent ISO code.

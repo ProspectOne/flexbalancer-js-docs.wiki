@@ -65,23 +65,28 @@ Interfaces implemented by `req` and `res` :
 ```typescript
 declare interface IRequest {
     /**
-     * User ip address
-     **/
+    * User ip address
+    **/
     readonly ip: TIp;
 
     /**
-     * Ip or Hostname of dns which
-     * were requested resolve.
-     **/
+    * Ip or Hostname of dns which
+    * were requested resolve.
+    **/
     readonly dnsAddress: TIp | string;
 
     readonly location: {
-        city: number;
-        country: TCountry;
-        state: TState | null;
-        continent: TContinent;
-        latitude: number;
-        longitude: number;
+        subnet: {
+            minAddress: number;
+            maxAddress: number;
+            asn?: number;
+        };
+        city?: number;
+        country?: TCountry;
+        state?: TState | null;
+        continent?: TContinent;
+        latitude?: number;
+        longitude?: number;
     };
 }
 ```

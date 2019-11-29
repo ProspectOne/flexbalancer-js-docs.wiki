@@ -7,7 +7,7 @@ With Custom Code FlexBalancer feature you are able to write your own javascript 
 # Getting started 
 
 * [Create your PerfOps account](https://panel.perfops.net/register) (if you dont have it yet)
-* [[Create your first Custom Code Balancer|Quick-Start]]
+* [[Create your first Balancer with Custom Answer|Quick-Start]]
 
 # Next steps
 

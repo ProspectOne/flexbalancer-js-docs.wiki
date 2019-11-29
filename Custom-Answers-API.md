@@ -5,7 +5,7 @@
 2. [Provided functions](#provided-functions)
     * [Types](#types)
     * [Functions](#functions)
-           ** [fetchMonitorUptime](#fetchmonitoruptime)
+           - [fetchMonitorUptime](#fetchmonitoruptime)
 
 ## Application 
 

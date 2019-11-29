@@ -1,5 +1,3 @@
-# Create and manage Custom FlexBalancer Answer
-
 ## Create FlexBalancer with custom answer 
 
 First of all, log in and proceed to `FlexBalancers` page:

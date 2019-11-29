@@ -5,6 +5,7 @@
 2. [Provided functions](#provided-functions)
     * [Types](#types)
     * [Functions](#functions)
+           ** [fetchMonitorUptime](#fetchmonitoruptime)
 
 ## Application 
 
@@ -207,7 +208,7 @@ declare type TRUMLocationSelectorContinent = 'continent';
 
 ### Functions
 
-**fetchMonitorUptime(monitor: TMonitor): number**
+**fetchMonitorUptime(monitor: TMonitor): number** <a name="fetchmonitoruptime"></a>
 
 * **monitor** - *(TMonitor)* - User Monitor ID.
 

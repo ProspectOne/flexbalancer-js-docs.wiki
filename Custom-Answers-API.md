@@ -1,4 +1,8 @@
 # FlexBalancer Custom Answers API
+1. [Application](#application)
+    * [Functions](#functions)
+    * [Interfaces](#interfaces)
+2. [Provided functions](#provided-functions)
 
 ## Application 
 

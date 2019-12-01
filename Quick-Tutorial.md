@@ -164,21 +164,21 @@ Then, let's cycle through our country object and if user country matches any of 
 
 ```typescript
 async function onRequest(req: IRequest, res: IResponse) {
-    res.addr = 'answer.otherranges.net';
-    res.ttl = 15;
+    res.addr = 'answer.otherranges.net'; // Set default addr
+    res.ttl = 15; // And default TTL
 
-    if (!req.location.country) {
-        return res;
+    if (!req.location.country) { // If no country at request
+        return res; // Use default answer
     }
     
     for (let country of countries) {
-        if(req.location.country == country.iso) {
-            res.addr = country.answer;
+        if(req.location.country == country.iso) { // If user country matches one of our countries
+            res.addr = country.answer; // Set addr and ttl to response
             res.ttl = country.ttl;
         }
     }
 
-    return res;
+    return res; // Return new res, or default if no country matches
 }
 ```
 

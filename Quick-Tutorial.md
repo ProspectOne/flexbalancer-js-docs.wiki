@@ -13,7 +13,7 @@ Our types, interfaces and functions are described here: [[Custom-Answers-API|Cus
 
 ## Check if user ip is at specific range. <a name="specificrange"></a>
 
-First of all let's create the simpliest answer. It will check user ip and if it is at specific range - return `answer.formyiprange.net` with TTL 10. If it does not - return `answer.otherranges.net` with TTL 15.
+Now, let's create the simpliest answer. It will check user ip and if it is at specific range - return `answer.formyiprange.net` with TTL 10. If it does not - return `answer.otherranges.net` with TTL 15.
 
 We have user IP at our IRequest interface:
 

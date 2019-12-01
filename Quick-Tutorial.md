@@ -140,7 +140,7 @@ Let's set default response first:
 
 ```typescript
 async function onRequest(req: IRequest, res: IResponse) {
-    res.addr = 'answer.otherranges.net';
+    res.addr = 'answer.othercountries.net';
     res.ttl = 15;
     ...
 }
@@ -150,7 +150,7 @@ And check & process the case when `country` does not have any value at `req`, so
 
 ```typescript
 async function onRequest(req: IRequest, res: IResponse) {
-    res.addr = 'answer.otherranges.net';
+    res.addr = 'answer.othercountries.net';
     res.ttl = 15;
 
     if (!req.location.country) {
@@ -164,7 +164,7 @@ Then, let's cycle through our country object and if user country matches any of 
 
 ```typescript
 async function onRequest(req: IRequest, res: IResponse) {
-    res.addr = 'answer.otherranges.net'; // Set default addr
+    res.addr = 'answer.othercountries.net'; // Set default addr
     res.ttl = 15; // And default TTL
 
     if (!req.location.country) { // If no country at request
@@ -172,7 +172,7 @@ async function onRequest(req: IRequest, res: IResponse) {
     }
     
     for (let country of countries) {
-        if(req.location.country == country.iso) { // If user country matches one of our countries
+        if(req.location.country == country.iso) { // If user country matches one of ours
             res.addr = country.answer; // Set addr and ttl to response
             res.ttl = country.ttl;
         }
@@ -184,3 +184,29 @@ async function onRequest(req: IRequest, res: IResponse) {
 
 That's it!
 
+So, now, when I dig my balancer with IP from France - I get:
+
+```
+;; ANSWER SECTION:
+testcustom.0b62ec.flexbalancer.net. 10 IN CNAME fr.myanswers.net.
+```
+
+with the US IP:
+
+```
+;; ANSWER SECTION:
+testcustom.0b62ec.flexbalancer.net. 12 IN CNAME us.myanswers.net.
+```
+with IP from Ukraine:
+```
+;; ANSWER SECTION:
+testcustom.0b62ec.flexbalancer.net. 11 IN CNAME ua.myanswers.net.
+```
+
+And if I use Australian IP I get default answer:
+```
+;; ANSWER SECTION:
+testcustom.0b62ec.flexbalancer.net. 15 IN CNAME answer.othercountries.net.
+```
+
+Works great!

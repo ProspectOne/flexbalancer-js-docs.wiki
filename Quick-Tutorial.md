@@ -300,7 +300,102 @@ async function onRequest(req: IRequest, res: IResponse) {
     };
 }
 ```
-We are done, here it is:
+We are done, here is our script :
+```typescript
+const configuration = {
+    providers: [
+        {
+            name: 'us1', // candidate name
+            cname: 'usone.myanswers.com', // cname to pick for 'addr'
+        },
+        {
+            name: 'us2',
+            cname: 'ustwo.myanswers.com',
+        },
+        {
+            name: 'fr1',
+            cname: 'frone.myanswers.com',
+        },
+        {
+            name: 'fr2',
+            cname: 'frtwo.myanswers.com'
+        },
+        {
+            name: 'ua1',
+            cname: 'uaone.myanswers.com'
+        },
+        {
+            name: 'ua2',
+            cname: 'uatwo.myanswers.com'
+        }
+    ],
+    countriesAnswersSets: { // lists of candidates-answers per country 
+        'FR': ['fr1', 'fr2'],
+        'US': ['us1', 'us2'],
+        'UA': ['ua1', 'ua2']
+    },
+    defaultTtl: 20, // we'll use one TTL
+};
 
+/**
+ * Pick random item from array of items
+ */
+const getRandomElement = <T>(items: T[]): T => {
+    return items[Math.floor(Math.random() * items.length)];
+};
 
+async function onRequest(req: IRequest, res: IResponse) {
+    const {countriesAnswersSets, providers, defaultTtl} = configuration; // Parse config
+    
+    let requestCountry = req.location.country as TCountry; // Get user country
+    
+    // Check if user country was detected and we have it at our list
+    if (requestCountry && countriesAnswersSets[requestCountry]) {
+        // Choose our candidate addrs and those also are proper candidates
+        let geoFilteredCandidates = providers.filter(
+            (provider) => countriesAnswersSets[requestCountry].includes(provider.name)
+        );
+        // If we get proper candidates list for particullar country- let's select one of them randomly
+        if (geoFilteredCandidates.length) {
+            return {
+                addr: getRandomElement(geoFilteredCandidates).cname,
+                ttl: defaultTtl
+            }
+        }
+    }
+    return {
+        addr: 'answer.othercountries.net',
+        ttl: defaultTtl
+    };
+}
+```
+So, now if I dig my balancer with French IP I randomly get either:
+```
+;; ANSWER SECTION:
+testcustom.0b62ec.flexbalancer.net. 20 IN CNAME frtwo.myanswers.com.
+```
+or
+```
+;; ANSWER SECTION:
+testcustom.0b62ec.flexbalancer.net. 20 IN CNAME frone.myanswers.com.
+```
+For the US:
+```
+;; ANSWER SECTION:
+testcustom.0b62ec.flexbalancer.net. 20 IN CNAME usone.myanswers.com.
+```
+```
+;; ANSWER SECTION:
+testcustom.0b62ec.flexbalancer.net. 20 IN CNAME ustwo.myanswers.com.
+```
+And for Ukraine those are:
+```
+;; ANSWER SECTION:
+testcustom.0b62ec.flexbalancer.net. 20 IN CNAME uatwo.myanswers.com.
+```
+```
+;; ANSWER SECTION:
+testcustom.0b62ec.flexbalancer.net. 20 IN CNAME uaone.myanswers.com.
+```
+Congratulations! Everything works fine!
  

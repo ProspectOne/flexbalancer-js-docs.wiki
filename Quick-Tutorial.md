@@ -29,4 +29,53 @@ const ipFrom = '134.249.200.0';
 const ipTo = '134.249.250.0';
 ```
 
-My current ip is at that range, so it should be processed by custom answer.    
+My current ip is at that range, so it should be processed by custom answer.
+
+So let's edit our 'onRequest' logic. We will use our predefined **isIpInRange(ip: TIp, startIp: TIp, endIp: TIp):boolean** function: 
+
+```typescript
+async function onRequest(req: IRequest, res: IResponse) {
+    if (isIpInRange(req.ip, ipFrom, ipTo) === true) {
+        res.addr = 'answer.formyiprange.net';
+        res.ttl = 10;
+
+        return res;
+    }
+}
+```
+
+And if IP is not at that range:
+
+```typescript
+    ...
+    }
+    res.addr = 'answer.otherranges.net';
+    res.ttl = 15;
+
+    return res;
+}
+``` 
+
+So finally, our answer looks like:
+
+```typescript
+const ipFrom = '134.249.200.0';
+const ipTo = '134.249.250.0';
+
+async function onRequest(req: IRequest, res: IResponse) {
+    if (isIpInRange(req.ip, ipFrom, ipTo) === true) {
+        res.addr = 'answer.formyiprange.net';
+        res.ttl = 10;
+
+        return res;
+    }
+    res.addr = 'answer.otherranges.net';
+    res.ttl = 15;
+
+    return res;
+}
+
+Now press `Test and Publish` Button. This **is important** otherwise nothing will work.
+
+
+``` 

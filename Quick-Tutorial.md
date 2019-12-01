@@ -74,8 +74,20 @@ async function onRequest(req: IRequest, res: IResponse) {
 
     return res;
 }
+```
 
 Now press `Test and Publish` Button. This **is important** otherwise nothing will work.
 
+And now when I dig my balancer from my IP address, I get:
+```
+;; ANSWER SECTION:
+testcustom.0b62ec.flexbalancer.net. 10 IN CNAME answer.formyiprange.net.
+```
 
-``` 
+and if I am using another IP that does not fit predefined range I get
+```
+;; ANSWER SECTION:
+testcustom.0b62ec.flexbalancer.net. 15 IN CNAME answer.otherranges.net.
+```
+
+Pretty simple, isn't it?

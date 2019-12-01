@@ -205,3 +205,102 @@ And if I use Australian IP I get default answer:
 testcustom.0b62ec.flexbalancer.net. 15 IN CNAME answer.othercountries.net.
 ```
 Works great!
+
+## Countries based answers with random selection
+
+Now, let's create more complicated answer. This will be modified and simplified (with Monitors removed) version of one of our sample scripts (also available at our repository).
+
+The goal is to have two possible answers (casndidates) for each country from our list and randomly select one of them if user country matches with our list countries (France, the US or Ukraine).
+
+Let's create configuration for countries:
+```typescript
+const configuration = {
+    providers: [
+        {
+            name: 'us1', // candidate name
+            cname: 'usone.myanswers.com', // cname to pick for 'addr'
+        },
+        {
+            name: 'us2',
+            cname: 'ustwo.myanswers.com',
+        },
+        {
+            name: 'fr1',
+            cname: 'frone.myanswers.com',
+        },
+        {
+            name: 'fr2',
+            cname: 'frtwo.myanswers.com'
+        },
+        {
+            name: 'ua1',
+            cname: 'uaone.myanswers.com'
+        },
+        {
+            name: 'ua2',
+            cname: 'uatwo.myanswers.com'
+        }
+    ],
+    countriesAnswersSets: { // lists of candidates-answers per country 
+        'FR': ['fr1', 'fr2'],
+        'US': ['us1', 'us2'],
+        'UA': ['ua1', 'ua2']
+    },
+    defaultTtl: 20, // we'll use one TTL
+};
+```
+
+So, answer, for example, for France should be randomly picked one from `frone.myanswers.com` and `frtwo.myanswers.com`.
+Let's create function for random selection:
+```typescript
+/**
+ * Pick random item from array of items
+ */
+const getRandomElement = <T>(items: T[]): T => {
+    return items[Math.floor(Math.random() * items.length)];
+};
+```
+Now it is **onRequest** time! First of all let's parse our configuration and determine user country:
+```typescript
+async function onRequest(req: IRequest, res: IResponse) {
+    const {countriesAnswersSets, providers, defaultTtl} = configuration; // Parse config
+    
+    let requestCountry = req.location.country as TCountry; // Get user country
+    ...
+}
+```
+Now, let's find if user country matches any of those at our list:
+```typescript
+async function onRequest(req: IRequest, res: IResponse) {
+    ...
+    // Check if user country was detected and we have it at our list
+    if (requestCountry && countriesAnswersSets[requestCountry]) {
+        // Choose our candidate addrs and those also are proper candidates
+        let geoFilteredCandidates = providers.filter(
+            (provider) => countriesAnswersSets[requestCountry].includes(provider.name)
+        );
+        // If we get proper candidates list for particullar country- let's select one of them randomly
+        if (geoFilteredCandidates.length) {
+            return {
+                addr: getRandomElement(geoFilteredCandidates).cname,
+                ttl: defaultTtl
+            }
+        }
+    }
+    ...
+}
+``` 
+And if we have user with country not listed at our configuration - we should return default answer:
+```typescript
+async function onRequest(req: IRequest, res: IResponse) {
+    ...
+    return {
+        addr: 'answer.othercountries.net',
+        ttl: defaultTtl
+    };
+}
+```
+We are done, here it is:
+
+
+ 

@@ -185,14 +185,11 @@ async function onRequest(req: IRequest, res: IResponse) {
 That's it!
 
 So, now, when I dig my balancer with IP from France - I get:
-
 ```
 ;; ANSWER SECTION:
 testcustom.0b62ec.flexbalancer.net. 10 IN CNAME fr.myanswers.net.
 ```
-
 with the US IP:
-
 ```
 ;; ANSWER SECTION:
 testcustom.0b62ec.flexbalancer.net. 12 IN CNAME us.myanswers.net.
@@ -202,11 +199,9 @@ with IP from Ukraine:
 ;; ANSWER SECTION:
 testcustom.0b62ec.flexbalancer.net. 11 IN CNAME ua.myanswers.net.
 ```
-
 And if I use Australian IP I get default answer:
 ```
 ;; ANSWER SECTION:
 testcustom.0b62ec.flexbalancer.net. 15 IN CNAME answer.othercountries.net.
 ```
-
 Works great!

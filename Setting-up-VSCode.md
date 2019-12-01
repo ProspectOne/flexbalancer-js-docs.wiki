@@ -1,0 +1,19 @@
+#Setting up Visual Studio Code
+
+In some circumstances you may want to use 3rd part IDE such as Microsoft Visual Studio Code for your scripts creation. The thing is that you will need all type definitions to have hints and autocompletions working.
+
+We presume that you already have VSCode, Node.js and npm, so you need to complete just couple of steps listed below:
+1. Install TypeScript if you don't have it installed yet:
+```
+npm install -g typescript
+```
+2. Create your workspace at VSCode and create empty file `definitions.d.ts`:
+
+3. Log in to `PerfOps panel` and proceed to FlexBalancers page. You need to find out your personal publicId. It can be seen when you create new flexbalancer.
+Just write it down.
+
+4. Open https://panel.perfops.net/users/YOUR_PUBLIC_ID/flexbalancers/custom/definitions.d.ts page, in my case it is `https://panel.perfops.net/users/0b62ec/flexbalancers/custom/definitions.d.ts`    
+
+5. You will see list of your personal definitions. Select them all (Ctrl+A), Copy(Ctrl+C) and Paste all that lines to that `definitions.d.ts` file that you have createt at your workspace. Save the file.
+
+Now all hints related to types and functions are enabled, you can start writing your code!  

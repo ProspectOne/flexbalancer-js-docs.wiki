@@ -20,7 +20,7 @@ We have user IP at our IRequest interface:
     ...
 ```
 
-So log in, proceed to FlexBalancers page, add new FlexBalancer with Custom answer, set fallback (I just made it as `fallback.mydomain.com` with TTL 10) and you will be redirected to Editing page. Flex creations and management is described at our 'Quick Start` Document - you may want to take a look at that:  
+So log in, proceed to FlexBalancers page, add new FlexBalancer with Custom answer, set fallback (I just made it as `fallback.mydomain.com` with TTL 10) and you will be redirected to Editing page. Flex creations and management is described at our 'Quick Start` Document - you may want to take a look at that: [[Quick Start|Quick-Start]] 
 
 Let's set up IP ranges for specific answer:
 

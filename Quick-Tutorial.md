@@ -398,4 +398,8 @@ testcustom.0b62ec.flexbalancer.net. 20 IN CNAME uatwo.myanswers.com.
 testcustom.0b62ec.flexbalancer.net. 20 IN CNAME uaone.myanswers.com.
 ```
 Congratulations! Everything works fine!
+
+As we have mentioned - the last script was simplified version of one of our sample scripts, that are available at our repository. Feel free to investigate!
+
+## Good Luck!!!
  

@@ -48,6 +48,6 @@ declare interface IResponse {
 
 declare function onRequest(request: IRequest, response: IResponse): Promise<IResponse>;
 ```
- Select them all (Ctrl+A), Copy(Ctrl+C) and Paste all that lines to that `definitions.d.ts` file that you have createt at your workspace. Save the file.
+ Select them all, Copy and Paste all that lines to that `definitions.d.ts` file that you have created at your workspace. Save the file.
 
 Now all hints related to types and functions are enabled, you can start writing your code!  

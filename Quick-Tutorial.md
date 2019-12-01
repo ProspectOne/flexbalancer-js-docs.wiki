@@ -1,8 +1,8 @@
 # Writing code of your Custom FlexBalancer Answer.
 
-    * [Check if user ip is at specific range.](#specificrange)
-    * [Different answers for different countries.](#diffcountries)
-    * [Countries based answers with random selection.](#countrieswithrandom)
+* [Check if user ip is at specific range.](#specificrange)
+* [Different answers for different countries.](#diffcountries)
+* [Countries based answers with random selection.](#countrieswithrandom)
 
 First of all - let's take a look at our 'main' asynchronous function `onRequest`. It has two params: `req` (Request) and `res` Response). 
 

@@ -92,3 +92,95 @@ testcustom.0b62ec.flexbalancer.net. 15 IN CNAME answer.otherranges.net.
 
 Pretty simple, isn't it?
 
+Let's take a look at a little bit more complicated case.
+
+## Different answers for different countries.
+
+Imagine that you have three different addresses for the US, France and Ukraine. Those are 'us.myanswers.net', 'fr.myanswers.net' and 'ua.myanswers.net'. And you want to use country-based answer depending on location user came from.
+
+Our request already can handle user locations:
+
+```typescript
+readonly location: {
+    ...
+    country?: TCountry;
+    ...
+};
+```
+
+And TCountry is the list of countries ISO-codes (can be found at [ISO codes on Wikipedia](http://en.wikipedia.org/wiki/ISO_3166-1_alpha-2#Officially_assigned_code_elements)).
+
+```typescript
+declare type TCountry = 'DZ' | 'AO' | 'BJ' | 'BW' | 'BF' ...  'PR' | 'GU';
+```
+
+First of all, let's create array of country objects
+
+```typescript
+const countries = [
+    {
+        iso: 'FR',
+        answer: 'fr.myanswers.net',
+        ttl: 10
+    },
+    {
+        iso: 'UA',
+        answer: 'ua.myanswers.net',
+        ttl: 11
+    },
+    {
+        iso: 'US',
+        answer: 'us.myanswers.net',
+        ttl: 12
+    }
+];
+```
+
+Let's set default response first:
+
+```typescript
+async function onRequest(req: IRequest, res: IResponse) {
+    res.addr = 'answer.otherranges.net';
+    res.ttl = 15;
+    ...
+}
+```
+
+And check & process the case when `country` does not have any value at `req`, so we will just return default response:
+
+```typescript
+async function onRequest(req: IRequest, res: IResponse) {
+    res.addr = 'answer.otherranges.net';
+    res.ttl = 15;
+
+    if (!req.location.country) {
+        return res;
+    }
+    ...
+}
+```
+
+Then, let's cycle through our country object and if user country matches any of 'our' countries - set appropriate answer.
+
+```typescript
+async function onRequest(req: IRequest, res: IResponse) {
+    res.addr = 'answer.otherranges.net';
+    res.ttl = 15;
+
+    if (!req.location.country) {
+        return res;
+    }
+    
+    for (let country of countries) {
+        if(req.location.country == country.iso) {
+            res.addr = country.answer;
+            res.ttl = country.ttl;
+        }
+    }
+
+    return res;
+}
+```
+
+That's it!
+

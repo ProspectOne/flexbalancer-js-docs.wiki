@@ -13,5 +13,6 @@ With Custom Code FlexBalancer feature you are able to write your own javascript 
 # Next steps
 
 * [[Use all benefits of Custom Answers API|Custom-Answers-API]]
+* [[Set up VSCode|Setting-up-VSCode]]
 
 

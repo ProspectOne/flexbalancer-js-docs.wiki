@@ -9,8 +9,12 @@ npm install -g typescript
 ```
 2. Create your workspace at VSCode and create empty file `definitions.d.ts`:
 
+![Alt text](img/vsc_setup_1.png?raw=true "Setup Step 1")
+
 3. Log in to `PerfOps panel` and proceed to FlexBalancers page. You need to find out your personal publicId. It can be seen when you create new flexbalancer.
 Just write it down.
+
+![Alt text](img/vsc_setup_2.png?raw=true "Setup Step 2")
 
 4. Open https://panel.perfops.net/users/YOUR_PUBLIC_ID/flexbalancers/custom/definitions.d.ts page, in my case it is `https://panel.perfops.net/users/0b62ec/flexbalancers/custom/definitions.d.ts`    
 
@@ -53,5 +57,11 @@ declare interface IResponse {
 declare function onRequest(request: IRequest, response: IResponse): Promise<IResponse>;
 ```
  Select them all, Copy and Paste all that lines to that `definitions.d.ts` file that you have created at your workspace. Save the file.
+ 
+ ![Alt text](img/vsc_setup_3.png?raw=true "Setup Step 3")
 
 Now all hints related to types and functions are enabled, you can start writing your code!  
+
+![Alt text](img/vsc_setup_4.png?raw=true "Setup Step 4")
+![Alt text](img/vsc_setup_5.png?raw=true "Setup Step 5")
+![Alt text](img/vsc_setup_6.png?raw=true "Setup Step 6")

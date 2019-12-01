@@ -29,7 +29,7 @@ const ipFrom = '134.249.200.0';
 const ipTo = '134.249.250.0';
 ```
 
-My current ip is at that range, so it should be processed by custom answer.
+Let's presume that our current ip is at that range, so it should be processed by custom answer.
 
 So let's edit our 'onRequest' logic. We will use our predefined **isIpInRange(ip: TIp, startIp: TIp, endIp: TIp):boolean** function: 
 
@@ -78,7 +78,7 @@ async function onRequest(req: IRequest, res: IResponse) {
 
 Now press `Test and Publish` Button. This **is important** otherwise nothing will work.
 
-And now when I dig my balancer from my IP address, I get:
+And now when I dig my balancer with IP address inside that range, I get:
 ```
 ;; ANSWER SECTION:
 testcustom.0b62ec.flexbalancer.net. 10 IN CNAME answer.formyiprange.net.
@@ -91,3 +91,4 @@ testcustom.0b62ec.flexbalancer.net. 15 IN CNAME answer.otherranges.net.
 ```
 
 Pretty simple, isn't it?
+

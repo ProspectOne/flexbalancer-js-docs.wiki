@@ -6,19 +6,27 @@ First of all - let's take a look at our 'main' asynchronous function `onRequest`
 * **req** (Request) - provides you with all available information regarding requesting user.
 * **res** (Response) - helps you to form specific answer.
 
+Our types, interfaces and functions are described here:  
+
 ## Check if user ip is at specific range.
 
 First of all let's create the simpliest answer. It will check user ip and if it is at specific range - return `answer.formyiprange.net` with TTL 10. If it does not - return `answer.otherranges.net` with TTL 15.
 
-We have user IP at our IRequest interface
+We have user IP at our IRequest interface:
 
 ```typescript
+    ...
     readonly ip: TIp;
     ...
-    city?: number;
-    country?: TCountry;
-    state?: TState | null;
-    continent?: TContinent;
-    latitude?: number;
-    longitude?: number;
-```    
+```
+
+So log in, proceed to FlexBalancers page, add new FlexBalancer with Custom answer, set fallback (I just made it as `fallback.mydomain.com` with TTL 10) and you will be redirected to Editing page. Flex creations and management is described at our 'Quick Start` Document - you may want to take a look at that:  
+
+Let's set up IP ranges for specific answer:
+
+```typescript
+const ipFrom = '134.249.200.0';
+const ipTo = '134.249.250.0';
+```
+
+My current ip is at that range, so it should be processed by custom answer.    

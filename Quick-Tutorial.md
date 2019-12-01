@@ -1,7 +1,5 @@
 # Writing code of your Custom FlexBalancer Answer.
-## From simple to complicated. <a name="main"></a>
 
-1. [From simple to complicated](#mail)
     * [Check if user ip is at specific range.](#specificrange)
     * [Different answers for different countries.](#diffcountries)
     * [Countries based answers with random selection.](#countrieswithrandom)

@@ -1,4 +1,4 @@
-#Setting up Visual Studio Code
+# Setting up Visual Studio Code
 
 In some circumstances you may want to use 3rd part IDE such as Microsoft Visual Studio Code for your scripts creation. The thing is that you will need all type definitions to have hints and autocompletions working.
 

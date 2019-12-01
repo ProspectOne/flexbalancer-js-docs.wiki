@@ -32,7 +32,11 @@ declare interface ICountryResponse {
     readonly isoCode: TCountry;
     readonly geonameId: number;
 }
+
+
 ...
+
+
 declare interface IResponse {
     /**
      * List should contains only hostnames

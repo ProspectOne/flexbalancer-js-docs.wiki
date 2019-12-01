@@ -14,6 +14,40 @@ Just write it down.
 
 4. Open https://panel.perfops.net/users/YOUR_PUBLIC_ID/flexbalancers/custom/definitions.d.ts page, in my case it is `https://panel.perfops.net/users/0b62ec/flexbalancers/custom/definitions.d.ts`    
 
-5. You will see list of your personal definitions. Select them all (Ctrl+A), Copy(Ctrl+C) and Paste all that lines to that `definitions.d.ts` file that you have createt at your workspace. Save the file.
+5. You will see list of your personal definitions:
+```typescript
+declare interface ICityResponse {
+    readonly name: string;
+    readonly geonameId: number;
+}
+
+declare interface IStateResponse {
+    readonly name: string;
+    readonly isoCode: TState;
+    readonly geonameId: number;
+}
+
+declare interface ICountryResponse {
+    readonly name: string;
+    readonly isoCode: TCountry;
+    readonly geonameId: number;
+}
+...
+declare interface IResponse {
+    /**
+     * List should contains only hostnames
+     * or only IPs but not mixed.
+     */
+    addr: string | string[];
+
+    /**
+     * Time to live in seconds
+     */
+    ttl: number;
+}
+
+declare function onRequest(request: IRequest, response: IResponse): Promise<IResponse>;
+```
+ Select them all (Ctrl+A), Copy(Ctrl+C) and Paste all that lines to that `definitions.d.ts` file that you have createt at your workspace. Save the file.
 
 Now all hints related to types and functions are enabled, you can start writing your code!  

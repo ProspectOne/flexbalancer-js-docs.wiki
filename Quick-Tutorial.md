@@ -1,5 +1,10 @@
 # Writing code of your Custom FlexBalancer Answer.
-## From simple to complicated.
+## From simple to complicated. <a name="main"></a>
+
+1. [From simple to complicated](#mail)
+    * [Check if user ip is at specific range.](#specificrange)
+    * [Different answers for different countries.](#diffcountries)
+    * [Countries based answers with random selection.](#countrieswithrandom)
 
 First of all - let's take a look at our 'main' asynchronous function `onRequest`. It has two params: `req` (Request) and `res` Response). 
 
@@ -8,7 +13,7 @@ First of all - let's take a look at our 'main' asynchronous function `onRequest`
 
 Our types, interfaces and functions are described here: [[Custom-Answers-API|Custom-Answers-API]] 
 
-## Check if user ip is at specific range.
+## Check if user ip is at specific range. <a name="specificrange"></a>
 
 First of all let's create the simpliest answer. It will check user ip and if it is at specific range - return `answer.formyiprange.net` with TTL 10. If it does not - return `answer.otherranges.net` with TTL 15.
 
@@ -94,7 +99,7 @@ Pretty simple, isn't it?
 
 Let's take a look at a little bit more complicated case.
 
-## Different answers for different countries.
+## Different answers for different countries. <a name="diffcountries"></a>
 
 Imagine that you have three different addresses for the US, France and Ukraine. Those are 'us.myanswers.net', 'fr.myanswers.net' and 'ua.myanswers.net'. And you want to use country-based answer depending on location user came from.
 
@@ -206,7 +211,7 @@ testcustom.0b62ec.flexbalancer.net. 15 IN CNAME answer.othercountries.net.
 ```
 Works great!
 
-## Countries based answers with random selection
+## Countries based answers with random selection. <a name="countrieswithrandom"></a>
 
 Now, let's create more complicated answer. This will be modified and simplified (with Monitors removed) version of one of our sample scripts (also available at our repository).
 

@@ -6,7 +6,7 @@ First of all - let's take a look at our 'main' asynchronous function `onRequest`
 * **req** (Request) - provides you with all available information regarding requesting user.
 * **res** (Response) - helps you to form specific answer.
 
-Our types, interfaces and functions are described here:  
+Our types, interfaces and functions are described here: [[Custom-Answers-API|Custom-Answers-API]] 
 
 ## Check if user ip is at specific range.
 

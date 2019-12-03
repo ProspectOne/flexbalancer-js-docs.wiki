@@ -425,7 +425,7 @@ Example:
 
 ```typescript
 async function onRequest(req: IRequest, res: IResponse) {
-    let ipBelongsTo = await lookupState(req.ip, "AL", 10);
+    let ipBelongsTo = await lookupState(req.ip, 'AL', 10);
     if(ipBelongsTo === true) {
     ...
     }
@@ -473,7 +473,7 @@ Example:
 
 ```typescript
 async function onRequest(req: IRequest, res: IResponse) {
-    let ipBelongsTo = await lookupCountry(req.ip, "FR", 10);
+    let ipBelongsTo = await lookupCountry(req.ip, 'FR', 10);
     if(ipBelongsTo === true) {
     ...
     }
@@ -521,7 +521,7 @@ Example:
 
 ```typescript
 async function onRequest(req: IRequest, res: IResponse) {
-    let ipBelongsTo = await lookupCountry(req.ip, "SA", 10);
+    let ipBelongsTo = await lookupCountry(req.ip, 'SA', 10);
     if(ipBelongsTo === true) {
     ...
     }
@@ -568,7 +568,7 @@ Example:
 
 ```typescript
 async function onRequest(req: IRequest, res: IResponse) {
-    if(isIpInRange(req.ip, "192.168.0.1", "192.168.0.250")) {
+    if(isIpInRange(req.ip, '192.168.0.1', '192.168.0.250')) {
         ...​
         return res;
     }
@@ -587,7 +587,7 @@ Example:
 
 ```typescript
 async function onRequest(req: IRequest, res: IResponse) {
-    if(isIpInMask(req.ip, "145.2.3.4/16")) {
+    if(isIpInMask(req.ip, '145.2.3.4/16')) {
         res.addr = ['mask16.com'];
         res.ttl = 30;
         ...​

@@ -4,7 +4,7 @@
 * [Different answers for different countries.](#diffcountries)
 * [Countries based answers with random selection.](#countrieswithrandom)
 
-First of all - let's take a look at our 'main' asynchronous function `onRequest`. It has two params: `req` (Request) and `res` Response). 
+First of all - let's take a look at our 'main' asynchronous function `onRequest`. It has two params: `req` (Request) and `res` (Response). 
 
 * **req** (Request) - provides you with all available information regarding requesting user.
 * **res** (Response) - helps you to form specific answer.

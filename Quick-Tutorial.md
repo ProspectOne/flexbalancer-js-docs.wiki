@@ -140,7 +140,7 @@ const countries = [
 ];
 ```
 
-Let's set default response first, it will be used if user country is not at that countries list created above:
+Let's set default response first, it will be used if user country is not in that countries list created above:
 
 ```typescript
 async function onRequest(req: IRequest, res: IResponse) {
@@ -188,7 +188,7 @@ async function onRequest(req: IRequest, res: IResponse) {
 
 That's it!
 
-So, now, when we dig my balancer with IP from France - we get:
+So, now, when we dig our balancer with IP from France - we get:
 ```
 ;; ANSWER SECTION:
 testcustom.0b62ec.flexbalancer.net. 10 IN CNAME fr.myanswers.net.
@@ -273,13 +273,13 @@ async function onRequest(req: IRequest, res: IResponse) {
     ...
 }
 ```
-Now, let's find if user country matches any of those at our list:
+Now, let's find if user country matches any of those listed in our configuration:
 ```typescript
 async function onRequest(req: IRequest, res: IResponse) {
     ...
-    // Check if user country was detected and we have it at our list
+    // Check if user country was detected and we have it in list
     if (requestCountry && countriesAnswersSets[requestCountry]) {
-        // Choose our candidate addrs and those also are proper candidates
+        // Pick our candidate addrs and check if those also are proper candidates
         let geoFilteredCandidates = providers.filter(
             (provider) => countriesAnswersSets[requestCountry].includes(provider.name)
         );
@@ -338,7 +338,7 @@ const configuration = {
         'US': ['us1', 'us2'],
         'UA': ['ua1', 'ua2']
     },
-    defaultTtl: 20, // we'll use one TTL
+    defaultTtl: 20, // we'll use the same TTL
 };
 
 /**
@@ -355,7 +355,7 @@ async function onRequest(req: IRequest, res: IResponse) {
     
     // Check if user country was detected and we have it at our list
     if (requestCountry && countriesAnswersSets[requestCountry]) {
-        // Choose our candidate addrs and those also are proper candidates
+        // Pick our candidate addrs and check that those are proper candidates
         let geoFilteredCandidates = providers.filter(
             (provider) => countriesAnswersSets[requestCountry].includes(provider.name)
         );
@@ -373,7 +373,7 @@ async function onRequest(req: IRequest, res: IResponse) {
     };
 }
 ```
-So, now if we dig my balancer with French IP we randomly get either:
+So, now if we dig our balancer with French IP we randomly get either:
 ```
 ;; ANSWER SECTION:
 testcustom.0b62ec.flexbalancer.net. 20 IN CNAME frtwo.myanswers.com.

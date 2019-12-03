@@ -46,7 +46,7 @@ The text editor checks your code syntax for errors, shows error details on mouse
 
 ![Alt text](img/create_page_5_1_1.png?raw=true "Code validation 2")
 
-It also provides helpful hints (use `Ctrl+Space`) and auto-completion (use `Tab`):
+It also 'knows' all definitions of our [[Custom Answers API|Custom-Answers-API]] and provides helpful hints (use `Ctrl+Space`) and auto-completion (use `Tab`):
 
 ![Alt text](img/create_page_5_2.png?raw=true "Hint 1")
 ![Alt text](img/create_page_5_3.png?raw=true "Hint 2")

@@ -23,7 +23,7 @@ We have user IP at our IRequest interface:
     ...
 ```
 
-So log in, proceed to FlexBalancers page, add new FlexBalancer with Custom answer, set fallback (I just made it as `fallback.mydomain.com` with TTL 10) and you will be redirected to Editing page. Flex creations and management is described at our 'Quick Start` Document - you may want to take a look at that: [[Quick Start|Quick-Start]] 
+So log in, proceed to FlexBalancers page, add new FlexBalancer with Custom answer, set fallback (we just made it as `fallback.mydomain.com`) and you will be redirected to Editing page. Flex creations and management is described at our 'Quick Start` Document - you may want to take a look at that: [[Quick Start|Quick-Start]] 
 
 Let's set up IP ranges for specific answer:
 
@@ -32,22 +32,22 @@ const ipFrom = '134.249.200.0';
 const ipTo = '134.249.250.0';
 ```
 
-Let's presume that our current ip is at that range, so it should be processed by custom answer.
+Let's presume that our current ip is at that range, so it should be processed by custom answer. You can use your own IP with own range, just be sure your IP is in that range.
 
 So let's edit our 'onRequest' logic. We will use our predefined **isIpInRange(ip: TIp, startIp: TIp, endIp: TIp):boolean** function: 
 
 ```typescript
 async function onRequest(req: IRequest, res: IResponse) {
-    if (isIpInRange(req.ip, ipFrom, ipTo) === true) {
-        res.addr = 'answer.formyiprange.net';
-        res.ttl = 10;
+    if (isIpInRange(req.ip, ipFrom, ipTo) === true) { // Check if IP is in range
+        res.addr = 'answer.formyiprange.net'; // Set 'addr' for answer
+        res.ttl = 10; // Set TTL
 
         return res;
     }
 }
 ```
 
-And if IP is not at that range:
+And if IP is not at that range it should return `answer.otherranges.net` with TTL 15:
 
 ```typescript
     ...
@@ -66,12 +66,13 @@ const ipFrom = '134.249.200.0';
 const ipTo = '134.249.250.0';
 
 async function onRequest(req: IRequest, res: IResponse) {
-    if (isIpInRange(req.ip, ipFrom, ipTo) === true) {
-        res.addr = 'answer.formyiprange.net';
-        res.ttl = 10;
+    if (isIpInRange(req.ip, ipFrom, ipTo) === true) { // Check if IP is in range
+        res.addr = 'answer.formyiprange.net'; // It is, set 'addr' for answer
+        res.ttl = 10; // Set TTL
 
         return res;
     }
+    // IP is not in that range
     res.addr = 'answer.otherranges.net';
     res.ttl = 15;
 
@@ -81,13 +82,13 @@ async function onRequest(req: IRequest, res: IResponse) {
 
 Now press `Test and Publish` Button. This **is important** otherwise nothing will work.
 
-And now when I dig my balancer with IP address inside that range, I get:
+And now when we dig my balancer with IP address inside that range, we get:
 ```
 ;; ANSWER SECTION:
 testcustom.0b62ec.flexbalancer.net. 10 IN CNAME answer.formyiprange.net.
 ```
 
-and if I am using another IP that does not fit predefined range I get
+and if we are using another IP that is not in range we get
 ```
 ;; ANSWER SECTION:
 testcustom.0b62ec.flexbalancer.net. 15 IN CNAME answer.otherranges.net.
@@ -99,9 +100,9 @@ Let's take a look at a little bit more complicated case.
 
 ## Different answers for different countries. <a name="diffcountries"></a>
 
-Imagine that you have three different addresses for the US, France and Ukraine. Those are 'us.myanswers.net', 'fr.myanswers.net' and 'ua.myanswers.net'. And you want to use country-based answer depending on location user came from.
+Imagine that you have three different 'addresses' for the US, France and Ukraine. Those are 'us.myanswers.net', 'fr.myanswers.net' and 'ua.myanswers.net'. And you want to use country-based answer depending on location user came from.
 
-Our request already can handle user locations:
+Our `Request` already can handle user locations:
 
 ```typescript
 readonly location: {
@@ -122,9 +123,9 @@ First of all, let's create array of country objects
 ```typescript
 const countries = [
     {
-        iso: 'FR',
-        answer: 'fr.myanswers.net',
-        ttl: 10
+        iso: 'FR', // country ISO code
+        answer: 'fr.myanswers.net', // answer 'addr'
+        ttl: 10 // answer 'ttl'
     },
     {
         iso: 'UA',
@@ -139,7 +140,7 @@ const countries = [
 ];
 ```
 
-Let's set default response first:
+Let's set default response first, it will be used if user country is not at that countries list created above:
 
 ```typescript
 async function onRequest(req: IRequest, res: IResponse) {
@@ -149,21 +150,21 @@ async function onRequest(req: IRequest, res: IResponse) {
 }
 ```
 
-And check & process the case when `country` does not have any value at `req`, so we will just return default response:
+So let's check & process the case when `country` is empty, does not have any value at `req`, and it will return default response:
 
 ```typescript
 async function onRequest(req: IRequest, res: IResponse) {
     res.addr = 'answer.othercountries.net';
     res.ttl = 15;
 
-    if (!req.location.country) {
+    if (!req.location.country) { // unable to determine user country or it is empty
         return res;
     }
     ...
 }
 ```
 
-Then, let's cycle through our country object and if user country matches any of 'our' countries - set appropriate answer.
+Then, let's cycle through our country objects and if user country matches any of our listed countries - set appropriate answer.
 
 ```typescript
 async function onRequest(req: IRequest, res: IResponse) {
@@ -187,7 +188,7 @@ async function onRequest(req: IRequest, res: IResponse) {
 
 That's it!
 
-So, now, when I dig my balancer with IP from France - I get:
+So, now, when we dig my balancer with IP from France - we get:
 ```
 ;; ANSWER SECTION:
 testcustom.0b62ec.flexbalancer.net. 10 IN CNAME fr.myanswers.net.
@@ -202,7 +203,7 @@ with IP from Ukraine:
 ;; ANSWER SECTION:
 testcustom.0b62ec.flexbalancer.net. 11 IN CNAME ua.myanswers.net.
 ```
-And if I use Australian IP I get default answer:
+And if we use, for example. Australian IP (that is not in the list) we get default answer:
 ```
 ;; ANSWER SECTION:
 testcustom.0b62ec.flexbalancer.net. 15 IN CNAME answer.othercountries.net.
@@ -211,9 +212,9 @@ Works great!
 
 ## Countries based answers with random selection. <a name="countrieswithrandom"></a>
 
-Now, let's create more complicated answer. This will be modified and simplified (with Monitors removed) version of one of our sample scripts (also available at our repository).
+Now, let's create more complicated answer. This is modified and simplified (with Monitors removed) version of one of our sample scripts (also available at our repository).
 
-The goal is to have two possible answers (candidates) for each country from our list and randomly select one of them if user country matches with our list countries (France, the US or Ukraine).
+The goal is to have two possible answers (candidates) for each country from our list and randomly select one of them if user country matches with any country from our list (we use the same countries: France, the US and Ukraine). And if no matches - return default `answer.othercountries.net` addr.
 
 Let's create configuration for countries:
 ```typescript
@@ -249,12 +250,12 @@ const configuration = {
         'US': ['us1', 'us2'],
         'UA': ['ua1', 'ua2']
     },
-    defaultTtl: 20, // we'll use one TTL
+    defaultTtl: 20, // we'll use the same TTL everywhere
 };
 ```
 
 So, answer, for example, for France should be randomly picked one from `frone.myanswers.com` and `frtwo.myanswers.com`.
-Let's create function for random selection:
+Let's define function for random selection:
 ```typescript
 /**
  * Pick random item from array of items
@@ -372,7 +373,7 @@ async function onRequest(req: IRequest, res: IResponse) {
     };
 }
 ```
-So, now if I dig my balancer with French IP I randomly get either:
+So, now if we dig my balancer with French IP we randomly get either:
 ```
 ;; ANSWER SECTION:
 testcustom.0b62ec.flexbalancer.net. 20 IN CNAME frtwo.myanswers.com.

@@ -213,7 +213,7 @@ Works great!
 
 Now, let's create more complicated answer. This will be modified and simplified (with Monitors removed) version of one of our sample scripts (also available at our repository).
 
-The goal is to have two possible answers (casndidates) for each country from our list and randomly select one of them if user country matches with our list countries (France, the US or Ukraine).
+The goal is to have two possible answers (candidates) for each country from our list and randomly select one of them if user country matches with our list countries (France, the US or Ukraine).
 
 Let's create configuration for countries:
 ```typescript

@@ -358,7 +358,7 @@ async function onRequest(req: IRequest, res: IResponse) {
         let geoFilteredCandidates = providers.filter(
             (provider) => countriesAnswersSets[requestCountry].includes(provider.name)
         );
-        // If we get proper candidates list for particullar country- let's select one of them randomly
+        // If we get proper candidates list for particular country- let's select one of them randomly
         if (geoFilteredCandidates.length) {
             return {
                 addr: getRandomElement(geoFilteredCandidates).cname,

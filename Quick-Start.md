@@ -21,28 +21,39 @@ Now, you have text editor open, so you can write or post there your custom code.
 
 Supported language: `TypeScript`.
 
-Editor: Monaco Editor, see [Monaco Editor Accessibility Guide](https://github.com/microsoft/monaco-editor/wiki/Monaco-Editor-Accessibility-Guide) for detailed info. 
-
-![Alt text](img/create_page_4.png?raw=true "Create Step 4")
-
-Notice, that you also are able to edit FlexBalancer description, Fallback and TTL:
+Editor: Monaco Editor, see [Monaco Editor Accessibility Guide](https://github.com/microsoft/monaco-editor/wiki/Monaco-Editor-Accessibility-Guide) for detailed info. Notice, that you also are able to edit FlexBalancer description, Fallback and TTL:
 
 ![Alt text](img/create_page_5.png?raw=true "Create Step 5")
 
-The text editor checks your code syntax for errors:
+Let's create our first Custom FlexBalancer with the simpliest logic: we will check uptime of `JSDelivr CDN` and if it is bigger that 98,5 - return answer 'google.com' with TTL 25, if not - return 'perfops.net' with default TTL (that you have set before).
 
-![Alt text](img/create_page_5_1.png?raw=true "Code validation 1")
+```typescript
+/* 
+ * If JSDelivr uptime is bigger than 98,5 - return 'google.com' with TTL 25
+ * else return 'perfops.net' with default TTL 
+ */
+async function onRequest(req: IRequest, res: IResponse) {
+    if(fetchCdnRumUptime('jsdelivr-cdn') > 98.5) { // if JSDelivr uptime is high
+        res.addr = 'google.com'; // we set answer address to 'google.com' 
+        res.ttl = 25; // with TTL = 25
 
-And shows error details on mouse hover:
+        return res; // return answer
+    }
+    // if JSDelivr uptime is lower than expected
+    res.addr = 'perfops.net'; // we set answer address to 'perfops.net'
+    return res; // return answer
+}
+```
+The text editor checks your code syntax for errors and shows error details on mouse hover:
 
 ![Alt text](img/create_page_5_1_1.png?raw=true "Code validation 2")
 
-And provides helpful hints (use `Ctrl+Space`) and auto-completion (use `Tab`):
+It also provides helpful hints (use `Ctrl+Space`) and auto-completion (use `Tab`):
 
 ![Alt text](img/create_page_5_2.png?raw=true "Hint 1")
 ![Alt text](img/create_page_5_3.png?raw=true "Hint 2")
 
-After all changes are done and no errors remain, press `Test and Publish` button: 
+Now all changes are done and no errors remain, you simply press `Test and Publish` button: 
 
 ![Alt text](img/create_page_6.png?raw=true "Create Step 6")
 

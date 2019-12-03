@@ -13,7 +13,7 @@ Select name for your Balancer, `Custom code` button and press `Next Step`:
 
 ![Alt text](img/create_page_2.png?raw=true "Create Step 2")
 
-Then, fill in your `fallback` address. You may also select desired `TTL`. Then, press `Create New FlexBalancer` button: 
+Then, fill in your `fallback` address. You may also select default `TTL`. Then, press `Create New FlexBalancer` button: 
 
 ![Alt text](img/create_page_3.png?raw=true "Create Step 3")
 
@@ -21,30 +21,28 @@ Now, you have text editor open, so you can write or post there your custom code.
 
 Supported language: `TypeScript`.
 
-Editor: Monaco Editor, see [Monaco Editor Accessibility Guide](https://github.com/microsoft/monaco-editor/wiki/Monaco-Editor-Accessibility-Guide) for detailed info. Notice, that you also are able to edit FlexBalancer description, Fallback and TTL:
+**Editor: Monaco Editor**, see [Monaco Editor Accessibility Guide](https://github.com/microsoft/monaco-editor/wiki/Monaco-Editor-Accessibility-Guide) for detailed info. Notice, that you also are able to edit FlexBalancer description, Fallback and TTL. 
 
-![Alt text](img/create_page_5.png?raw=true "Create Step 5")
-
-Let's create our first Custom FlexBalancer with the simpliest logic: we will check uptime of `JSDelivr CDN` and if it is bigger that 98,5 - return answer 'google.com' with TTL 25, if not - return 'perfops.net' with default TTL (that you have set before).
+Let's create our first Custom FlexBalancer with the simpliest logic: we will check uptime of `jsDelivr CDN` and if it is bigger that 98,5 - return answer 'google.com' with TTL 25, if not - return 'perfops.net' with default TTL (that you have set before).
 
 ```typescript
 /* 
- * If JSDelivr uptime is bigger than 98,5 - return 'google.com' with TTL 25
+ * If jsDelivr uptime is bigger than 98,5 - return 'google.com' with TTL 25
  * else return 'perfops.net' with default TTL 
  */
 async function onRequest(req: IRequest, res: IResponse) {
-    if(fetchCdnRumUptime('jsdelivr-cdn') > 98.5) { // if JSDelivr uptime is high
+    if(fetchCdnRumUptime('jsdelivr-cdn') > 98.5) { // if jsDelivr uptime is high
         res.addr = 'google.com'; // we set answer address to 'google.com' 
         res.ttl = 25; // with TTL = 25
 
         return res; // return answer
     }
-    // if JSDelivr uptime is lower than expected
+    // if jsDelivr uptime is lower than expected
     res.addr = 'perfops.net'; // we set answer address to 'perfops.net'
     return res; // return answer
 }
 ```
-The text editor checks your code syntax for errors and shows error details on mouse hover:
+The text editor checks your code syntax for errors, shows error details on mouse hover and won't allow you to publish code with errors:
 
 ![Alt text](img/create_page_5_1_1.png?raw=true "Code validation 2")
 

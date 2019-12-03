@@ -5,7 +5,7 @@
 
 ## Create FlexBalancer with custom answer
 
-First of all, log in and proceed to `FlexBalancers` page:
+First of all, log in and proceed to [FlexBalancers](https://panel.perfops.net/flexbalancers) page:
 
 ![Alt text](img/create_page_1.png?raw=true "Create Step 1")
 

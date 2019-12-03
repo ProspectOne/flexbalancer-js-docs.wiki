@@ -13,7 +13,7 @@ Select name for your Balancer, `Custom code` button and press `Next Step`:
 
 ![Alt text](img/create_page_2.png?raw=true "Create Step 2")
 
-Then, fill in your `fallback` address. You may also select default `TTL`. Then, press `Create New FlexBalancer` button: 
+Then, fill in your `fallback` address. You may also change default `TTL`, or keep it equal to 10. After that, press `Create New FlexBalancer` button: 
 
 ![Alt text](img/create_page_3.png?raw=true "Create Step 3")
 
@@ -77,6 +77,8 @@ So, according to rules that you have defined at Custom Answer, it should return 
 ![Alt text](img/dig_results.png?raw=true "Dig results 1")
 
 And it does! That means your FlexBalancer works perfectly!
+
+You may want to take a look at our [[Quick Tutorial|Quick-Tutorial]] and at more complicated script samples stored at our repository.
 
 ## Edit FlexBalancer with custom answer
 

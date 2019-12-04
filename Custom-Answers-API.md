@@ -99,12 +99,11 @@ declare interface IResponse {
      * List should contains only hostnames
      * or only IPs but not mixed.
      */
-    addr: string | string[];
-
+    setAddr(addr: string | string[]): void;
     /**
      * Time to live in seconds
      */
-    ttl: number;
+    setTTL(ttl: number): void;
 }
 ```
 Types that are used at that interfaces are listed at section below.

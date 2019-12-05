@@ -34,7 +34,7 @@ As you can see, we have chosen [TypeScript](https://www.typescriptlang.org/) as 
 
 ### Main Function
 
-*async* **onRequest(request: IRequest, response: IResponse): Promise\<IResponse>**
+*async* **onRequest(request: IRequest, response: IResponse): Promise\<void>**
 
 * **request** - *(IRequest)* - User request data passed to answer by flexbalancer.
 * **response** - *(IResponse)* - Answer response, that is modified by custom answer logic.
@@ -56,7 +56,7 @@ async function onRequest(req: IRequest, res: IResponse) {
 }
 ```
 
-Interfaces implemented by `req` and `res` : 
+Interfaces implemented by `request` and `response` : 
 
 ### Interfaces
 

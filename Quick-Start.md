@@ -44,18 +44,14 @@ async function onRequest(req: IRequest, res: IResponse) {
 ```
 The text editor checks your code syntax for errors, shows error details on mouse hover and won't allow you to publish code with errors:
 
-![Alt text](img/create_page_5_1_1.png?raw=true "Code validation 2")
+![Alt text](img/create_page_4.png?raw=true "Code validation 1")
 
 It also 'knows' all definitions of our [[Custom Answers API|Custom-Answers-API]] (functions, type values for particular user) and provides helpful hints (use `Ctrl+Space`) and auto-completion (use `Tab`):
 
-![Alt text](img/create_page_5_2.png?raw=true "Hint 1")
-![Alt text](img/create_page_5_3.png?raw=true "Hint 2")
+![Alt text](img/create_page_5.png?raw=true "Hint 1")
+![Alt text](img/create_page_6.png?raw=true "Hint 2")
 
-Now all changes are done and no errors remain, you simply press `Test and Publish` button: 
-
-![Alt text](img/create_page_6.png?raw=true "Create Step 6")
-
-Confirm the deployment:
+Now all changes are done and no errors remain, you simply press `Test and Publish` button and confirm the deployment:
 
 ![Alt text](img/create_page_7.png?raw=true "Create Step 7")
 
@@ -86,17 +82,11 @@ To change your custom answer, proceed to `FlexBalancers` page and press square b
 
 ![Alt text](img/edit_flex_1.png?raw=true "Edit Step 1")
 
-You can edit your code, FlexBalancer description, Fallback and TTL:
-
-![Alt text](img/edit_flex_2.png?raw=true "Edit Step 2")
-
-You are also able to turn your FlexBalancer off and even to Delete it:
+You can edit your code, FlexBalancer description, Fallback and TTL, turn your FlexBalancer off and even to Delete it:
 
 ![Alt text](img/edit_flex_3.png?raw=true "Edit Step 3")
 
-After editing, press `Test and Publish` button, then `Deploy now`:
-
-![Alt text](img/edit_flex_4.png?raw=true "Edit Step 4")
+After editing, press `Test and Publish` button, then `Deploy now`.
 
 Do not forget to copy/save FlexBalancer name for placement into `CNAME` record of domain settings for your domain, then press `Done`:
 

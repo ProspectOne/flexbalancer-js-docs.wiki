@@ -96,6 +96,55 @@ testcustom.0b62ec.flexbalancer.net. 15 IN CNAME answer.otherranges.net.
 
 Pretty simple, isn't it?
 
+## City - based answer <a name="citybased">
+
+We provide useful set of `lookup-type` functions - those can get user location information based on user IP. For example, you want to assign specific answer for all users from `Amsterdam`.
+
+First let's define city and answers:
+```typescript
+const cityToCheck = 'Amsterdam'; // our city name criteria
+const cityToCheckAnswer = 'amsterdam.myanswer.net'; // answer for that city
+const defaultAnswer = 'othercity.myanswer.net'; // answer for other cities
+```
+We will use `lookupCity` function with one argument (user IP), that returns Promise. If resolved - it gives us object that implements `ICityResponse`:
+```typescript
+declare interface ICityResponse {
+    readonly name: string;
+    readonly geonameId: number;
+}
+```
+So we will have city name (that we will need now) and [MaxMind GeoLite2 Databases](https://dev.maxmind.com/geoip/geoip2/geolite2/) geoname ID (we won't need it now).
+
+Now we implement the simple logic:
+```typescript
+    const city = await lookupCity(request.ip); // get city response
+    if(city && city.name == cityToCheck) { // if is equal to Amsterdam
+        response.setAddr(cityToCheckAnswer); // set answer for Amsterdam
+        return response;
+    }
+    response.setAddr(defaultAnswer); // It is not Amsterdam, return answer for other cities
+    return response;
+```
+
+So we have script:
+```typescript
+const cityToCheck = 'Amsterdam'; // our city name criteria
+const cityToCheckAnswer = 'amsterdam.myanswer.net'; // answer for that city
+const defaultAnswer = 'othercity.myanswer.net'; // answer for other cities
+
+async function onRequest(request: IRequest, response: IResponse) {
+    const city = await lookupCity(request.ip); // get city response
+    if(city && city.name == cityToCheck) { // if is equal to Amsterdam
+        response.setAddr(cityToCheckAnswer); // set answer for Amsterdam
+        return response;
+    }
+    response.setAddr(defaultAnswer);
+    return response;
+}
+```
+
+
+
 Let's take a look at a little bit more complicated case.
 
 ## Different answers for different countries. <a name="diffcountries"></a>

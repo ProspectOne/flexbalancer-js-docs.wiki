@@ -159,7 +159,7 @@ Let's imagine that you have two answers hosted on two different CDN providers:
 const jsDelivrAnswer = 'jsdelivr.myanswer.net';
 const googleCloudAnswer = 'googlecloud.myanswer.net';
 ```
-[CDNPerf](#https://www.cdnperf.com/) provides CDN Performance value, based on RUM (Real User Metrics) data from users all over the world. And you want to return answer from CDN with better performance. And if performances are equal - return random answer. 
+[CDNPerf](#https://www.cdnperf.com/) provides CDN Performance value, based on RUM (Real User Metrics) data from users all over the world. You want to check that Performances and return answer from CDN with better performance. And if performances are equal - return random answer. 
 
 First, let make an array of our answers:
 ```typescript

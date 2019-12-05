@@ -1,6 +1,7 @@
 # Writing code of your Custom FlexBalancer Answer.
 
 * [Check if user ip is at specific range.](#specificrange)
+* [City Lookup based answer](#citybased)
 * [Different answers for different countries.](#diffcountries)
 * [Countries based answers with random selection.](#countrieswithrandom)
 
@@ -138,7 +139,7 @@ async function onRequest(request: IRequest, response: IResponse) {
         response.setAddr(cityToCheckAnswer); // set answer for Amsterdam
         return response;
     }
-    response.setAddr(defaultAnswer);
+    response.setAddr(defaultAnswer); // It is not Amsterdam, return answer for other cities
     return response;
 }
 ```

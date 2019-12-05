@@ -2,6 +2,7 @@
 
 * [Check if user ip is at specific range.](#specificrange)
 * [City Lookup based answer](#citybased)
+* [Choice based on CDN RUM uptime](#cdnuptime)
 * [Different answers for different countries.](#diffcountries)
 * [Countries based answers with random selection.](#countrieswithrandom)
 
@@ -153,8 +154,71 @@ You can find out more information in our documentation [[Custom Answers API|Cust
 
 ## Choice based on CDN RUM uptime <a name="cdnuptime">
 
+Let's imagine that you have two answers hosted on two different CDN providers:
+```typescript
+const jsDelivrAnswer = 'jsdelivr.myanswer.net';
+const googleCloudAnswer = 'googlecloud.myanswer.net';
+```
+[CDNPerf](#https://www.cdnperf.com/) provides CDN Performance value, based on RUM (Real User Metrics) data from users all over the world. And you want to return answer from CDN with better performance. And if performances are equal - return random answer. 
 
+First, let make an array of our answers:
+```typescript
+const answers = [
+    'jsdelivr.myanswer.net',
+    'googlecloud.myanswer.net'
+];
+```
+Then, get CDN Performance values, using `fetchCdnRumPerformance` function, provided by our [[Custom Answers API|Custom-Answers-API]]:
+```typescript
+    // get Performance values
+    const jsDelivrPerf = fetchCdnRumPerformance('jsdelivr-cdn');
+    const googleCloudPerf = fetchCdnRumPerformance('google-cloud-cdn');
+```
+Now, if values are equal - we'll return random answer from our array:
+```typescript
+    // if Performance values are equal - return random answer
+    if(jsDelivrPerf == googleCloudPerf) {
+        const randomAnswer = answers[Math.floor(Math.random()*answers.length)];
+        response.setAddr(randomAnswer);
+        return response;
+    }
+```
+And if those are not equal - return answer from CDN with higher performance:
+```typescript
+    // get answer based on higher performance
+    const answer = (jsDelivrPerf > googleCloudPerf) ? answers[0] : answers[1];
 
+    response.setAddr(answer); // return answer
+    return response
+```
+As the result, we get our final script:
+```typescript
+const answers = [
+    'jsdelivr.myanswer.net',
+    'googlecloud.myanswer.net'
+];
+
+async function onRequest(request: IRequest, response: IResponse) {
+    // get Performance values
+    const jsDelivrPerf = fetchCdnRumPerformance('jsdelivr-cdn');
+    const googleCloudPerf = fetchCdnRumPerformance('google-cloud-cdn');
+
+    // if Performance values are equal - return random answer
+    if(jsDelivrPerf == googleCloudPerf) {
+        const randomAnswer = answers[Math.floor(Math.random()*answers.length)];
+        response.setAddr(randomAnswer);
+        return response;
+    }
+
+    // get answer based on higher performance
+    const answer = (jsDelivrPerf > googleCloudPerf) ? answers[0] : answers[1];
+
+    response.setAddr(answer); // return answer
+    return response;
+}
+```
+
+And that's it!
 
 Let's take a look at a little bit more complicated case.
 

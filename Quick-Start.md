@@ -32,13 +32,13 @@ Let's create our first Custom FlexBalancer with the simpliest logic: we will che
  */
 async function onRequest(req: IRequest, res: IResponse) {
     if(fetchCdnRumUptime('jsdelivr-cdn') > 98.5) { // if jsDelivr uptime is high
-        res.addr = 'google.com'; // we set answer address to 'google.com' 
-        res.ttl = 25; // with TTL = 25
+        res.setAddr('google.com'); // we set answer address to 'google.com' 
+        res.setTTL(25); // with TTL = 25
 
         return res; // return answer
     }
     // if jsDelivr uptime is lower than expected
-    res.addr = 'perfops.net'; // we set answer address to 'perfops.net'
+    res.setAddr('perfops.net'); // we set answer address to 'perfops.net'
     return res; // return answer
 }
 ```

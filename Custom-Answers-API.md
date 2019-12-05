@@ -25,7 +25,7 @@ The typical format for Custom Answer is:
 async function onRequest(req: IRequest, res: IResponse) {
     // Logic goes here
     ...
-    res.addr = 'myanswer.net';
+    res.setAddr('myanswer.net');
     return res;
 }
 ```
@@ -45,13 +45,13 @@ For example, you want to set particular answer for users from `France`.
 ```typescript
 async function onRequest(req: IRequest, res: IResponse) {
     if(req.location.country && req.location.country == 'FR') {
-        res.addr = 'answer.mysite.fr';
-        res.ttl = 25;
+        res.setAddr('answer.mysite.fr');
+        res.setTTL(25);
 
         return res;
     }
 
-    res.addr = 'mysite.net';
+    res.setAddr('mysite.net');
     return res;
 }
 ```
@@ -174,7 +174,7 @@ Aliases for CDN Providers:
 | jsdelivr-cdn | jsDelivr CDN |
 | stackpath-cdn | StackPath CDN |
 | cdnnet | CDN.NET |
-| cdnetworks| CDNetworks |
+| quantil| CDNetworks |
 | verizon-edgecast-cdn | Verizon (Edgecast) CDN |
 | azure-cdn | Azure CDN |
 | cachefly | CacheFly |
@@ -587,8 +587,8 @@ Example:
 ```typescript
 async function onRequest(req: IRequest, res: IResponse) {
     if(isIpInMask(req.ip, '145.2.3.4/16')) {
-        res.addr = ['mask16.com'];
-        res.ttl = 30;
+        res.setAddr(['mask16.com']);
+        res.setTTL(30);
         ...​
         return res;
     }

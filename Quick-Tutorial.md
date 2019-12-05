@@ -7,7 +7,7 @@
 First of all, couple of words regarding script structure. All main Custom Answer logic is placed inside asynchronous function `onRequest`. It has two params: `req` (Request) and `res` (Response). 
 
 * **req** (Request) - provides you with all available information regarding requesting user.
-* **res** (Response) - helps you to form specific answer.
+* **res** (Response) - helps you to form specific answer, has `setAddr` and `setTTL` methods for that.
 
 Our types, interfaces and functions are described here: [[Custom-Answers-API|Custom-Answers-API]] 
 
@@ -39,8 +39,8 @@ So let's edit our 'onRequest' logic. We will use our predefined **isIpInRange(ip
 ```typescript
 async function onRequest(req: IRequest, res: IResponse) {
     if (isIpInRange(req.ip, ipFrom, ipTo) === true) { // Check if IP is in range
-        res.addr = 'answer.formyiprange.net'; // Set 'addr' for answer
-        res.ttl = 10; // Set TTL
+        res.setAddr('answer.formyiprange.net'); // Set 'addr' for answer
+        res.setTTL(10); // Set TTL
 
         return res;
     }
@@ -52,8 +52,8 @@ And if IP is not at that range it should return `answer.otherranges.net` with TT
 ```typescript
     ...
     }
-    res.addr = 'answer.otherranges.net';
-    res.ttl = 15;
+    res.setAddr('answer.otherranges.net');
+    res.setTTL(15);
 
     return res;
 }
@@ -67,14 +67,14 @@ const ipTo = '134.249.250.0';
 
 async function onRequest(req: IRequest, res: IResponse) {
     if (isIpInRange(req.ip, ipFrom, ipTo) === true) { // Check if IP is in range
-        res.addr = 'answer.formyiprange.net'; // It is, set 'addr' for answer
-        res.ttl = 10; // Set TTL
+        res.setAddr('answer.formyiprange.net'); // It is, set 'addr' for answer
+        res.setTTL(10); // Set TTL
 
         return res;
     }
     // IP is not in that range
-    res.addr = 'answer.otherranges.net';
-    res.ttl = 15;
+    res.setAddr('answer.otherranges.net');
+    res.setTTL(15);
 
     return res;
 }
@@ -144,8 +144,8 @@ Let's set default response first, it will be used if user country is not in that
 
 ```typescript
 async function onRequest(req: IRequest, res: IResponse) {
-    res.addr = 'answer.othercountries.net';
-    res.ttl = 15;
+    res.setAddr('answer.othercountries.net');
+    res.setTTL(15);
     ...
 }
 ```
@@ -154,8 +154,8 @@ So let's check & process the case when `country` is empty, does not have any val
 
 ```typescript
 async function onRequest(req: IRequest, res: IResponse) {
-    res.addr = 'answer.othercountries.net';
-    res.ttl = 15;
+    res.setAddr('answer.othercountries.net');
+    res.setTTL(15);
 
     if (!req.location.country) { // unable to determine user country or it is empty
         return res;
@@ -168,8 +168,8 @@ Then, let's cycle through our country objects and if user country matches any of
 
 ```typescript
 async function onRequest(req: IRequest, res: IResponse) {
-    res.addr = 'answer.othercountries.net'; // Set default addr
-    res.ttl = 15; // And default TTL
+    res.setAddr('answer.othercountries.net'); // Set default addr
+    res.setTTL(15); // And default TTL
 
     if (!req.location.country) { // If no country at request
         return res; // Use default answer
@@ -177,8 +177,8 @@ async function onRequest(req: IRequest, res: IResponse) {
     
     for (let country of countries) {
         if(req.location.country == country.iso) { // If user country matches one of ours
-            res.addr = country.answer; // Set addr and ttl to response
-            res.ttl = country.ttl;
+            res.setAddr(country.answer); // Set addr and ttl to response
+            res.setTTL(country.ttl);
         }
     }
 
@@ -285,10 +285,9 @@ async function onRequest(req: IRequest, res: IResponse) {
         );
         // If we get proper candidates list for particullar country- let's select one of them randomly
         if (geoFilteredCandidates.length) {
-            return {
-                addr: getRandomElement(geoFilteredCandidates).cname,
-                ttl: defaultTtl
-            }
+            res.setAddr(getRandomElement(geoFilteredCandidates).cname);
+            res.setTTL(defaultTtl);
+            return res;
         }
     }
     ...
@@ -298,10 +297,9 @@ And if we have user with country not listed at our configuration - we should ret
 ```typescript
 async function onRequest(req: IRequest, res: IResponse) {
     ...
-    return {
-        addr: 'answer.othercountries.net',
-        ttl: defaultTtl
-    };
+    res.setAddr('answer.othercountries.net');
+    res.setTTL(defaultTtl);
+    return res;
 }
 ```
 We are done, here is our script :
@@ -361,16 +359,14 @@ async function onRequest(req: IRequest, res: IResponse) {
         );
         // If we get proper candidates list for particular country- let's select one of them randomly
         if (geoFilteredCandidates.length) {
-            return {
-                addr: getRandomElement(geoFilteredCandidates).cname,
-                ttl: defaultTtl
-            }
+            res.setAddr(getRandomElement(geoFilteredCandidates).cname);
+            res.setTTL(defaultTtl);
+            return res;
         }
     }
-    return {
-        addr: 'answer.othercountries.net',
-        ttl: defaultTtl
-    };
+    res.setAddr('answer.othercountries.net');
+    res.setTTL(defaultTtl);
+    return res;
 }
 ```
 So, now if we dig our balancer with French IP we randomly get either:
@@ -406,4 +402,3 @@ Congratulations! Everything works fine!
 As we have mentioned - the last script was simplified version of one of our sample scripts, that are available at our repository. Feel free to investigate!
 
 ## Good Luck!!!
- 

@@ -154,10 +154,7 @@ You can find out more information in our documentation [[Custom Answers API|Cust
 
 ## Choice based on CDN RUM uptime <a name="cdnuptime">
 
-Let's imagine that you have two answers hosted on two different CDN providers:
-```typescript
-const jsDelivrAnswer = 'jsdelivr.myanswer.net';
-const googleCloudAnswer = 'googlecloud.myanswer.net';
+Let's imagine that you have two answers hosted on two different CDN providers: `jsdelivr.myanswer.net` and `googlecloud.myanswer.net`.
 ```
 [CDNPerf](#https://www.cdnperf.com/) provides CDN Performance value, based on RUM (Real User Metrics) data from users all over the world. You want to check that Performances and return answer from CDN with better performance. And if performances are equal - return random answer. 
 

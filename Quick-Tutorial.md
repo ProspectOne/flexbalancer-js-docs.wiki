@@ -97,7 +97,7 @@ testcustom.0b62ec.flexbalancer.net. 15 IN CNAME answer.otherranges.net.
 
 Pretty simple, isn't it?
 
-## City - based answer <a name="citybased">
+## City Lookup based answer <a name="citybased">
 
 We provide useful set of `lookup-type` functions - those can get user location information based on user IP. For example, you want to assign specific answer for all users from `Amsterdam`.
 
@@ -114,7 +114,7 @@ declare interface ICityResponse {
     readonly geonameId: number;
 }
 ```
-So we will have city name (that we will need now) and [MaxMind GeoLite2 Databases](https://dev.maxmind.com/geoip/geoip2/geolite2/) geoname ID (we won't need it now).
+So we will have city name (that we will need now) and [MaxMind GeoLite2 Databases](https://dev.maxmind.com/geoip/geoip2/geolite2/) geoname ID (we won't need it now, but you can use it as criteria, it is unique and assigned to every city).
 
 Now we implement the simple logic:
 ```typescript
@@ -143,6 +143,16 @@ async function onRequest(request: IRequest, response: IResponse) {
     return response;
 }
 ```
+Our `lookup` functions can also accept additional parameters:
+```typescript
+lookupContinent(ip: string):
+...
+lookupContinent(ip: string, target: TContinent, threshold: number)
+```
+You can find out more information in our documentation [[Custom Answers API|Custom-Answers-API]]
+
+## Choice based on CDN RUM uptime <a name="cdnuptime">
+
 
 
 

@@ -224,19 +224,81 @@ And that's it!
 So now we get either:
 ```
 ;; ANSWER SECTION:
-testcustom1.0b62ec.flexbalancer.net. 10 IN CNAME jsdelivr.myanswer.net.
+testcustom.0b62ec.flexbalancer.net. 10 IN CNAME jsdelivr.myanswer.net.
 ```
 or
 ```
 ;; ANSWER SECTION:
-testcustom1.0b62ec.flexbalancer.net. 10 IN CNAME googlecloud.myanswer.net.
+testcustom.0b62ec.flexbalancer.net. 10 IN CNAME googlecloud.myanswer.net.
 ```
 depending on best CDN uptime.
 
 There is another way to perform balancing based on `Uptime`, let's take `Monitors-based` example.
 
 ## Uptime Monitors based answer. <a name="monuptime">
+[PerfOps](https://perfops.net/) provides Monitor Uptime feature that allows you to set monitor to each of your answers and use that uptime statistics for balancing. Let's use that statistics in our example.
 
+Each monitor has its own ID, that is listed at ['Monitors page'](https://panel.perfops.net/monitors). In our example case that IDs are `593` for `first.myanswer.net` and `594` for `second.myanswer.net`.
+
+First, let's describe our answers and related monitors:
+```typescript
+const answerOne = {
+    answer: 'first.myanswer.net',
+    monitor: 593 as TMonitor
+}; // 'first' answer and its monitor
+const answerTwo = {
+    answer: 'second.myanswer.net',
+    monitor: 594 as TMonitor
+}; // 'second' answer and its monitor
+```
+Notice, that Monitor IDs must be of `TMonitor` type:
+```typescript
+declare type TMonitor = 593 | 594; // your monitor IDs
+```
+Now, let's write our script. It will be quite similar to our previous example so we won't explain it in details:
+```typescript
+const answerOne = {
+    answer: 'first.myanswer.net',
+    monitor: 593 as TMonitor
+}; // 'first' answer and its monitor
+const answerTwo = {
+    answer: 'second.myanswer.net',
+    monitor: 594 as TMonitor
+}; // 'second' answer and its monitor
+
+async function onRequest(req: IRequest, res: IResponse) {
+    // get Monitor Uptime values
+    const firstUp = fetchMonitorUptime(answerOne.monitor);
+    const secondUp = fetchMonitorUptime(answerTwo.monitor);
+
+    // if Uptime values are equal - return random answer
+    if(firstUp == secondUp) {
+        const answers = [answerOne.answer, answerTwo.answer]; // form answers array
+        const randomAnswer = answers[Math.floor(Math.random()*answers.length)];
+        res.setAddr(randomAnswer);
+        return;
+    }
+
+    // get answer based on higher uptime
+    const answer = (firstUp > secondUp) ? answerOne.answer : answerTwo.answer;
+
+    res.setAddr(answer); // return answer
+    return;
+}
+```
+Here we go!
+
+And we get either:
+```
+;; ANSWER SECTION:
+testcustom.0b62ec.flexbalancer.net. 10 IN CNAME first.myanswer.net.
+```
+or
+```
+;; ANSWER SECTION:
+testcustom.0b62ec.flexbalancer.net. 10 IN CNAME second.myanswer.net.
+```
+depending on Monitor Uptimes.
 
 Let's take a look at a little bit more complicated case.
 

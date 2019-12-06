@@ -100,13 +100,15 @@ Pretty simple, isn't it?
 
 ## City Lookup based answer <a name="citybased">
 
-We provide useful set of `lookup-type` functions - those can get user location information based on user IP. For example, you want to assign specific answer for all users at 100km radius from `Amsterdam`. From [MaxMind GeoLite2 Databases](https://dev.maxmind.com/geoip/geoip2/geolite2/) we get `Amsterdam` geoname ID and it is equal to `2759794`.
+We provide useful set of `lookup-type` functions - those can get user location information based on user IP.
+
+For example, you want to assign specific answer for all users at 100km radius from `Amsterdam`. From [MaxMind GeoLite2 Databases](https://dev.maxmind.com/geoip/geoip2/geolite2/) we get `Amsterdam` geoname ID and it is equal to `2759794`.
 
 Our `lookup` functions can be used with `ip` as a single parameter and also accept additional parameters:
 ```typescript
 lookupCity(ip: string) // We won't need this now. And in most cases we have that info at req.location.city
 ...
-lookupCity(ip: string, target: number, threshold: number) // This is one we ware going to use
+lookupCity(ip: string, target: number, threshold: number) // This is one we need
 ```
 You can find out more information in our documentation [[Custom Answers API|Custom-Answers-API]]
 

@@ -150,12 +150,17 @@ async function onRequest(req: IRequest, res: IResponse) {
 }
 ```
 
+And tests show us expected answer:
+```
+;; ANSWER SECTION:
+testcustom.0b62ec.flexbalancer.net. 10 IN CNAME amsterdam.myanswer.net.
+```
 
 ## Choice based on CDN RUM uptime <a name="cdnuptime">
 
 Let's imagine that you have two answers hosted on two different CDN providers: `jsdelivr.myanswer.net` and `googlecloud.myanswer.net`.
 
-[CDNPerf](#https://www.cdnperf.com/) provides CDN Performance value, based on RUM (Real User Metrics) data from users all over the world. You want to check that Performances and return answer from CDN with better performance. And if performances are equal - return random answer. 
+[CDNPerf](#https://www.cdnperf.com/) provides CDN Uptime value, based on RUM (Real User Metrics) data from users all over the world. You want to check that Uptimes and return answer from CDN with better uptime. And if uptimes are equal - return random answer. 
 
 First, let make an array of our answers:
 ```typescript
@@ -164,25 +169,25 @@ const answers = [
     'googlecloud.myanswer.net'
 ];
 ```
-Then, get CDN Performance values, using `fetchCdnRumPerformance` function, provided by our [[Custom Answers API|Custom-Answers-API]]:
+Then, get CDN Performance values, using `fetchCdnRumUptime` function, provided by our [[Custom Answers API|Custom-Answers-API]]:
 ```typescript
-    // get Performance values
-    const jsDelivrPerf = fetchCdnRumPerformance('jsdelivr-cdn');
-    const googleCloudPerf = fetchCdnRumPerformance('google-cloud-cdn');
+    // get Uptime values
+    const jsDelivrUp = fetchCdnRumUptime('jsdelivr-cdn');
+    const googleCloudUp = fetchCdnRumUptime('google-cloud-cdn');
 ```
 Now, if values are equal - we'll return random answer from our array:
 ```typescript
-    // if Performance values are equal - return random answer
-    if(jsDelivrPerf == googleCloudPerf) {
+    // if Uptime values are equal - return random answer
+    if(jsDelivrUp == googleCloudUp) {
         const randomAnswer = answers[Math.floor(Math.random()*answers.length)];
         res.setAddr(randomAnswer);
         return;
     }
 ```
-And if those are not equal - return answer from CDN with higher performance:
+And if those are not equal - return answer from CDN with better uptime:
 ```typescript
-    // get answer based on higher performance
-    const answer = (jsDelivrPerf > googleCloudPerf) ? answers[0] : answers[1];
+    // get answer based on higher uptime
+    const answer = (jsDelivrUp > googleCloudUp) ? answers[0] : answers[1];
 
     res.setAddr(answer); // return answer
     return;
@@ -195,19 +200,19 @@ const answers = [
 ];
 
 async function onRequest(req: IRequest, res: IResponse) {
-    // get Performance values
-    const jsDelivrPerf = fetchCdnRumPerformance('jsdelivr-cdn');
-    const googleCloudPerf = fetchCdnRumPerformance('google-cloud-cdn');
+    // get Uptime values
+    const jsDelivrUp = fetchCdnRumUptime('jsdelivr-cdn');
+    const googleCloudUp = fetchCdnRumUptime('google-cloud-cdn');
 
-    // if Performance values are equal - return random answer
-    if(jsDelivrPerf == googleCloudPerf) {
+    // if Uptime values are equal - return random answer
+    if(jsDelivrUp == googleCloudUp) {
         const randomAnswer = answers[Math.floor(Math.random()*answers.length)];
         res.setAddr(randomAnswer);
         return;
     }
 
-    // get answer based on higher performance
-    const answer = (jsDelivrPerf > googleCloudPerf) ? answers[0] : answers[1];
+    // get answer based on higher uptime
+    const answer = (jsDelivrUp > googleCloudUp) ? answers[0] : answers[1];
 
     res.setAddr(answer); // return answer
     return;

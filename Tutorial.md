@@ -44,7 +44,7 @@ async function onRequest(req: IRequest, res: IResponse) {
         res.setAddr('answer.formyiprange.net'); // Set 'addr' for answer
         res.setTTL(10); // Set TTL
 
-        return res;
+        return;
     }
 }
 ```
@@ -57,7 +57,7 @@ And if IP is not at that range it should return `answer.otherranges.net` with TT
     res.setAddr('answer.otherranges.net');
     res.setTTL(15);
 
-    return res;
+    return;
 }
 ``` 
 
@@ -72,13 +72,13 @@ async function onRequest(req: IRequest, res: IResponse) {
         res.setAddr('answer.formyiprange.net'); // It is, set 'addr' for answer
         res.setTTL(10); // Set TTL
 
-        return res;
+        return;
     }
     // IP is not in that range
     res.setAddr('answer.otherranges.net');
     res.setTTL(15);
 
-    return res;
+    return;
 }
 ```
 
@@ -121,8 +121,8 @@ We will use `lookupCity` function three arguments (user IP, city geoname ID and 
 
 Now we implement the simple logic:
 ```typescript
-    const userInRadius = await lookupCity(req.ip, cityToCheckGeoNameId, distanceThreshold); // 100km from Amsterdam?
-    if(userInRadius  === true) { // if 'yes'
+    const userInRadius = await lookupCity(req.ip, cityToCheckGeoNameId, distanceThreshold);
+    if(userInRadius  === true) { // 'yes', user is in 100km from Amsterdam
         res.setAddr(cityToCheckAnswer); // set answer for Amsterdam
         return;
     }
@@ -138,8 +138,8 @@ const distanceThreshold = 100; // 100 km radius
 const defaultAnswer = 'othercity.myanswer.net'; // answer for other cities
 
 async function onRequest(req: IRequest, res: IResponse) {
-    const userInRadius = await lookupCity(req.ip, cityToCheckGeoNameId, distanceThreshold); // 100km from Amsterdam?
-    if(userInRadius  === true) { // if 'yes'
+    const userInRadius = await lookupCity(req.ip, cityToCheckGeoNameId, distanceThreshold);
+    if(userInRadius  === true) { // 'yes', user is in 100km from Amsterdam
         res.setAddr(cityToCheckAnswer); // set answer for Amsterdam
         return;
     }
@@ -173,8 +173,8 @@ Now, if values are equal - we'll return random answer from our array:
     // if Performance values are equal - return random answer
     if(jsDelivrPerf == googleCloudPerf) {
         const randomAnswer = answers[Math.floor(Math.random()*answers.length)];
-        response.setAddr(randomAnswer);
-        return response;
+        res.setAddr(randomAnswer);
+        return;
     }
 ```
 And if those are not equal - return answer from CDN with higher performance:
@@ -182,8 +182,8 @@ And if those are not equal - return answer from CDN with higher performance:
     // get answer based on higher performance
     const answer = (jsDelivrPerf > googleCloudPerf) ? answers[0] : answers[1];
 
-    response.setAddr(answer); // return answer
-    return response
+    res.setAddr(answer); // return answer
+    return;
 ```
 As the result, we get our final script:
 ```typescript
@@ -192,7 +192,7 @@ const answers = [
     'googlecloud.myanswer.net'
 ];
 
-async function onRequest(request: IRequest, response: IResponse) {
+async function onRequest(req: IRequest, res: IResponse) {
     // get Performance values
     const jsDelivrPerf = fetchCdnRumPerformance('jsdelivr-cdn');
     const googleCloudPerf = fetchCdnRumPerformance('google-cloud-cdn');
@@ -200,15 +200,15 @@ async function onRequest(request: IRequest, response: IResponse) {
     // if Performance values are equal - return random answer
     if(jsDelivrPerf == googleCloudPerf) {
         const randomAnswer = answers[Math.floor(Math.random()*answers.length)];
-        response.setAddr(randomAnswer);
-        return response;
+        res.setAddr(randomAnswer);
+        return;
     }
 
     // get answer based on higher performance
     const answer = (jsDelivrPerf > googleCloudPerf) ? answers[0] : answers[1];
 
-    response.setAddr(answer); // return answer
-    return response;
+    res.setAddr(answer); // return answer
+    return;
 }
 ```
 
@@ -276,7 +276,7 @@ async function onRequest(req: IRequest, res: IResponse) {
     res.setTTL(15);
 
     if (!req.location.country) { // unable to determine user country or it is empty
-        return res;
+        return;
     }
     ...
 }
@@ -290,7 +290,7 @@ async function onRequest(req: IRequest, res: IResponse) {
     res.setTTL(15); // And default TTL
 
     if (!req.location.country) { // If no country at request
-        return res; // Use default answer
+        return; // Use default answer
     }
     
     for (let country of countries) {
@@ -300,7 +300,7 @@ async function onRequest(req: IRequest, res: IResponse) {
         }
     }
 
-    return res; // Return new res, or default if no country matches
+    return; // Return new res, or default if no country matches
 }
 ```
 
@@ -405,7 +405,7 @@ async function onRequest(req: IRequest, res: IResponse) {
         if (geoFilteredCandidates.length) {
             res.setAddr(getRandomElement(geoFilteredCandidates).cname);
             res.setTTL(defaultTtl);
-            return res;
+            return;
         }
     }
     ...
@@ -417,7 +417,7 @@ async function onRequest(req: IRequest, res: IResponse) {
     ...
     res.setAddr('answer.othercountries.net');
     res.setTTL(defaultTtl);
-    return res;
+    return;
 }
 ```
 We are done, here is our script :
@@ -479,12 +479,12 @@ async function onRequest(req: IRequest, res: IResponse) {
         if (geoFilteredCandidates.length) {
             res.setAddr(getRandomElement(geoFilteredCandidates).cname);
             res.setTTL(defaultTtl);
-            return res;
+            return;
         }
     }
     res.setAddr('answer.othercountries.net');
     res.setTTL(defaultTtl);
-    return res;
+    return;
 }
 ```
 So, now if we dig our balancer with French IP we randomly get either:

@@ -1,8 +1,9 @@
 # Writing code of your Custom FlexBalancer Answer.
 
 * [Check if user ip is at specific range.](#specificrange)
-* [City Lookup based answer](#citybased)
-* [Choice based on CDN RUM uptime](#cdnuptime)
+* [City Lookup based answer.](#citybased)
+* [Choice based on CDN RUM uptime.](#cdnuptime)
+* [Uptime Monitors based answer.](#monuptime)
 * [Different answers for different countries.](#diffcountries)
 * [Countries based answers with random selection.](#countrieswithrandom)
 
@@ -98,7 +99,7 @@ testcustom.0b62ec.flexbalancer.net. 15 IN CNAME answer.otherranges.net.
 
 Pretty simple, isn't it?
 
-## City Lookup based answer <a name="citybased">
+## City Lookup based answer. <a name="citybased">
 
 We provide useful set of `lookup-type` functions - those can get user location information based on user IP.
 
@@ -156,7 +157,7 @@ And tests show us expected answer:
 testcustom.0b62ec.flexbalancer.net. 10 IN CNAME amsterdam.myanswer.net.
 ```
 
-## Choice based on CDN RUM uptime <a name="cdnuptime">
+## Choice based on CDN RUM uptime. <a name="cdnuptime">
 
 Let's imagine that you have two answers hosted on two different CDN providers: `jsdelivr.myanswer.net` and `googlecloud.myanswer.net`.
 
@@ -220,6 +221,22 @@ async function onRequest(req: IRequest, res: IResponse) {
 ```
 
 And that's it!
+So now we get either:
+```
+;; ANSWER SECTION:
+testcustom1.0b62ec.flexbalancer.net. 10 IN CNAME jsdelivr.myanswer.net.
+```
+or
+```
+;; ANSWER SECTION:
+testcustom1.0b62ec.flexbalancer.net. 10 IN CNAME googlecloud.myanswer.net.
+```
+depending on best CDN uptime.
+
+There is another way to perform balancing based on `Uptime`, let's take `Monitors-based` example.
+
+## Uptime Monitors based answer. <a name="monuptime">
+
 
 Let's take a look at a little bit more complicated case.
 

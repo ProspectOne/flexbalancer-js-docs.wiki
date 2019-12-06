@@ -100,57 +100,54 @@ Pretty simple, isn't it?
 
 ## City Lookup based answer <a name="citybased">
 
-We provide useful set of `lookup-type` functions - those can get user location information based on user IP. For example, you want to assign specific answer for all users from `Amsterdam`.
+We provide useful set of `lookup-type` functions - those can get user location information based on user IP. For example, you want to assign specific answer for all users at 100km radius from `Amsterdam`. From [MaxMind GeoLite2 Databases](https://dev.maxmind.com/geoip/geoip2/geolite2/) we get `Amsterdam` geoname ID and it is equal to `2759794`.
+
+Our `lookup` functions can be used with `ip` as a single parameter and also accept additional parameters:
+```typescript
+lookupCity(ip: string) // We won't need this now. And in most cases we have that info at req.location.city
+...
+lookupCity(ip: string, target: number, threshold: number) // This is one we ware going to use
+```
+You can find out more information in our documentation [[Custom Answers API|Custom-Answers-API]]
 
 First let's define city and answers:
 ```typescript
-const cityToCheck = 'Amsterdam'; // our city name criteria
+const cityToCheckGeoNameId = 2759794; // our city geoname ID
 const cityToCheckAnswer = 'amsterdam.myanswer.net'; // answer for that city
+const distanceThreshold = 100; // 100 km radius
 const defaultAnswer = 'othercity.myanswer.net'; // answer for other cities
 ```
-We will use `lookupCity` function with one argument (user IP), that returns Promise. If resolved - it gives us object that implements `ICityResponse`:
-```typescript
-declare interface ICityResponse {
-    readonly name: string;
-    readonly geonameId: number;
-}
-```
-So we will have city name (that we will need now) and [MaxMind GeoLite2 Databases](https://dev.maxmind.com/geoip/geoip2/geolite2/) geoname ID (we won't need it now, but you can use it as criteria, it is unique and assigned to every city).
+We will use `lookupCity` function three arguments (user IP, city geoname ID and threshold), that returns Promise. If resolved - it gives us `bool` result.
 
 Now we implement the simple logic:
 ```typescript
-    const city = await lookupCity(request.ip); // get city response
-    if(city && city.name == cityToCheck) { // if is equal to Amsterdam
-        response.setAddr(cityToCheckAnswer); // set answer for Amsterdam
-        return response;
+    const userInRadius = await lookupCity(req.ip, cityToCheckGeoNameId, distanceThreshold); // 100km from Amsterdam?
+    if(userInRadius  === true) { // if 'yes'
+        res.setAddr(cityToCheckAnswer); // set answer for Amsterdam
+        return;
     }
-    response.setAddr(defaultAnswer); // It is not Amsterdam, return answer for other cities
-    return response;
+    res.setAddr(defaultAnswer); // It is not Amsterdam, return answer for other cities
+    return;
 ```
 
 So we have script:
 ```typescript
-const cityToCheck = 'Amsterdam'; // our city name criteria
+const cityToCheckGeoNameId = 2759794; // our city geoname ID
 const cityToCheckAnswer = 'amsterdam.myanswer.net'; // answer for that city
+const distanceThreshold = 100; // 100 km radius
 const defaultAnswer = 'othercity.myanswer.net'; // answer for other cities
 
-async function onRequest(request: IRequest, response: IResponse) {
-    const city = await lookupCity(request.ip); // get city response
-    if(city && city.name == cityToCheck) { // if is equal to Amsterdam
-        response.setAddr(cityToCheckAnswer); // set answer for Amsterdam
-        return response;
+async function onRequest(req: IRequest, res: IResponse) {
+    const userInRadius = await lookupCity(req.ip, cityToCheckGeoNameId, distanceThreshold); // 100km from Amsterdam?
+    if(userInRadius  === true) { // if 'yes'
+        res.setAddr(cityToCheckAnswer); // set answer for Amsterdam
+        return;
     }
-    response.setAddr(defaultAnswer); // It is not Amsterdam, return answer for other cities
-    return response;
+    res.setAddr(defaultAnswer); // It is not Amsterdam, return answer for other cities
+    return;
 }
 ```
-Our `lookup` functions can also accept additional parameters:
-```typescript
-lookupContinent(ip: string):
-...
-lookupContinent(ip: string, target: TContinent, threshold: number)
-```
-You can find out more information in our documentation [[Custom Answers API|Custom-Answers-API]]
+
 
 ## Choice based on CDN RUM uptime <a name="cdnuptime">
 

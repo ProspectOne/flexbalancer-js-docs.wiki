@@ -255,7 +255,22 @@ Notice, that Monitor IDs must be of `TMonitor` type:
 ```typescript
 declare type TMonitor = 593 | 594; // your monitor IDs
 ```
-Now, let's write our script. It will be quite similar to our previous example so we won't explain it in details:
+And we are going to use *fetchMonitorUptime(monitor: TMonitor)* and *isMonitorOnline(monitor: TMonitor)* functions, described at [[Custom Answers API|Custom-Answers-API]].
+
+Now, let's write our script. First, we check if our monitors are online:
+```typescript
+    // check if Monitors are online
+    const firstOnline = isMonitorOnline(answerOne.monitor);
+    const secondOnline = isMonitorOnline(answerTwo.monitor);
+```
+And fetch uptime results or set uptime to 0 depending on online status:
+```typescript
+    // get Monitor Uptime values if Monitors are online, otherwise set it to 0
+    const firstUp = (firstOnline === true) ? fetchMonitorUptime(answerOne.monitor) : 0;
+    const secondUp = (secondOnline === true) ? fetchMonitorUptime(answerTwo.monitor) : 0;
+```
+The rest of the code will be quite similar to our previous example so we won't explain it in details.
+Finally, we get:
 ```typescript
 const answerOne = {
     answer: 'first.myanswer.net',
@@ -267,9 +282,13 @@ const answerTwo = {
 }; // 'second' answer and its monitor
 
 async function onRequest(req: IRequest, res: IResponse) {
-    // get Monitor Uptime values
-    const firstUp = fetchMonitorUptime(answerOne.monitor);
-    const secondUp = fetchMonitorUptime(answerTwo.monitor);
+    // check if Monitors are online
+    const firstOnline = isMonitorOnline(answerOne.monitor);
+    const secondOnline = isMonitorOnline(answerTwo.monitor);
+    
+    // get Monitor Uptime values if Monitors are online, otherwise set it to 0
+    const firstUp = (firstOnline === true) ? fetchMonitorUptime(answerOne.monitor) : 0;
+    const secondUp = (secondOnline === true) ? fetchMonitorUptime(answerTwo.monitor) : 0;
 
     // if Uptime values are equal - return random answer
     if(firstUp == secondUp) {

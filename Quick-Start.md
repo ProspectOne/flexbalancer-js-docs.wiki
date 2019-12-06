@@ -74,7 +74,7 @@ So, according to rules that you have defined at Custom Answer, it should return 
 
 And it does! That means your FlexBalancer works perfectly!
 
-You may want to take a look at our [[Quick Tutorial|Quick-Tutorial]] and at more complicated script samples stored at our repository.
+You may want to take a look at our [[Tutorial|Tutorial]] and at more complicated script samples stored at our repository.
 
 ## Edit FlexBalancer with custom answer
 

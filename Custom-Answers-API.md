@@ -202,7 +202,7 @@ For example, it can be:
 ```typescript
 declare type TMonitor = 307 | 308;
 ```
-If user has created monitors that got ids 307 and 308.
+If the user has created monitors that got the ids 307 and 308.
 ***
 **TSubnetMask**
 

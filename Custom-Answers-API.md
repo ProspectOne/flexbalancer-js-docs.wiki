@@ -121,14 +121,14 @@ We have prepared list of helpful types and functions that can be used inside you
 
 **TIp**
 
-IP-address type.
+The IP-address type.
 ```typescript
 declare type TIp = string;
 ```
 ***
 **TCountry**
 
-This enumeration contains countries ISO-codes.
+This enumeration contains the countries ISO-codes.
 ```typescript
 declare type TCountry = 'DZ' | 'AO' | 'BJ' | 'BW' | 'BF' ...  'PR' | 'GU';
 ```
@@ -136,14 +136,14 @@ See [ISO codes on Wikipedia](http://en.wikipedia.org/wiki/ISO_3166-1_alpha-2#Off
 ***
 **TContinent**
 
-ISO codes for the continents enumeration.
+The ISO codes for the continents enumeration.
 ```typescript
 declare type TContinent = 'AF' | 'AS' | 'EU' | 'NA' | 'OC' | 'SA';
 ```
 ***
 **TState**
 
-ISO codes for the US states.
+The ISO codes for the US states.
 ```typescript
 declare type TState = 'AL' | 'AK' | 'AZ' | 'AR' | 'CA' ...  'WI' | 'WY';
 ```
@@ -151,7 +151,7 @@ See [US-states ISO codes on Wikipedia](https://en.wikipedia.org/wiki/ISO_3166-2:
 ***
 **TCDNProvider**
 
-This type represents list of the CDN providers aliases.
+This type represents the list of the CDN providers aliases.
 
 ```typescript
 /**
@@ -161,7 +161,7 @@ This type represents list of the CDN providers aliases.
  */
 declare type TCDNProvider = 'belugacdn' | 'ovh-cdn' | ... | 'medianova';
 ```
-Aliases for CDN Providers:
+The aliases for the CDN Providers:
 
 | Alias | CDN Provider |
 |:------|:----------------|

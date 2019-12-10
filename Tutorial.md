@@ -1,11 +1,11 @@
 # Writing code of your Custom FlexBalancer Answer.
 
-* [Check if user ip is at specific range.](#specificrange)
-* [City Lookup based answer.](#citybased)
-* [Choice based on CDN RUM uptime.](#cdnuptime)
-* [Uptime Monitors based answer.](#monuptime)
-* [Different answers for different countries.](#diffcountries)
-* [Countries based answers with random selection.](#countrieswithrandom)
+* [Lesson 1: Check if user ip is at specific range.](#specificrange)
+* [Lesson 2: City Lookup based answer.](#citybased)
+* [Lesson 3: Choice based on CDN RUM uptime or performance.](#cdnuptime)
+* [Lesson 4: Uptime Monitors based answer.](#monuptime)
+* [Lesson 5: Different answers for different countries.](#diffcountries)
+* [Lesson 6: Countries based answers with random selection.](#countrieswithrandom)
 
 First of all, couple of words regarding script structure. All main Custom Answer logic is placed inside asynchronous function `onRequest`. It has two params: `req` (Request) and `res` (Response). 
 
@@ -14,7 +14,7 @@ First of all, couple of words regarding script structure. All main Custom Answer
 
 Our types, interfaces and functions are described here: [[Custom-Answers-API|Custom-Answers-API]] 
 
-## Check if user ip is at specific range. <a name="specificrange"></a>
+## Lesson 1: Check if user ip is at specific range. <a name="specificrange"></a>
 
 First of all, let's create the simpliest answer. It will check user ip and if it is in specific range - return `answer.formyiprange.net` with TTL 10. If it is not - return `answer.otherranges.net` with TTL 15.
 
@@ -99,7 +99,7 @@ testcustom.0b62ec.flexbalancer.net. 15 IN CNAME answer.otherranges.net.
 
 Pretty simple, isn't it?
 
-## City Lookup based answer. <a name="citybased">
+## Lesson 2: City Lookup based answer. <a name="citybased">
 
 We provide useful set of `lookup-type` functions - those can get user location information based on user IP.
 
@@ -157,7 +157,7 @@ And tests show us expected answer:
 testcustom.0b62ec.flexbalancer.net. 10 IN CNAME amsterdam.myanswer.net.
 ```
 
-## Choice based on CDN RUM uptime. <a name="cdnuptime">
+## Lesson 3: Choice based on CDN RUM uptime or performance. <a name="cdnuptime">
 
 Let's imagine that you have two answers hosted on two different CDN providers: `jsdelivr.myanswer.net` and `googlecloud.myanswer.net`.
 
@@ -235,7 +235,7 @@ depending on best CDN uptime.
 
 There is another way to perform balancing based on `Uptime`, let's take `Monitors-based` example.
 
-## Uptime Monitors based answer. <a name="monuptime">
+## Lesson 4: Uptime Monitors based answer. <a name="monuptime">
 [PerfOps](https://perfops.net/) provides Monitor Uptime feature that allows you to set monitor to each of your answers and use that uptime statistics for balancing. Let's use that statistics in our example.
 
 Each monitor has its own ID, that is listed at ['Monitors page'](https://panel.perfops.net/monitors). In our example case that IDs are `593` for `first.myanswer.net` and `594` for `second.myanswer.net`.
@@ -321,7 +321,7 @@ depending on Monitor Uptimes.
 
 Let's take a look at a little bit more complicated case.
 
-## Different answers for different countries. <a name="diffcountries"></a>
+## Lesson 5: Different answers for different countries. <a name="diffcountries"></a>
 
 Imagine that you have three different 'addresses' for the US, France and Ukraine. Those are 'us.myanswers.net', 'fr.myanswers.net' and 'ua.myanswers.net'. And you want to use country-based answer depending on location user came from.
 
@@ -433,7 +433,7 @@ testcustom.0b62ec.flexbalancer.net. 15 IN CNAME answer.othercountries.net.
 ```
 Works great!
 
-## Countries based answers with random selection. <a name="countrieswithrandom"></a>
+## Lesson 6: Countries based answers with random selection. <a name="countrieswithrandom"></a>
 
 Now, let's create more complicated answer. This is modified and simplified (with Monitors removed) version of one of our sample scripts (also available at our repository).
 

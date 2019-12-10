@@ -1,6 +1,6 @@
 # FlexBalancer Custom Answers API
 1. [Application](#application)
-    * [Main function (onRequest)](#main-function)
+    * [The Main function (onRequest)](#main-function)
     * [Interfaces](#interfaces)
 2. [Provided functions](#provided-functions)
     * [Types](#types)
@@ -32,7 +32,7 @@ function onRequest(req: IRequest, res: IResponse) {
 
 As you can see, we have chosen [TypeScript](https://www.typescriptlang.org/) as a programming language for our Custom Answers. It has a lot of advantages and in most cases does not cause any problems for people who used JavaScript before.  
 
-### Main Function
+### The Main Function
 
 **onRequest(request: IRequest, response: IResponse)**
 

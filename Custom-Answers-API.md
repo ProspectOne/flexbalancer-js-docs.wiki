@@ -547,7 +547,8 @@ Example:
 
 ```typescript
 async function onRequest(req: IRequest, res: IResponse) {
-    if(lookupAsn(req.ip) == 'AS15169') {
+    let asnInfo = lookupAsn(req.ip);
+    if(asnInfo && asnInfo.autonomousSystemNumber == 'AS15169') {
         ...​
         return res;
     }

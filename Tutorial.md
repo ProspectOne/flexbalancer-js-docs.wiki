@@ -1,24 +1,24 @@
 # Writing code of your Custom FlexBalancer Answer.
 
-* [Lesson 1: Check if user ip is at specific range.](#specificrange)
+* [Lesson 1: Check if the user ip is at specific range.](#specificrange)
 * [Lesson 2: City Lookup based answer.](#citybased)
-* [Lesson 3: Choice based on CDN RUM uptime or performance.](#cdnuptime)
-* [Lesson 4: Uptime Monitors based answer.](#monuptime)
+* [Lesson 3: Choice based on the CDN RUM uptime or performance.](#cdnuptime)
+* [Lesson 4: The answer based on Uptime Monitors.](#monuptime)
 * [Lesson 5: Different answers for different countries.](#diffcountries)
 * [Lesson 6: Countries based answers with random selection.](#countrieswithrandom)
 
-First of all, couple of words regarding script structure. All main Custom Answer logic is placed inside asynchronous function `onRequest`. It has two params: `req` (Request) and `res` (Response). 
+First of all, couple of words regarding the script structure. All main Custom Answer logic is placed inside the 'Main' function `onRequest`. It has two params: `req` (Request) and `res` (Response). 
 
-* **req** (Request) - provides you with all available information regarding requesting user.
-* **res** (Response) - helps you to form specific answer, has `setAddr` and `setTTL` methods for that.
+* **req** (Request) - provides you with all available information regarding user request.
+* **res** (Response) - helps you to form the specific answer, has `setAddr` and `setTTL` methods for that.
 
 Our types, interfaces and functions are described here: [[Custom-Answers-API|Custom-Answers-API]] 
 
-## Lesson 1: Check if user ip is at specific range. <a name="specificrange"></a>
+## Lesson 1: Check if the user ip is at specific range. <a name="specificrange"></a>
 
-First of all, let's create the simpliest answer. It will check user ip and if it is in specific range - return `answer.formyiprange.net` with TTL 10. If it is not - return `answer.otherranges.net` with TTL 15.
+First of all, let's create the simpliest answer. It will check the user ip and if it is in specific range - return `answer.formyiprange.net` with TTL 10. If it is not - return `answer.otherranges.net` with TTL 15.
 
-We have user IP at our IRequest interface:
+We have the user IP at our IRequest interface:
 
 ```typescript
     ...
@@ -26,21 +26,21 @@ We have user IP at our IRequest interface:
     ...
 ```
 
-So log in, proceed to FlexBalancers page, add new FlexBalancer with Custom answer, set fallback (we just made it as `fallback.mydomain.com`) and you will be redirected to Editing page. Flex creations and management is described at our 'Quick Start` Document - you may want to take a look at that: [[Quick Start|Quick-Start]] 
+So log in, proceed to the FlexBalancers page, add new FlexBalancer with the Custom answer, set a fallback (we just made it as `fallback.mydomain.com`) and you will be redirected to the Editing page. Flex creations and management is described at our 'Quick Start` Document - you may want to take a look at that: [[Quick Start|Quick-Start]] 
 
-Let's set up IP ranges for specific answer:
+Let's set up some IP ranges for specific answer:
 
 ```typescript
 const ipFrom = '134.249.200.0';
 const ipTo = '134.249.250.0';
 ```
 
-Let's presume that our current ip is at that range, so it should be processed by custom answer. You can use your own IP with own range, just be sure your IP is in that range.
+Let's presume that our current ip is at that range, so it should be processed by custom answer. You can use your own IP with own range, just be sure that your IP is in that range.
 
 So let's edit our 'onRequest' logic. We will use our predefined **isIpInRange(ip: TIp, startIp: TIp, endIp: TIp):boolean** function: 
 
 ```typescript
-async function onRequest(req: IRequest, res: IResponse) {
+function onRequest(req: IRequest, res: IResponse) {
     if (isIpInRange(req.ip, ipFrom, ipTo) === true) { // Check if IP is in range
         res.setAddr('answer.formyiprange.net'); // Set 'addr' for answer
         res.setTTL(10); // Set TTL
@@ -50,7 +50,7 @@ async function onRequest(req: IRequest, res: IResponse) {
 }
 ```
 
-And if IP is not at that range it should return `answer.otherranges.net` with TTL 15:
+And if the user IP is not at that range it should return `answer.otherranges.net` with TTL 15:
 
 ```typescript
     ...
@@ -68,7 +68,7 @@ So finally, our answer looks like:
 const ipFrom = '134.249.200.0';
 const ipTo = '134.249.250.0';
 
-async function onRequest(req: IRequest, res: IResponse) {
+function onRequest(req: IRequest, res: IResponse) {
     if (isIpInRange(req.ip, ipFrom, ipTo) === true) { // Check if IP is in range
         res.setAddr('answer.formyiprange.net'); // It is, set 'addr' for answer
         res.setTTL(10); // Set TTL
@@ -83,15 +83,15 @@ async function onRequest(req: IRequest, res: IResponse) {
 }
 ```
 
-Now press `Test and Publish` Button. This **is important** otherwise nothing will work.
+Now press the `Test and Publish` Button. This **is important** otherwise nothing will work.
 
-And now when we dig my balancer with IP address inside that range, we get:
+And now when we dig our balancer with the IP address inside that range, we get:
 ```
 ;; ANSWER SECTION:
 testcustom.0b62ec.flexbalancer.net. 10 IN CNAME answer.formyiprange.net.
 ```
 
-and if we are using another IP that is not in range we get
+and if we are using another IP that is not in the predefined range we get
 ```
 ;; ANSWER SECTION:
 testcustom.0b62ec.flexbalancer.net. 15 IN CNAME answer.otherranges.net.
@@ -101,9 +101,9 @@ Pretty simple, isn't it?
 
 ## Lesson 2: City Lookup based answer. <a name="citybased">
 
-We provide useful set of `lookup-type` functions - those can get user location information based on user IP.
+We provide useful set of `lookup-type` functions - those can get user location information based on the user IP.
 
-For example, you want to assign specific answer for all users at 100km radius from `Amsterdam`. From [MaxMind GeoLite2 Databases](https://dev.maxmind.com/geoip/geoip2/geolite2/) we get `Amsterdam` geoname ID and it is equal to `2759794`.
+For example, you want to assign specific answer for all users at 100km radius from `Amsterdam`. From [MaxMind GeoLite2 Databases](https://dev.maxmind.com/geoip/geoip2/geolite2/) we get the `Amsterdam` geoname ID and it is equal to `2759794`.
 
 Our `lookup` functions can be used with `ip` as a single parameter and also accept additional parameters:
 ```typescript
@@ -113,18 +113,18 @@ lookupCity(ip: string, target: number, threshold: number) // This is one we need
 ```
 You can find out more information in our documentation [[Custom Answers API|Custom-Answers-API]]
 
-First let's define city and answers:
+First let's define the city and the answers:
 ```typescript
 const cityToCheckGeoNameId = 2759794; // our city geoname ID
 const cityToCheckAnswer = 'amsterdam.myanswer.net'; // answer for that city
 const distanceThreshold = 100; // 100 km radius
 const defaultAnswer = 'othercity.myanswer.net'; // answer for other cities
 ```
-We will use `lookupCity` function three arguments (user IP, city geoname ID and threshold), that returns Promise. If resolved - it gives us `bool` result.
+We will use `lookupCity` function three arguments (user IP, city geoname ID and threshold), that returns `bool` result.
 
 Now we implement the simple logic:
 ```typescript
-    const userInRadius = await lookupCity(req.ip, cityToCheckGeoNameId, distanceThreshold);
+    const userInRadius = lookupCity(req.ip, cityToCheckGeoNameId, distanceThreshold);
     if(userInRadius  === true) { // 'yes', user is in 100km from Amsterdam
         res.setAddr(cityToCheckAnswer); // set answer for Amsterdam
         return;
@@ -140,8 +140,8 @@ const cityToCheckAnswer = 'amsterdam.myanswer.net'; // answer for that city
 const distanceThreshold = 100; // 100 km radius
 const defaultAnswer = 'othercity.myanswer.net'; // answer for other cities
 
-async function onRequest(req: IRequest, res: IResponse) {
-    const userInRadius = await lookupCity(req.ip, cityToCheckGeoNameId, distanceThreshold);
+function onRequest(req: IRequest, res: IResponse) {
+    const userInRadius = lookupCity(req.ip, cityToCheckGeoNameId, distanceThreshold);
     if(userInRadius  === true) { // 'yes', user is in 100km from Amsterdam
         res.setAddr(cityToCheckAnswer); // set answer for Amsterdam
         return;
@@ -151,17 +151,17 @@ async function onRequest(req: IRequest, res: IResponse) {
 }
 ```
 
-And tests show us expected answer:
+And our tests show us expected answer:
 ```
 ;; ANSWER SECTION:
 testcustom.0b62ec.flexbalancer.net. 10 IN CNAME amsterdam.myanswer.net.
 ```
 
-## Lesson 3: Choice based on CDN RUM uptime or performance. <a name="cdnuptime">
+## Lesson 3: Choice based on the CDN RUM uptime or performance. <a name="cdnuptime">
 
 Let's imagine that you have two answers hosted on two different CDN providers: `jsdelivr.myanswer.net` and `googlecloud.myanswer.net`.
 
-[CDNPerf](#https://www.cdnperf.com/) provides CDN Uptime value, based on RUM (Real User Metrics) data from users all over the world. You want to check that Uptimes and return answer from CDN with better uptime. And if uptimes are equal - return random answer. 
+[CDNPerf](#https://www.cdnperf.com/) provides the CDN Uptime value, based on the RUM (Real User Metrics) data from users all over the world. You want to check that Uptimes and return answer from CDN with better uptime. And if uptimes are equal - return random answer. 
 
 First, let make an array of our answers:
 ```typescript
@@ -170,7 +170,7 @@ const answers = [
     'googlecloud.myanswer.net'
 ];
 ```
-Then, get CDN Performance values, using `fetchCdnRumUptime` function, provided by our [[Custom Answers API|Custom-Answers-API]]:
+Then, get the CDN Performance values, using `fetchCdnRumUptime` function, provided by our [[Custom Answers API|Custom-Answers-API]]:
 ```typescript
     // get Uptime values
     const jsDelivrUp = fetchCdnRumUptime('jsdelivr-cdn');
@@ -185,7 +185,7 @@ Now, if values are equal - we'll return random answer from our array:
         return;
     }
 ```
-And if those are not equal - return answer from CDN with better uptime:
+And if those are not equal - return answer from the CDN with better uptime:
 ```typescript
     // get answer based on higher uptime
     const answer = (jsDelivrUp > googleCloudUp) ? answers[0] : answers[1];
@@ -200,7 +200,7 @@ const answers = [
     'googlecloud.myanswer.net'
 ];
 
-async function onRequest(req: IRequest, res: IResponse) {
+function onRequest(req: IRequest, res: IResponse) {
     // get Uptime values
     const jsDelivrUp = fetchCdnRumUptime('jsdelivr-cdn');
     const googleCloudUp = fetchCdnRumUptime('google-cloud-cdn');
@@ -231,14 +231,14 @@ or
 ;; ANSWER SECTION:
 testcustom.0b62ec.flexbalancer.net. 10 IN CNAME googlecloud.myanswer.net.
 ```
-depending on best CDN uptime.
+depending on the best CDN uptime.
 
 There is another way to perform balancing based on `Uptime`, let's take `Monitors-based` example.
 
-## Lesson 4: Uptime Monitors based answer. <a name="monuptime">
+## Lesson 4: The answer based on Uptime Monitors. <a name="monuptime">
 [PerfOps](https://perfops.net/) provides Monitor Uptime feature that allows you to set monitor to each of your answers and use that uptime statistics for balancing. Let's use that statistics in our example.
 
-Each monitor has its own ID, that is listed at ['Monitors page'](https://panel.perfops.net/monitors). In our example case that IDs are `593` for `first.myanswer.net` and `594` for `second.myanswer.net`.
+Each monitor has its own ID, that is listed at ['Monitors page'](https://panel.perfops.net/monitors). In our example case that IDs are `593` for the `first.myanswer.net` and `594` for the `second.myanswer.net`.
 
 First, let's describe our answers and related monitors:
 ```typescript
@@ -251,11 +251,11 @@ const answerTwo = {
     monitor: 594 as TMonitor
 }; // 'second' answer and its monitor
 ```
-Notice, that Monitor IDs must be of `TMonitor` type:
+Notice, that the Monitor IDs must be of `TMonitor` type:
 ```typescript
 declare type TMonitor = 593 | 594; // your monitor IDs
 ```
-And we are going to use *fetchMonitorUptime(monitor: TMonitor)* and *isMonitorOnline(monitor: TMonitor)* functions, described at [[Custom Answers API|Custom-Answers-API]].
+And we are going to use our *fetchMonitorUptime(monitor: TMonitor)* and *isMonitorOnline(monitor: TMonitor)* functions, described at [[Custom Answers API|Custom-Answers-API]].
 
 Now, let's write our script. First, we check if our monitors are online:
 ```typescript
@@ -281,7 +281,7 @@ const answerTwo = {
     monitor: 594 as TMonitor
 }; // 'second' answer and its monitor
 
-async function onRequest(req: IRequest, res: IResponse) {
+function onRequest(req: IRequest, res: IResponse) {
     // check if Monitors are online
     const firstOnline = isMonitorOnline(answerOne.monitor);
     const secondOnline = isMonitorOnline(answerTwo.monitor);
@@ -317,7 +317,7 @@ or
 ;; ANSWER SECTION:
 testcustom.0b62ec.flexbalancer.net. 10 IN CNAME second.myanswer.net.
 ```
-depending on Monitor Uptimes.
+depending on our Monitor Uptimes.
 
 Let's take a look at a little bit more complicated case.
 
@@ -341,7 +341,7 @@ And TCountry is the list of countries ISO-codes (can be found at [ISO codes on W
 declare type TCountry = 'DZ' | 'AO' | 'BJ' | 'BW' | 'BF' ...  'PR' | 'GU';
 ```
 
-First of all, let's create array of country objects
+First of all, let's create the array of country objects
 
 ```typescript
 const countries = [
@@ -363,20 +363,20 @@ const countries = [
 ];
 ```
 
-Let's set default response first, it will be used if user country is not in that countries list created above:
+Let's set the default response first, it will be used if the user country is not in that countries list created above:
 
 ```typescript
-async function onRequest(req: IRequest, res: IResponse) {
+function onRequest(req: IRequest, res: IResponse) {
     res.setAddr('answer.othercountries.net');
     res.setTTL(15);
     ...
 }
 ```
 
-So let's check & process the case when `country` is empty, does not have any value at `req`, and it will return default response:
+So let's check & process the case when `country` is empty, does not have any value at `req`, so it will return default response:
 
 ```typescript
-async function onRequest(req: IRequest, res: IResponse) {
+function onRequest(req: IRequest, res: IResponse) {
     res.setAddr('answer.othercountries.net');
     res.setTTL(15);
 
@@ -387,10 +387,10 @@ async function onRequest(req: IRequest, res: IResponse) {
 }
 ```
 
-Then, let's cycle through our country objects and if user country matches any of our listed countries - set appropriate answer.
+Then, let's cycle through our country objects and if the user country matches any of our listed countries - set the appropriate answer.
 
 ```typescript
-async function onRequest(req: IRequest, res: IResponse) {
+function onRequest(req: IRequest, res: IResponse) {
     res.setAddr('answer.othercountries.net'); // Set default addr
     res.setTTL(15); // And default TTL
 
@@ -421,12 +421,12 @@ with the US IP:
 ;; ANSWER SECTION:
 testcustom.0b62ec.flexbalancer.net. 12 IN CNAME us.myanswers.net.
 ```
-with IP from Ukraine:
+with the IP from Ukraine:
 ```
 ;; ANSWER SECTION:
 testcustom.0b62ec.flexbalancer.net. 11 IN CNAME ua.myanswers.net.
 ```
-And if we use, for example. Australian IP (that is not in the list) we get default answer:
+And if we use, for example, Australian IP (that is not in the list) we get the default answer:
 ```
 ;; ANSWER SECTION:
 testcustom.0b62ec.flexbalancer.net. 15 IN CNAME answer.othercountries.net.
@@ -477,7 +477,7 @@ const configuration = {
 };
 ```
 
-So, answer, for example, for France should be randomly picked one from `frone.myanswers.com` and `frtwo.myanswers.com`.
+So, the answer, for example, for France, should be randomly picked one from `frone.myanswers.com` and `frtwo.myanswers.com`.
 Let's define function for random selection:
 ```typescript
 /**
@@ -487,18 +487,18 @@ const getRandomElement = <T>(items: T[]): T => {
     return items[Math.floor(Math.random() * items.length)];
 };
 ```
-Now it is **onRequest** time! First of all let's parse our configuration and determine user country:
+Now it is **onRequest** time! First of all let's parse our configuration and determine the user country:
 ```typescript
-async function onRequest(req: IRequest, res: IResponse) {
+function onRequest(req: IRequest, res: IResponse) {
     const {countriesAnswersSets, providers, defaultTtl} = configuration; // Parse config
     
     let requestCountry = req.location.country as TCountry; // Get user country
     ...
 }
 ```
-Now, let's find if user country matches any of those listed in our configuration:
+Now, let's find if the user country matches any of those listed in our configuration:
 ```typescript
-async function onRequest(req: IRequest, res: IResponse) {
+function onRequest(req: IRequest, res: IResponse) {
     ...
     // Check if user country was detected and we have it in list
     if (requestCountry && countriesAnswersSets[requestCountry]) {
@@ -516,9 +516,9 @@ async function onRequest(req: IRequest, res: IResponse) {
     ...
 }
 ``` 
-And if we have user with country not listed at our configuration - we should return default answer:
+And if we have the user with a country not listed at our configuration - we should return the default answer:
 ```typescript
-async function onRequest(req: IRequest, res: IResponse) {
+function onRequest(req: IRequest, res: IResponse) {
     ...
     res.setAddr('answer.othercountries.net');
     res.setTTL(defaultTtl);
@@ -569,7 +569,7 @@ const getRandomElement = <T>(items: T[]): T => {
     return items[Math.floor(Math.random() * items.length)];
 };
 
-async function onRequest(req: IRequest, res: IResponse) {
+function onRequest(req: IRequest, res: IResponse) {
     const {countriesAnswersSets, providers, defaultTtl} = configuration; // Parse config
     
     let requestCountry = req.location.country as TCountry; // Get user country
@@ -592,7 +592,7 @@ async function onRequest(req: IRequest, res: IResponse) {
     return;
 }
 ```
-So, now if we dig our balancer with French IP we randomly get either:
+So, now if we dig our balancer with the French IP we randomly get either:
 ```
 ;; ANSWER SECTION:
 testcustom.0b62ec.flexbalancer.net. 20 IN CNAME frtwo.myanswers.com.

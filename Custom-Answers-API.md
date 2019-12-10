@@ -34,7 +34,7 @@ As you can see, we have chosen [TypeScript](https://www.typescriptlang.org/) as 
 
 ### Main Function
 
-*async* **onRequest(request: IRequest, response: IResponse)**
+**onRequest(request: IRequest, response: IResponse)**
 
 * **request** - *(IRequest)* - User request data passed to answer by flexbalancer.
 * **response** - *(IResponse)* - Answer response, that is modified by custom answer logic.

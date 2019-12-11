@@ -158,6 +158,10 @@ And our tests show us expected answer:
 testcustom.0b62ec.flexbalancer.net. 10 IN CNAME amsterdam.myanswer.net.
 ```
 
+## Lesson 2.1: The ASN Lookup usage. <a name="citybased">
+
+Another `lookup` function that we provide is `lookupAsn`. 
+
 ## Lesson 3: Choice based on the CDN RUM uptime or performance. <a name="cdnuptime">
 
 Let's imagine that you have two answers hosted on two different CDN providers: `jsdelivr.myanswer.net` and `googlecloud.myanswer.net`.

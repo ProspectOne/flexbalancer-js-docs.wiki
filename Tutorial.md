@@ -2,7 +2,8 @@
 
 * [Lesson 1: Check if the user ip is at specific range.](#specificrange)
 * [Lesson 2: City Lookup based answer.](#citybased)
-* [Lesson 3: Choice based on the CDN RUM uptime or performance.](#cdnuptime)
+* [Lesson 3: Choice based on the CDN RUM uptime.](#cdnuptime)
+* [Lesson 3.1: CDN RUM performance based choice.](#cdnperformance)
 * [Lesson 4: The answer based on Uptime Monitors.](#monuptime)
 * [Lesson 5: Different answers for different countries.](#diffcountries)
 * [Lesson 6: Countries based answers with random selection.](#countrieswithrandom)
@@ -170,7 +171,7 @@ const answers = [
     'googlecloud.myanswer.net'
 ];
 ```
-Then, get the CDN Performance values, using `fetchCdnRumUptime` function, provided by our [[Custom Answers API|Custom-Answers-API]]:
+Then, get the CDN Uptime values, using `fetchCdnRumUptime` function, provided by our [[Custom Answers API|Custom-Answers-API]]:
 ```typescript
     // get Uptime values
     const jsDelivrUp = fetchCdnRumUptime('jsdelivr-cdn');
@@ -232,6 +233,64 @@ or
 testcustom.0b62ec.flexbalancer.net. 10 IN CNAME googlecloud.myanswer.net.
 ```
 depending on the best CDN uptime.
+
+## Lesson 3.1: CDN RUM performance based choice. <a name="cdnperformance">
+
+[CDNPerf](#https://www.cdnperf.com/) also provides the CDN Performance value, also based on the Real User Metrics data collected from users all over the world. So you can use that performance as the criteria.
+
+The code is very similar to the previous one - let's just focus on differences. [[Custom Answers API|Custom-Answers-API]] provides `fetchCdnRumPerformance` function, all we need is to modify the code of the previous lesson:
+
+```typescript
+    // get Performance values
+    const jsDelivrPerf = fetchCdnRumPerformance('jsdelivr-cdn');
+    const googleCloudPerf = fetchCdnRumPerformance('google-cloud-cdn');
+```
+If the performances are not equal - we return answer from the CDN with faster performance. This is quite opposite to Uptime - the bigger Uptime is - the better and the lower Performance value is (query speed in milliseconds) - the faster query speed is:
+```typescript
+    // get answer based on faster performance
+    const answer = (jsDelivrPerf < googleCloudUp) ? answers[0] : answers[1];
+
+    res.setAddr(answer); // return answer
+    return;
+```
+As the result, we get our script:
+```typescript
+const answers = [
+    'jsdelivr.myanswer.net',
+    'googlecloud.myanswer.net'
+];
+
+function onRequest(req: IRequest, res: IResponse) {
+    // get Performance values
+    const jsDelivrPerf = fetchCdnRumPerformance('jsdelivr-cdn');
+    const googleCloudPerf = fetchCdnRumPerformance('google-cloud-cdn');
+
+    // if query speeds are equal - return random answer
+    if(jsDelivrPerf == googleCloudPerf) {
+        const randomAnswer = answers[Math.floor(Math.random()*answers.length)];
+        res.setAddr(randomAnswer);
+        return;
+    }
+
+    // get answer based on faster performance
+    const answer = (jsDelivrPerf < googleCloudUp) ? answers[0] : answers[1];
+
+    res.setAddr(answer); // return answer
+    return;
+}
+```
+
+So we get either:
+```
+;; ANSWER SECTION:
+testcustom.0b62ec.flexbalancer.net. 10 IN CNAME jsdelivr.myanswer.net.
+```
+or
+```
+;; ANSWER SECTION:
+testcustom.0b62ec.flexbalancer.net. 10 IN CNAME googlecloud.myanswer.net.
+```
+depending on the faster CDN performance.
 
 There is another way to perform balancing based on `Uptime`, let's take `Monitors-based` example.
 

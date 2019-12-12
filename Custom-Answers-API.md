@@ -19,18 +19,7 @@
 
 ## Application 
 
-The typical format for Custom Answer is:
-
-```typescript
-function onRequest(req: IRequest, res: IResponse) {
-    // Logic goes here
-    ...
-    res.setAddr('myanswer.net');
-    return res;
-}
-```
-
-As you can see, we have chosen [TypeScript](https://www.typescriptlang.org/) as a programming language for our Custom Answers. It has a lot of advantages and in most cases does not cause any problems for people who used JavaScript before.  
+We have chosen [TypeScript](https://www.typescriptlang.org/) as a programming language for our Custom Answers. It has a lot of advantages and in most cases does not cause any problems for people who used JavaScript before.  
 
 ### The Main Function
 
@@ -56,7 +45,7 @@ function onRequest(req: IRequest, res: IResponse) {
 }
 ```
 
-Interfaces implemented by `request` and `response` : 
+The interfaces implemented by `request` and `response` : 
 
 ### Interfaces
 
@@ -111,11 +100,11 @@ declare interface IResponse {
     setTTL(ttl: number): void;
 }
 ```
-Types that are used at that interfaces are listed at section below.
+Types that are used at that interfaces are listed at the section below.
 
 ## Provided functions
 
-We have prepared list of helpful types and functions that can be used inside your application.
+We have prepared the list of helpful types and functions that can be used inside your application.
 
 ### Types
 
@@ -128,7 +117,7 @@ declare type TIp = string;
 ***
 **TCountry**
 
-This enumeration contains the countries ISO-codes.
+This enumeration contains countries ISO-codes.
 ```typescript
 declare type TCountry = 'DZ' | 'AO' | 'BJ' | 'BW' | 'BF' ...  'PR' | 'GU';
 ```
@@ -151,7 +140,7 @@ See [US-states ISO codes on Wikipedia](https://en.wikipedia.org/wiki/ISO_3166-2:
 ***
 **TCDNProvider**
 
-This type represents the list of the CDN providers aliases.
+This type represents the list of the CDN providers aliases:
 
 ```typescript
 /**
@@ -187,7 +176,7 @@ The aliases for the CDN Providers:
 ***
 **TMonitor**
 
-This type is generated based on the list of your monitors IDs. If you don't have any - it is empty.
+This type is generated based on the list of your monitors IDs. If you don't have any - it is equal to `null`.
 
 ```typescript
 /**
@@ -195,14 +184,14 @@ This type is generated based on the list of your monitors IDs. If you don't have
  * monitor IDs, which are available
  * for usage inside custom code
  */
-declare type TMonitor = ;
+declare type TMonitor = null;
 ```
 
 For example, it can be:
 ```typescript
 declare type TMonitor = 307 | 308;
 ```
-If the user has created monitors that got the ids 307 and 308.
+If you have created monitors that got the ids 307 and 308.
 ***
 **TSubnetMask**
 
@@ -216,7 +205,7 @@ declare type TSubnetMask = string;
 **TLocationSelectorCountry**
 **TLocationSelectorContinent**
 
-That types are related fo the second param at *fetchCdnRumUptime*, *fetchCdnRumPerformance* functions, listed below. Used to determine location type for search by the ISO code.
+That types are related fo the second param of *fetchCdnRumUptime*, *fetchCdnRumPerformance* functions, that are listed below. Are used to determine location type for search by the ISO code.
 
 ```typescript
 declare type TLocationSelectorState = 'state';
@@ -230,7 +219,7 @@ declare type TLocationSelectorContinent = 'continent';
 
 * **monitor** - *(TMonitor)* - User Monitor ID.
 
-Returns monitor uptime value, a monitor id is passed as an argument.
+Returns your monitor uptime value, a monitor id is passed as an argument.
 
 Example:
 
@@ -248,7 +237,7 @@ function onRequest(req: IRequest, res: IResponse) {
 
 * **monitor** - *(TMonitor)* - User Monitor ID.
 
-Returns boolean value depending on monitor online status (active/inactive).
+Returns boolean value depending on your monitor online status (active/inactive).
 
 Example:
 
@@ -304,7 +293,7 @@ function onRequest(req: IRequest, res: IResponse) {
 
 * **provider** - *(TCDNProvider)* - provider alias, described at `Types` section.
 
-Similar to the previous function but returns the RUM Performance value. Returns world performance value.
+Similar to the previous function but returns World RUM Performance value.
 
 Example:
 
@@ -342,7 +331,7 @@ function onRequest(req: IRequest, res: IResponse) {
 
 * **ip** - *(string)* - the IP to find result for.
 
-Finds the city IP belongs to. Returns result that implements  `ICityResponse`:
+Finds the city IP belongs to. Returns a result that implements  `ICityResponse`:
 
 ```typescript
 declare interface ICityResponse {
@@ -373,7 +362,7 @@ This function also accepts additional parameters `target` and `threshold`:
 * **target** - *(number)* - the targeted city geoname id. Can be found at [MaxMind GeoLite2 Databases](https://dev.maxmind.com/geoip/geoip2/geolite2/)
 * **threshold** - *(number)* - the distance threshold.
 
-Finds if provided IP belongs to the particular city. Returns `boolean`.
+Finds if the IP provided belongs to the particular city. Returns `boolean`.
 
 Example:
 
@@ -391,7 +380,7 @@ function onRequest(req: IRequest, res: IResponse) {
 
 * **ip** - *(string)* - the IP to find result for.
 
-Finds the US state the provided IP belongs to. Returns result that implements  `IStateResponse` :
+Finds the US state the IP provided belongs to. Returns a result that implements  `IStateResponse` :
 
 ```typescript
 declare interface IStateResponse {
@@ -423,7 +412,7 @@ This function also accepts additional parameters `target` and `threshold`:
 * **target** - *(TState)* - the country ISO code.
 * **threshold** - *(number)* - the distance threshold.
 
-Finds if the provided IP belongs to the particular US State. Returns `boolean`.
+Finds if the IP provided belongs to the particular US State. Returns `boolean`.
 
 Example:
 
@@ -441,7 +430,7 @@ function onRequest(req: IRequest, res: IResponse) {
 
 * **ip** - *(string)* - the IP to find result for.
 
-Finds the country the provided IP belongs to. Returns result that implements `ICountryResponse`:
+Finds the country the IP provided belongs to. Returns a result that implements `ICountryResponse`:
 
 ```typescript
 declare interface ICountryResponse {
@@ -471,7 +460,7 @@ This function also accepts additional parameters `target` and `threshold`:
 * **target** - *(TCountry)* - the country ISO code.
 * **threshold** - *(number)* - the distance threshold.
 
-Finds if the provided IP belongs to particular country. Returns `boolean`.
+Finds if the IP provided belongs to the particular country. Returns `boolean`.
 
 Example:
 
@@ -489,7 +478,7 @@ function onRequest(req: IRequest, res: IResponse) {
 
 * **ip** - *(string)* - the IP to find result for.
 
-Finds the continent the provided IP belongs to. Returns result that implements `IContinentResponse`:
+Finds the continent the IP provided belongs to. Returns a result that implements `IContinentResponse`:
 
 ```typescript
 declare interface IContinentResponse {
@@ -519,7 +508,7 @@ This function also accepts additional parameters `target` and `threshold`:
 * **target** - *(TContinent)* - the continent ISO code.
 * **threshold** - *(number)* - the distance threshold.
 
-Finds if the provided IP belongs to the particular continent. Returns `boolean`.
+Finds if the IP provided belongs to the particular continent. Returns `boolean`.
 
 Example:
 

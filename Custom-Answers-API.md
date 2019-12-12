@@ -212,16 +212,16 @@ Implement if you need to use a subnet parameter.
 declare type TSubnetMask = string;
 ```
 ***
-**TRUMLocationSelectorState**
-**TRUMLocationSelectorCountry**
-**TRUMLocationSelectorContinent**
+**TLocationSelectorState**
+**TLocationSelectorCountry**
+**TLocationSelectorContinent**
 
 That types are related fo the second param at *fetchCdnRumUptime*, *fetchCdnRumPerformance* functions, listed below. Used to determine location type for search by the ISO code.
 
 ```typescript
-declare type TRUMLocationSelectorState = 'state';
-declare type TRUMLocationSelectorCountry = 'country';
-declare type TRUMLocationSelectorContinent = 'continent';
+declare type TLocationSelectorState = 'state';
+declare type TLocationSelectorCountry = 'country';
+declare type TLocationSelectorContinent = 'continent';
 ```
 
 ### Functions
@@ -284,7 +284,7 @@ This function also accepts additional parameters `selector` and `identifier`:
 **fetchCdnRumUptime(provider: TCDNProvider, selector?, identifier?): number**
 
 * **provider** - *(TCDNProvider)* - the provider alias, described at `Types` section.
-* **selector** - *(TRUMLocationSelectorContinent | TRUMLocationSelectorCountry | TRUMLocationSelectorState)* - selector type, must be the same location type (continent, country or state) as the third param.
+* **selector** - *(TLocationSelectorContinent | TLocationSelectorCountry | TLocationSelectorState)* - selector type, must be the same location type (continent, country or state) as the third param.
 * **identifier** - *(TContinent | TCountry | TState)* - the location ISO, described at `Types` section.
 
 Returns location-based uptime value for the particular CDN provider.
@@ -322,7 +322,7 @@ This function also accepts additional parameters `selector` and `identifier`:
 **fetchCdnRumPerformance(provider: TCDNProvider, selector?, identifier?): number**
 
 * **provider** - *(TCDNProvider)* - the provider alias, described at `Types` section.
-* **selector** - *(TRUMLocationSelectorContinent | TRUMLocationSelectorCountry | TRUMLocationSelectorState)* - selector type, must be the same location type (continent, country or state) as the third param.
+* **selector** - *(TLocationSelectorContinent | TLocationSelectorCountry | TLocationSelectorState)* - selector type, must be the same location type (continent, country or state) as the third param.
 * **identifier** - *(TContinent | TCountry | TState)* - location ISO, described at `Types` section.
 
 Returns the location-based performance value. 

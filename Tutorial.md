@@ -1,6 +1,6 @@
 # Writing code of your Custom FlexBalancer Answer.
 
-* [Lesson 1: Check if the user ip is at specific range.](#specificrange)
+* [Lesson 1: Check if the user ip is at the specific range.](#specificrange)
 * [Lesson 2: City Lookup based answer.](#citybased)
 * [Lesson 3: The ASN Lookup usage.](#asnbased)
 * [Lesson 4: Choice based on the CDN RUM uptime.](#cdnuptime)
@@ -17,7 +17,7 @@ First of all, couple of words regarding the script structure. All main Custom An
 
 Our types, interfaces and functions are described here: [[Custom-Answers-API|Custom-Answers-API]] 
 
-## Lesson 1: Check if the user ip is at specific range. <a name="specificrange"></a>
+## Lesson 1: Check if the user ip is at the specific range. <a name="specificrange"></a>
 
 First of all, let's create the simpliest answer. It will check the user ip and if it is in specific range - return `answer.formyiprange.net` with TTL 10. If it is not - return `answer.otherranges.net` with TTL 15.
 

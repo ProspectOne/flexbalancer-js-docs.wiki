@@ -167,7 +167,7 @@ declare interface IAsnResponse {
     readonly autonomousSystemOrganization: string;
 }
 ```
-The simple case - if the user IP has the ASN `20473` - the answer should be `20473answer.myanswers.net` with the TTL `20` and if it is not -should return the fallback (remember, we just made it as `fallback.mydomain.com` with the TTL `10`).
+The simple case - if the user IP has the ASN `20473` - the answer should be `20473answer.myanswers.net` with the TTL `20` and if it is not - should return the `fallback` (remember, we have made it as `fallback.mydomain.com` with the TTL `10`).
 Ok, our constants will be:
 ```typescript
 const asnToCheck = 20473;

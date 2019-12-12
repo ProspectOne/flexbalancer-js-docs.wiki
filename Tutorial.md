@@ -2,11 +2,12 @@
 
 * [Lesson 1: Check if the user ip is at specific range.](#specificrange)
 * [Lesson 2: City Lookup based answer.](#citybased)
-* [Lesson 3: Choice based on the CDN RUM uptime.](#cdnuptime)
-* [Lesson 3.1: CDN RUM performance based choice.](#cdnperformance)
-* [Lesson 4: The answer based on Uptime Monitors.](#monuptime)
-* [Lesson 5: Different answers for different countries.](#diffcountries)
-* [Lesson 6: Countries based answers with random selection.](#countrieswithrandom)
+* [Lesson 3: The ASN Lookup usage.](#asnbased)
+* [Lesson 4: Choice based on the CDN RUM uptime.](#cdnuptime)
+* [Lesson 5: CDN RUM performance based choice.](#cdnperformance)
+* [Lesson 6: The answer based on Uptime Monitors.](#monuptime)
+* [Lesson 7: Different answers for different countries.](#diffcountries)
+* [Lesson 8: Countries based answers with random selection.](#countrieswithrandom)
 
 First of all, couple of words regarding the script structure. All main Custom Answer logic is placed inside the 'Main' function `onRequest`. It has two params: `req` (Request) and `res` (Response). 
 
@@ -158,7 +159,7 @@ And our tests show us expected answer:
 testcustom.0b62ec.flexbalancer.net. 10 IN CNAME amsterdam.myanswer.net.
 ```
 
-## Lesson 2.1: The ASN Lookup usage. <a name="citybased">
+## Lesson 3: The ASN Lookup usage. <a name="asnbased">
 
 Another `lookup` function that we provide is `lookupAsn`, that returns info regarding the [Autonomous System Number](#https://en.wikipedia.org/wiki/Autonomous_system_(Internet)) of the IP provided:
 ```typescript
@@ -202,7 +203,7 @@ testcustom1.0b62ec.flexbalancer.net. 10 IN CNAME fallback.mydomain.com.
 ```
 Great, we've done it.
 
-## Lesson 3: Choice based on the CDN RUM uptime or performance. <a name="cdnuptime">
+## Lesson 4: Choice based on the CDN RUM uptime or performance. <a name="cdnuptime">
 
 Let's imagine that you have two answers hosted on two different CDN providers: `jsdelivr.myanswer.net` and `googlecloud.myanswer.net`.
 
@@ -278,7 +279,7 @@ testcustom.0b62ec.flexbalancer.net. 10 IN CNAME googlecloud.myanswer.net.
 ```
 depending on the best CDN uptime.
 
-## Lesson 3.1: CDN RUM performance based choice. <a name="cdnperformance">
+## Lesson 5: CDN RUM performance based choice. <a name="cdnperformance">
 
 [CDNPerf](#https://www.cdnperf.com/) also provides the CDN Performance value, also based on the Real User Metrics data collected from users all over the world. So you can use that performance as the criteria.
 
@@ -338,7 +339,7 @@ depending on the faster CDN performance.
 
 There is another way to perform balancing based on `Uptime`, let's take `Monitors-based` example.
 
-## Lesson 4: The answer based on Uptime Monitors. <a name="monuptime">
+## Lesson 6: The answer based on Uptime Monitors. <a name="monuptime">
 [PerfOps](https://perfops.net/) provides Monitor Uptime feature that allows you to set monitor to each of your answers and use that uptime statistics for balancing. Let's use that statistics in our example.
 
 Each monitor has its own ID, that is listed at ['Monitors page'](https://panel.perfops.net/monitors). In our example case that IDs are `593` for the `first.myanswer.net` and `594` for the `second.myanswer.net`.
@@ -424,7 +425,7 @@ depending on our Monitor Uptimes.
 
 Let's take a look at a little bit more complicated case.
 
-## Lesson 5: Different answers for different countries. <a name="diffcountries"></a>
+## Lesson 7: Different answers for different countries. <a name="diffcountries"></a>
 
 Imagine that you have three different 'addresses' for the US, France and Ukraine. Those are 'us.myanswers.net', 'fr.myanswers.net' and 'ua.myanswers.net'. And you want to use country-based answer depending on location user came from.
 
@@ -536,7 +537,7 @@ testcustom.0b62ec.flexbalancer.net. 15 IN CNAME answer.othercountries.net.
 ```
 Works great!
 
-## Lesson 6: Countries based answers with random selection. <a name="countrieswithrandom"></a>
+## Lesson 8: Countries based answers with random selection. <a name="countrieswithrandom"></a>
 
 Now, let's create more complicated answer. This is modified and simplified (with Monitors removed) version of one of our sample scripts (also available at our repository).
 

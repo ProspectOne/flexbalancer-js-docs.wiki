@@ -6,8 +6,9 @@
 * [Lesson 4: Choice based on the CDN RUM uptime.](#cdnuptime)
 * [Lesson 5: CDN RUM performance based choice.](#cdnperformance)
 * [Lesson 6: The answer based on Uptime Monitors.](#monuptime)
-* [Lesson 7: Different answers for different countries.](#diffcountries)
-* [Lesson 8: Countries based answers with random selection.](#countrieswithrandom)
+* [Lesson 7: The simple country-based answer.](#countrysimple)
+* [Lesson 8: Different answers for different countries.](#diffcountries)
+* [Lesson 9: Countries based answers with random selection.](#countrieswithrandom)
 
 First of all, couple of words regarding the script structure. All main Custom Answer logic is placed inside the 'Main' function `onRequest`. It has two params: `req` (Request) and `res` (Response). 
 
@@ -423,11 +424,11 @@ testcustom.0b62ec.flexbalancer.net. 10 IN CNAME second.myanswer.net.
 ```
 depending on our Monitor Uptimes.
 
-Let's take a look at a little bit more complicated case.
+## Lesson 7: The simple country-based answer. <a name="countrysimple"></a>
 
-## Lesson 7: Different answers for different countries. <a name="diffcountries"></a>
+In some cases you may want to 'tie up' your custom answer to the particular country the user request came from, or exclude some countries and make special answers for them. 
 
-Imagine that you have three different 'addresses' for the US, France and Ukraine. Those are 'us.myanswers.net', 'fr.myanswers.net' and 'ua.myanswers.net'. And you want to use country-based answer depending on location user came from.
+For example, you want to have the answer `countries.myanswers.net` for all countries, but you want to have special answer `us.myanswers.net` for the US. And if the user country is not detected - use the fallback.
 
 Our `Request` already can handle user locations:
 
@@ -444,6 +445,74 @@ And TCountry is the list of countries ISO-codes (can be found at [ISO codes on W
 ```typescript
 declare type TCountry = 'DZ' | 'AO' | 'BJ' | 'BW' | 'BF' ...  'PR' | 'GU';
 ```
+We need the USA ISO code - 'US'. Let's define our constants:
+```typescript
+const allCountriesAnswer = 'countries.myanswers.net';
+const specCountryIso = 'US';
+const specCountryAnswer = 'us.myanswers.net'; // the answer for the US
+```
+And start our logical process:
+```typescript
+    if(!req.location.country) {
+        return; // Country is not detected -> fallback
+    }
+```
+That means the user request does not have any information regarding the country. Fine, we use fallback.
+If it has the country info - let's check it is not the US and return `common` answer:
+```typescript
+    if(req.location.country != specCountryIso) {
+        res.setAddr(allCountriesAnswer); // any country but the USA
+        return;
+    }
+```
+And, finally - the US answer:
+```typescript
+    res.setAddr(specCountryAnswer); // the US answer
+    return;
+```
+
+So, our script code will look like:
+```typescript
+const allCountriesAnswer = 'countries.myanswers.net';
+const specCountryIso = 'US';
+const specCountryAnswer = 'us.myanswers.net'; // the answer for the US
+
+function onRequest(req: IRequest, res: IResponse) {
+    if(!req.location.country) {
+        return; // Country is not detected -> fallback
+    }
+
+    if(req.location.country != specCountryIso) {
+        res.setAddr(allCountriesAnswer); // any country but the USA
+        return;
+    }
+
+    res.setAddr(specCountryAnswer); // the US answer
+    return;
+}
+```
+
+Let's check it. For every country but the US we get:
+```
+;; ANSWER SECTION:
+testcustom1.0b62ec.flexbalancer.net. 10 IN CNAME countries.myanswers.net.
+```
+And for the USA:
+```
+;; ANSWER SECTION:
+testcustom1.0b62ec.flexbalancer.net. 10 IN CNAME us.myanswers.net.
+```
+And if no country detected:
+```
+;; ANSWER SECTION:
+testcustom1.0b62ec.flexbalancer.net. 10 IN CNAME fallback.mydomain.com.
+```
+
+Let's take a look at a little bit more complicated case.
+
+## Lesson 8: Different answers for different countries. <a name="diffcountries"></a>
+
+Imagine that you have three different 'addresses' for the US, France and Ukraine. Those are 'us.myanswers.net', 'fr.myanswers.net' and 'ua.myanswers.net'. And you want to use country-based answer depending on location user came from.
 
 First of all, let's create the array of country objects
 
@@ -537,7 +606,7 @@ testcustom.0b62ec.flexbalancer.net. 15 IN CNAME answer.othercountries.net.
 ```
 Works great!
 
-## Lesson 8: Countries based answers with random selection. <a name="countrieswithrandom"></a>
+## Lesson 9: Countries based answers with random selection. <a name="countrieswithrandom"></a>
 
 Now, let's create more complicated answer. This is modified and simplified (with Monitors removed) version of one of our sample scripts (also available at our repository).
 

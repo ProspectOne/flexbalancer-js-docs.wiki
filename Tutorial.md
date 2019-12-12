@@ -203,7 +203,7 @@ testcustom1.0b62ec.flexbalancer.net. 10 IN CNAME fallback.mydomain.com.
 ```
 Great, we've done it.
 
-## Lesson 4: Choice based on the CDN RUM uptime or performance. <a name="cdnuptime">
+## Lesson 4: Choice based on the CDN RUM uptime. <a name="cdnuptime">
 
 Let's imagine that you have two answers hosted on two different CDN providers: `jsdelivr.myanswer.net` and `googlecloud.myanswer.net`.
 

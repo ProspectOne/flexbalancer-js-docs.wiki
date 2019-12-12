@@ -37,11 +37,11 @@ function onRequest(req: IRequest, res: IResponse) {
         res.setAddr('answer.mysite.fr');
         res.setTTL(25);
 
-        return res;
+        return;
     }
 
     res.setAddr('mysite.net');
-    return res;
+    return;
 }
 ```
 

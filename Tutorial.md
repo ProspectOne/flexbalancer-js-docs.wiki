@@ -160,7 +160,47 @@ testcustom.0b62ec.flexbalancer.net. 10 IN CNAME amsterdam.myanswer.net.
 
 ## Lesson 2.1: The ASN Lookup usage. <a name="citybased">
 
-Another `lookup` function that we provide is `lookupAsn`. 
+Another `lookup` function that we provide is `lookupAsn`, that returns info regarding the [Autonomous System Number](#https://en.wikipedia.org/wiki/Autonomous_system_(Internet)) of the IP provided:
+```typescript
+declare interface IAsnResponse {
+    readonly autonomousSystemNumber: number;
+    readonly autonomousSystemOrganization: string;
+}
+```
+The simple case - if the user IP has the ASN `20473` - the answer should be `20473answer.myanswers.net` with the TTL `20` and if it is not -should return the fallback (remember, we just made it as `fallback.mydomain.com` with the TTL `10`).
+Ok, our constants will be:
+```typescript
+const asnToCheck = 20473;
+const asnAnswer = '20473answer.myanswers.net';
+const asnTTL = 20;
+```
+And the whole code will be really simple:
+```typescript
+const asnToCheck = 20473;
+const asnAnswer = '20473answer.myanswers.net';
+const asnTTL = 20;
+
+function onRequest(req: IRequest, res: IResponse) {
+    let asnInfo = lookupAsn(req.ip);
+    if(asnInfo && asnInfo.autonomousSystemNumber == asnToCheck) {
+        res.setAddr(asnAnswer);
+        res.setTTL(asnTTL);
+    }
+    return; // either asn related data or fallback 
+}
+```
+Let's check how our script works:
+For IPs with the ASN Number equal to `20473`:
+```
+;; ANSWER SECTION:
+testcustom1.0b62ec.flexbalancer.net. 20 IN CNAME 20473answer.myanswers.net.
+```
+For other IPs:
+```
+;; ANSWER SECTION:
+testcustom1.0b62ec.flexbalancer.net. 10 IN CNAME fallback.mydomain.com.
+```
+Great, we've done it.
 
 ## Lesson 3: Choice based on the CDN RUM uptime or performance. <a name="cdnuptime">
 

@@ -356,7 +356,33 @@ const getLowest = (array: number[]): number => array.indexOf(Math.min(...array))
 const getLowestByProperty = <T>(array: T[], property):T => array[getLowest(array.map(item => item[property]))];
 ```
 
+Let's parse our `configuration` and keep providers with availability more than 97 percent:
+```typescript
+    const {availabilityThreshold, defaultProvider, providers, defaultTtl} = configuration;
+    let decision;
 
+    // Filter by availability threshold
+    const availableProviders = providers.filter(
+        (provider) => (req.location.country ?
+            fetchCdnRumUptime(provider.name, 'country', req.location.country) :
+            fetchCdnRumUptime(provider.name)) > availabilityThreshold);
+```
+Now we get all CDN performances and apply penalties:
+```typescript
+    // Get performance and apply paddings for available providers
+    const providersPerformance = availableProviders.map(
+        (provider) => ({
+            provider,
+            performance: req.location.country ?
+                // Get performance for country if we know it
+                fetchCdnRumPerformance(provider.name, 'country', req.location.country) + provider.padding :
+                // Get global performance instead
+                fetchCdnRumPerformance(provider.name) + provider.padding
+        })
+    );
+```
+
+TBD
 
 ```typescript
 const configuration = {

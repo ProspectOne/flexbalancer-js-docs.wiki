@@ -107,9 +107,9 @@ That's it! As we have mentioned, feel free to implement your own structure and s
 
 The Case: we have the bunch of answers, that are inspected by our previously created [Monitors](https://panel.perfops.net). 
 We need to get answer that has:
-* Corresponding Monitor, that is online, 
+* Corresponding Monitor online, 
 * CDN provider availability higher than 90%
-* the best CDN provider performance. 
+* The best CDN provider performance. 
 
 In case of all monitors are down it should simply return a random answer. And if all CDN uptimes are 'poor' it should 'fall back' with the answer that has the worst provider performance.
 

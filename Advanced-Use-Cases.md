@@ -36,7 +36,7 @@ A typical Custom Answer has three 'sections':
             except_countries: (['CN'] as TCountry[]) // Exception for rules
         },
         {
-            providerName: ('some-expensive-cdn'  as TCDNProvider), // example, doesn't exist
+            providerName: ('some-expensive-cdn'  as TCDNProvider), // example!
             cname: 'www.expensiveanswer.com',
             padding: 100, // the penalty - will show what is it for below
             except_countries: (['CN'] as TCountry[]) // Exception for rules

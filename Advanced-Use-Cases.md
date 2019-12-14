@@ -12,31 +12,31 @@ A typical Custom Answer has three 'sections':
 ```typescript
     providers: [
         {
-            providerName: ('belugacdn' as TCDNProvider), // CDN Provider alias to work with
+            providerName: ('belugacdn' as TCDNProvider), // CDN Provider alias
             cname: 'www.foo.com', // cname to pick as a result
             padding: 0, //  additional bonus or penalty
             countries: (['UA'] as TCountry[]) // countries to apply additional rules
         },
         {
-            name: ('ovh-cdn' as TCDNProvider),
+            providerName: ('ovh-cdn' as TCDNProvider),
             cname: 'www.bar.com', // in most cases it is your Answer
             padding: 0,
             continents: (['NA', 'EU'] as TContinent[]) // to apply additional rules
         },
         {
-            name: ('cloudflare' as TCDNProvider),
+            providerName: ('cloudflare' as TCDNProvider),
             cname: 'www.baz.com',
             padding: 0,
             asns: [12345, 54321] // ASN Numbers to apply additional rules
         },
         {
-            name: ('fastly'  as TCDNProvider),
+            providerName: ('fastly'  as TCDNProvider),
             cname: 'www.foo-bar.com',
             padding: 0,
             except_countries: (['CN'] as TCountry[]) // Exception for rules
         },
         {
-            name: ('some-expensive-cdn'  as TCDNProvider), // example, does not exist
+            providerName: ('some-expensive-cdn'  as TCDNProvider), // example, does not exist
             cname: 'www.expensiveanswer.com',
             padding: 100, // the penalty - will show what is it for below
             except_countries: (['CN'] as TCountry[]) // Exception for rules

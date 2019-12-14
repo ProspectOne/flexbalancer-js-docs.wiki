@@ -60,7 +60,7 @@ const configuration = {
     ...
 }
 ``` 
-* **functions** - if you need additional methods - that is the right place to put those:
+* **functions** - if you need additional funcs- that is the right place to put those:
 ```typescript
 /**
  * Pick index of lowest number in array of numbers

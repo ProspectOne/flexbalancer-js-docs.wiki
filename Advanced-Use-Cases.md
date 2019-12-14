@@ -10,6 +10,7 @@ In fact, a Custom Answer Configuration structure does not have any strict rules.
 A typical Custom Answer has three 'sections':
 * **configuration** - here you define a `configuration` object, it can define providers with some properties, useful sets of data, default properties etc. For example:
 ```typescript
+const configuration = {
     providers: [
         {
             providerName: ('belugacdn' as TCDNProvider), // CDN Provider alias
@@ -43,12 +44,18 @@ A typical Custom Answer has three 'sections':
         },
         ...
         {
+            providerName: ('does-not-exist'  as TCDNProvider)
             whatever: 'some value', // 
             you: ['Y','O','U'],
             want_to_have: 1000,
             here: { here: 'now' }
         }
     ],
+    defaultTtl: 20, // The DNS TTL to be applied to DNS responses in seconds.
+    ...
+    nyNiceProperty: 'anything'
+    ...
+}
 ``` 
 
 

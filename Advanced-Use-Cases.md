@@ -52,12 +52,35 @@ const configuration = {
         }
     ],
     defaultTtl: 20, // The DNS TTL to be applied to DNS responses in seconds.
+    geoDefault: false,
+    asnOverride: false, // Set to `true` to enable the asn override feature
+    defaultProvider: ('fastly' as TCDNProvider),
     ...
     nyNiceProperty: 'anything'
     ...
 }
 ``` 
-
+* **functions** - if you need additional methods - that is the right place to put those:
+```typescript
+/**
+ * Pick index of lowest number in array of numbers
+ */
+const getLowest = (array: number[]): number => array.indexOf(Math.min(...array));
+...
+```
+* **onRequest** - `Main` Custom Answers function we operate with.
+```typescript
+function onRequest(req: IRequest, res: IResponse) {
+    let resultAnswer;
+    // Logic goes here
+    ...
+    // Prepare response
+    res.setAddr(resultAnswer ? resultAnswer : defaultAnswer);
+    res.setTTL(defaultTtl);
+    return;
+}
+``` 
+That's it! As we have mentioned, feel free to implement your own structure and solutions. The only `the must` is  **onRequest(req: IRequest, res: IResponse)** (Main function) usage.
 
 # Use Cases: <a name="use-cases"></a> 
 ## Case 1: Optimal Round Trip Time with Sonar Availability. <a name="case1"></a>

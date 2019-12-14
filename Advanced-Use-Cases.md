@@ -21,7 +21,7 @@ A typical Custom Answer has three 'sections':
             name: ('ovh-cdn' as TCDNProvider),
             cname: 'www.bar.com', // in most cases it is your Answer
             padding: 0,
-            continents: (['NA', 'EU'] as TContinent[]) // continents to apply additional rules
+            continents: (['NA', 'EU'] as TContinent[]) // to apply additional rules
         },
         {
             name: ('cloudflare' as TCDNProvider),

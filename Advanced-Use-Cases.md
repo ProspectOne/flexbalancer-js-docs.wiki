@@ -7,6 +7,7 @@
 
 # Basic Structure <a name="basic-structure"></a>
 In fact, a Custom Answer Configuration structure does not have any strict rules. Below, we just describe the structure, that, in our opinion, is the best one for a Custom Answer Script. So feel free to use your own approach, experiment and invent.
+
 A typical Custom Answer has three 'sections':
 
 ```typescript
@@ -16,6 +17,7 @@ const configuration = {
 };
 // functions
 const someFunction = () => ... ;
+...
 // onRequest
 function onRequest(req: IRequest, res: IResponse) {
    ...

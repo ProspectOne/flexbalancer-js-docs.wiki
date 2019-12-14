@@ -304,7 +304,7 @@ The case: we need to select the answer with the best provider performance and up
 
 We also want to apply penalty for the particular provider performance, making it bigger...
 
-Why? It may happen that one of our CDN Providers has stable better performance statistics than others and thus always will be the only one selected, so all our 'balancing' with the single provider will make no sense. So we are going to apply 'penalty' - let's call it `padding` and worsen the performance results with the purpose to have answers balanced.
+**Why?** It may happen that one of our CDN Providers has stable better performance statistics than others and thus always will be the only one selected, so all our 'balancing' with the single provider will make no sense. So we are going to apply 'penalty' - let's call it `padding` and worsen the performance results with the purpose to have answers balanced.
 
 If all providers have 'low' availability - we will use the `default` provider.  
 
@@ -342,9 +342,9 @@ const configuration = {
     availabilityThreshold: 97,
 };
 ```
-Notice that we have that `padding` property.
+Notice that we have that `padding` property. It can also be negative number and in that case works as `bonus` to performance. 
 
-Now, add our functions:
+Now, add our functions (the same we used in the previous script):
 ```typescript
 /**
  * Returns index of lowest number in array
@@ -381,9 +381,27 @@ Now we get all CDN performances and apply penalties:
         })
     );
 ```
+If we have CDN providers with required availability- we choose one with the best performance:
+```typescript
+    // If we have a providers to choose from - choose one with the best performance
+    if (providersPerformance.length) {
+        decision = getLowestByProperty(providersPerformance, 'performance').provider;
+        res.setAddr(decision.cname);
+        res.setTTL(decision.ttl ? decision.ttl : defaultTtl);
+        return;
+    }
+```
+If no providers with desired uptime - just use the `default` one:
+```typescript
+    // No available providers - return default
+    decision = providers.find(provider => provider.name === defaultProvider);
 
-TBD
-
+    // Prepare response
+    res.setAddr(decision.cname);
+    res.setTTL(decision.ttl ? decision.ttl : defaultTtl);
+    return;
+```
+That's it! **Take a look at the complete script**:
 ```typescript
 const configuration = {
     // List of providers we are interested in

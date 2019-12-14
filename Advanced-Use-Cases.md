@@ -18,7 +18,9 @@ const configuration = {
 // functions
 const someFunction = () => ... ;
 ...
-const anotherFunction = () => ... ;
+function anotherFunction() {
+...
+};
 ...
 // onRequest
 function onRequest(req: IRequest, res: IResponse) {

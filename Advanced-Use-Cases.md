@@ -1,9 +1,9 @@
 # Advanced Use Cases
-1. [Basic Structure](#basic-structure)
-2. [Use Cases](#use-cases)
-* [Case 1: Optimal Round Trip Time with Sonar Availability.](#case1)
-* [Case 2: Performance with Penalty and Availability.](#case2)
-* [Case 3: Performance-based with Preferred Markets Weights.](#case3)
+1. [Basic Structure.](#basic-structure)
+2. [Use Cases:](#use-cases)
+    * [Case 1: Optimal Round Trip Time with Sonar Availability.](#case1)
+    * [Case 2: Performance with Penalty and Availability.](#case2)
+    * [Case 3: Performance-based with Preferred Markets Weights.](#case3)
 
 # Basic Structure <a name="basic-structure"></a>
 In fact, a Custom Answer Configuration structure does not have any strict rules. Below, we just describe the structure, that, in our opinion, is the best one for a Custom Answer Script. So feel free to use your own approach, experiment and invent.
@@ -13,13 +13,13 @@ A typical Custom Answer has three 'sections':
     providers: [
         {
             providerName: ('belugacdn' as TCDNProvider), // CDN Provider alias to work with
-            cname: 'www.foo.com', // cname to pick as a result - in most cases it is your Answer
+            cname: 'www.foo.com', // cname to pick as a result
             padding: 0, //  additional bonus or penalty
             countries: (['UA'] as TCountry[]) // countries to apply additional rules
         },
         {
             name: ('ovh-cdn' as TCDNProvider),
-            cname: 'www.bar.com',
+            cname: 'www.bar.com', // in most cases it is your Answer
             padding: 0,
             continents: (['NA', 'EU'] as TContinent[]) // continents to apply additional rules
         },
@@ -36,9 +36,9 @@ A typical Custom Answer has three 'sections':
             except_countries: (['CN'] as TCountry[]) // Exception for rules
         },
         {
-            name: ('some-expensive-cdn'  as TCDNProvider), // does not exist in our providers set, shown as example
+            name: ('some-expensive-cdn'  as TCDNProvider), // example, does not exist
             cname: 'www.expensiveanswer.com',
-            padding: 100, // the penalty - will show how it might be used and what is it for
+            padding: 100, // the penalty - will show what is it for below
             except_countries: (['CN'] as TCountry[]) // Exception for rules
         },
         ...

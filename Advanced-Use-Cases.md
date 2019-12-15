@@ -302,10 +302,11 @@ function onRequest(req: IRequest, res: IResponse) {
 ## Case 2: The Performance with Penalty and Availability. <a name="case2"></a>
 The case: we need to select the answer with the best provider performance and uptime(availability) bigger than 97 percents. 
 
-We also want to apply `penalty` for the particular provider performance, making it bigger...
+We also want to apply penalty for the particular provider performance, making it bigger...
 
-**Why?** 
-It may happen that one of our CDN Providers has stable better performance statistics than others and thus always will be the only one selected, so all our 'balancing' with the single provider will make no sense. So we are going to apply 'penalty' - let's call it `padding` and worsen the performance results with the purpose to have answers balanced.
+**Why?**
+
+Well, it might happen that one of our CDN Providers has stable better performance statistics than others and thus always will be the only one selected, so all our 'balancing' with the single provider will make no sense. So we are going to apply 'penalty' - let's call it `padding` and worsen the performance results with the purpose to have our answers balanced.
 
 If all providers have 'low' availability - we will use the `default` provider.  
 
@@ -343,9 +344,9 @@ const configuration = {
     availabilityThreshold: 97,
 };
 ```
-Notice that we have that `padding` property. It can also be negative number and in that case works as `bonus` to performance. 
+Notice that we have added `padding` property. It can also be negative number and in that case it works as `bonus` to a provider performance. 
 
-Now, add our functions (the same we used in the previous script):
+Now, add our functions (the same we have used in the previous case):
 ```typescript
 /**
  * Returns index of lowest number in array
@@ -382,7 +383,7 @@ Now we get all CDN performances and apply penalties:
         })
     );
 ```
-If we have CDN providers with required availability- we choose one with the best performance:
+If we have non-empty list of the CDN providers with required availability - we choose the provider with the best performance:
 ```typescript
     // If we have a providers to choose from - choose one with the best performance
     if (providersPerformance.length) {
@@ -392,7 +393,7 @@ If we have CDN providers with required availability- we choose one with the best
         return;
     }
 ```
-If no providers with desired uptime - just use the `default` one:
+If no providers with the desired uptime - we just use the `default` one:
 ```typescript
     // No available providers - return default
     decision = providers.find(provider => provider.name === defaultProvider);

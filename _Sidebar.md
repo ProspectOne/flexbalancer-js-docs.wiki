@@ -5,6 +5,9 @@
 [[Tutorial|Tutorial]]
 
 [[Custom Answers API|Custom-Answers-API]]
+* [Interfaces](Custom-Answers-API#interfaces)
+* [Types](Custom-Answers-API#types)
+* [Functions](Custom-Answers-API#functions)
 
 [[Advanced Use Cases:|Advanced-Use-Cases]]
 * [Case 1: The Optimal Round Trip Time with The Sonar Availability.](Advanced-Use-Cases#case1)

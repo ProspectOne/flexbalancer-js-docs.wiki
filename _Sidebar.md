@@ -6,7 +6,7 @@
 
 [[Custom Answers API|Custom-Answers-API]]
 
-[[Advanced Use Cases|Advanced-Use-Cases]]
+[[Advanced Use Cases:|Advanced-Use-Cases]]
 * [Case 1: The Optimal Round Trip Time with The Sonar Availability.](Advanced-Use-Cases#case1)
 * [Case 2: The Performance with Penalty and Availability.](Advanced-Use-Cases#case2)
 * [Case 3: The Weighted Random Selection.](Advanced-Use-Cases#case3)

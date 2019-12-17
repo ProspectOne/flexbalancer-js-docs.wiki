@@ -562,7 +562,7 @@ And proceed with our logic. Parse configuration and get the list of providers wi
         (provider) => fetchCdnRumUptime(provider.name) > availabilityThreshold
     );
 ```
-Then we will calculate the weight SUM of that 'available' providers from the list, we'll need it for the weighted random later:
+Then let's calculate the weight SUM of that 'available' providers from the list, we'll need it for the weighted random later:
 ```typescript
     // Calculate the total weight for available providers
     const totalWeight = getSumByProperty(availableProviders, 'weight');

@@ -110,7 +110,7 @@ We need to get answer that has:
 * CDN provider availability higher than 90%
 * The best CDN provider performance. 
 
-In case of all monitors are down it should simply return a random answer. And if all CDN uptimes are 'poor' it should fall back with the answer that has the worst provider performance.
+In case of all monitors are down it should simply return a random answer. And if all CDN uptimes are 'poor' it should fall back with the answer that has the highest uptime.
 
 Let's create our `configuration` object:
 ```typescript
@@ -119,7 +119,7 @@ const configuration = {
     providers: [
         {
             name: ('jsdelivr-cdn' as TCDNProvider), // CDN Provider alias to work with
-            monitorId: (301 as TMonitor), // Monitor ID which is created by user to monitor hostname
+            monitorId: (301 as TMonitor), // The ID of the Monitor that is created by user to monitor hostname
             cname: 'www.foo.com' // cname to pick as a result
         },
         {
@@ -134,7 +134,7 @@ const configuration = {
         }
     ],
     defaultTtl: 20, // The DNS TTL to be applied to DNS responses in seconds.
-    availabilityThreshold: 90 // Board value for providers to compare with
+    availabilityThreshold: 90 // The Board value for providers to compare with
 };
 ```
 We took our Monitors IDs `monitorId: (302 as TMonitor),` from the [PerfOps Panel Monitors Page](https://panel.perfops.net/monitors) and defined the availability threshold to 90 (percent).
@@ -146,7 +146,7 @@ Now, let's fill in our `functions` block with the set of functions that determin
  */
 const getHighest = (array: number[]): number => array.indexOf(Math.max(...array));
 /**
- * Pick item which highest value in property
+ * Picks item which highest value in property
  */
 const getHighestByProperty = <T>(array: T[], property):T => array[getHighest(array.map(item => item[property]))];
 /**
@@ -154,74 +154,77 @@ const getHighestByProperty = <T>(array: T[], property):T => array[getHighest(arr
  */
 const getLowest = (array: number[]): number => array.indexOf(Math.min(...array));
 /**
- * Pick item which lowest value in property
+ * Picks item which lowest value in property
  */
 const getLowestByProperty = <T>(array: T[], property):T => array[getLowest(array.map(item => item[property]))];
 ```
 Let's parse the configuration and get all providers that have monitors online:
 ```typescript
     const { providers, defaultTtl, availabilityThreshold } = configuration;
-    // Filter providers by monitor, check it's state to be 'UP'
+    // Filter providers by monitor - check if the monitor is 'UP'
     const monitorFilteredProviders = providers.filter(
         (provider) => isMonitorOnline(provider.monitorId)
     );
 ```
 Well... bad thing happened and all our monitors are down. We can't determine the best availabilities so let's simply return a random answer from our list:
 ```typescript
-    // If all monitors are 'DOWN' state, choose random provider.
+    // If all monitors states are 'DOWN', choose random provider.
     if (monitorFilteredProviders.length === 0) {
         res.setAddr(providers[Math.floor(Math.random() * providers.length)].cname);
         res.setTTL(defaultTtl);
         return;
     }
 ```
-If everything is fine and we have providers with working monitors - let's keep only those CDN providers that have availability more than 90 percents:
+If everything is fine and we have providers with working monitors - let's keep only those CDN providers that have availability more than 90 percent:
 ```typescript
-    // Filter from result. Choose providers that have 'UPTIME' value more that threshold.
+    // Filter the previously obtained result. Choose providers that have 'UPTIME' value more that threshold.
     const availableFilteredProviders = monitorFilteredProviders.filter(
         (provider) => fetchCdnRumUptime(provider.name) > availabilityThreshold
     );
 ```
 Everything is perfect, we have the list of CDN providers with good uptime, let's analyze their performance data and return the one with the lowest performance value as the answer. Remember - [the lower 'performance' value - the better](https://www.cdnperf.com/) - it represents value based on response time, so yes- we need the lowest one.
 ```typescript
-    // If list filter result is not empty
+    // If the filtered results list is not empty
     if (availableFilteredProviders.length) {
-        // Create array map with performance data for each providers left in result
+        // Create array map with the performance data for each provider we have in the results list
         const perfProvidersData = availableFilteredProviders.map(
             (provider) => ({
                 provider,
                 perf: fetchCdnRumPerformance(provider.name)
             })
         );
-        // Return as a result Object with defaultTtl and take providers from array with lowest performance value
+        // Set response TTL to defaultTtl, select provider with the best (lowest) performance value
+        // and set the response Address to cname associated with that provider
         res.setAddr(getLowestByProperty(perfProvidersData, 'perf').provider.cname);
         res.setTTL(defaultTtl);
         return;
     }
 ```
-In case we have the CDN availability lower than our threshold - we simply return the answer with the worst performance as `fallback`:
+In case we have the CDN availability lower than our threshold - we simply return the answer with the best provider uptime as `fallback`:
 ```typescript
-// Fallback. Create array map with performance data for each providers from original list
-    const perfProvidersData = providers.map(
+// Fallback. Create the map with the availability (uptime data) for each provider from the original list
+    const uptimeProvidersData = providers.map(
         (provider) => ({
             provider,
-            perf: fetchCdnRumPerformance(provider.name)
+            uptime: fetchCdnRumUptime(provider.name)
         })
     );
-    // Return as a result Object with defaultTtl and take providers from array with highest performance value
-    res.setAddr(getHighestByProperty(perfProvidersData, 'perf').provider.cname);
+    // Set response TTL to defaultTtl and the response Address to cname associated with the provider with the best uptime
+    res.setAddr(getHighestByProperty(uptimeProvidersData, 'uptime').provider.cname);
     res.setTTL(defaultTtl);
     return;
 ```
 That's it!
 **Here is our final script code:**
 ```typescript
+// Optimal Round Trip Time with Sonar Availability
+// Main configuration
 const configuration = {
     /** List of  providers configuration*/
     providers: [
         {
             name: ('jsdelivr-cdn' as TCDNProvider), // CDN Provider alias to work with
-            monitorId: (301 as TMonitor), // Monitor ID which is created by user to monitor hostname
+            monitorId: (301 as TMonitor), // The ID of the Monitor that is created by user to monitor hostname
             cname: 'www.foo.com' // cname to pick as a result
         },
         {
@@ -236,14 +239,14 @@ const configuration = {
         }
     ],
     defaultTtl: 20, // The DNS TTL to be applied to DNS responses in seconds.
-    availabilityThreshold: 90 // Board value for providers to compare with
+    availabilityThreshold: 90 // The Board value for providers to compare with
 };
 /**
  * Returns index of highest number in array
  */
 const getHighest = (array: number[]): number => array.indexOf(Math.max(...array));
 /**
- * Pick item which highest value in property
+ * Picks item which highest value in property
  */
 const getHighestByProperty = <T>(array: T[], property):T => array[getHighest(array.map(item => item[property]))];
 /**
@@ -251,50 +254,51 @@ const getHighestByProperty = <T>(array: T[], property):T => array[getHighest(arr
  */
 const getLowest = (array: number[]): number => array.indexOf(Math.min(...array));
 /**
- * Pick item which lowest value in property
+ * Picks item which lowest value in property
  */
 const getLowestByProperty = <T>(array: T[], property):T => array[getLowest(array.map(item => item[property]))];
 
 function onRequest(req: IRequest, res: IResponse) {
     const { providers, defaultTtl, availabilityThreshold } = configuration;
-    // Filter providers by monitor, check it's state to be 'UP'
+    // Filter providers by monitor - check if the monitor is 'UP'
     const monitorFilteredProviders = providers.filter(
         (provider) => isMonitorOnline(provider.monitorId)
     );
-    // If all monitors are 'DOWN' state, choose random provider.
+    // If all monitors states are 'DOWN', choose random provider.
     if (monitorFilteredProviders.length === 0) {
         res.setAddr(providers[Math.floor(Math.random() * providers.length)].cname);
         res.setTTL(defaultTtl);
         return;
     }
-    // Filter from result. Choose providers that have 'UPTIME' value more that threshold.
+    // Filter the previously obtained result. Choose providers that have 'UPTIME' value more that threshold.
     const availableFilteredProviders = monitorFilteredProviders.filter(
         (provider) => fetchCdnRumUptime(provider.name) > availabilityThreshold
     );
-    // If list filter result is not empty
+    // If the filtered results list is not empty
     if (availableFilteredProviders.length) {
-        // Create array map with performance data for each providers left in result
+        // Create array map with the performance data for each provider we have in the results list
         const perfProvidersData = availableFilteredProviders.map(
             (provider) => ({
                 provider,
                 perf: fetchCdnRumPerformance(provider.name)
             })
         );
-        // Return as a result Object with defaultTtl and take providers from array with lowest performance value
+        // Set response TTL to defaultTtl, select provider with the best (lowest) performance value
+        // and set the response Address to cname associated with that provider
         res.setAddr(getLowestByProperty(perfProvidersData, 'perf').provider.cname);
         res.setTTL(defaultTtl);
         return;
     }
 
-    // Fallback. Create array map with performance data for each providers from original list
-    const perfProvidersData = providers.map(
+    // Fallback. Create the map with the availability (uptime data) for each provider from the original list
+    const uptimeProvidersData = providers.map(
         (provider) => ({
             provider,
-            perf: fetchCdnRumPerformance(provider.name)
+            uptime: fetchCdnRumUptime(provider.name)
         })
     );
-    // Return as a result Object with defaultTtl and take providers from array with highest performance value
-    res.setAddr(getHighestByProperty(perfProvidersData, 'perf').provider.cname);
+    // Set response TTL to defaultTtl and the response Address to cname associated with the provider with the best uptime
+    res.setAddr(getHighestByProperty(uptimeProvidersData, 'uptime').provider.cname);
     res.setTTL(defaultTtl);
     return;
 }

@@ -387,10 +387,12 @@ Let's use our `req` (Request) to determine the country user came from - it provi
     };
 ```
 You can get more information regarding our `Request` at [[Custom Answers API|Custom-Answers-API]].
+
 In case the country is not determined we will use the global (world) CDN provider performance.
-Now. let's get all CDN performances and apply penalties. 
+
+Now, let's get all CDN performances and apply the penalties. 
 ```typescript
-    // Get CDN performances and apply paddings for available providers
+    // Get CDN performances and apply the paddings for the providers available 
     const providersPerformance = availableProviders.map(
         (provider) => ({
             provider,
@@ -404,7 +406,7 @@ Now. let's get all CDN performances and apply penalties.
 ```
 If we have non-empty list of the CDN providers with required availability - we choose the provider with the best performance:
 ```typescript
-    // If we have a providers to choose from - choose one with the best performance
+    // If we have a providers to choose from - choose the one with the best performance
     if (providersPerformance.length) {
         decision = getLowestByProperty(providersPerformance, 'performance').provider;
         res.setAddr(decision.cname);
@@ -417,7 +419,7 @@ If no providers with the desired uptime - we just use the `default` one:
     // No available providers - return default
     decision = providers.find(provider => provider.name === defaultProvider);
 
-    // Prepare response
+    // Prepare the response
     res.setAddr(decision.cname);
     res.setTTL(decision.ttl ? decision.ttl : defaultTtl);
     return;
@@ -504,4 +506,4 @@ function onRequest(req: IRequest, res: IResponse) {
     return;
 }
 ```
-## To be continued...
+## More Advanced Use Cases coming soon!

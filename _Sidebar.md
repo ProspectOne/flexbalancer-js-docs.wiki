@@ -6,6 +6,6 @@
 
 [[Custom Answers API|Custom-Answers-API]]
 
-[[Set up VSCode|Setting-up-VSCode]]
-
 [[Advanced Use Cases|Advanced-Use-Cases]]
+
+[[Set up VSCode|Setting-up-VSCode]]

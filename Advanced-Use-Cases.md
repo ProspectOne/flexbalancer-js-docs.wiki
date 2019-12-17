@@ -193,8 +193,8 @@ Everything is perfect, we have the list of CDN providers with good uptime, let's
                 perf: fetchCdnRumPerformance(provider.name)
             })
         );
-        // Set response TTL to defaultTtl, select provider with the best (lowest) performance value
-        // and set the response Address to cname associated with that provider
+        // Set the response TTL to the defaultTtl, select the provider with the best (lowest) performance value
+        // and set the response Address to the cname associated with that provider
         res.setAddr(getLowestByProperty(perfProvidersData, 'perf').provider.cname);
         res.setTTL(defaultTtl);
         return;
@@ -209,7 +209,8 @@ In case we have the CDN availability lower than our threshold - we simply return
             uptime: fetchCdnRumUptime(provider.name)
         })
     );
-    // Set response TTL to defaultTtl and the response Address to cname associated with the provider with the best uptime
+    // Set the response TTL to the defaultTtl and the response Address to the cname
+    // associated with the provider with the best uptime
     res.setAddr(getHighestByProperty(uptimeProvidersData, 'uptime').provider.cname);
     res.setTTL(defaultTtl);
     return;
@@ -283,8 +284,8 @@ function onRequest(req: IRequest, res: IResponse) {
                 perf: fetchCdnRumPerformance(provider.name)
             })
         );
-        // Set response TTL to defaultTtl, select provider with the best (lowest) performance value
-        // and set the response Address to cname associated with that provider
+        // Set the response TTL to the defaultTtl, select the provider with the best (lowest) performance value
+        // and set the response Address to the cname associated with that provider
         res.setAddr(getLowestByProperty(perfProvidersData, 'perf').provider.cname);
         res.setTTL(defaultTtl);
         return;
@@ -297,7 +298,8 @@ function onRequest(req: IRequest, res: IResponse) {
             uptime: fetchCdnRumUptime(provider.name)
         })
     );
-    // Set response TTL to defaultTtl and the response Address to cname associated with the provider with the best uptime
+    // Set the response TTL to the defaultTtl and the response Address to the cname
+    // associated with the provider with the best uptime
     res.setAddr(getHighestByProperty(uptimeProvidersData, 'uptime').provider.cname);
     res.setTTL(defaultTtl);
     return;

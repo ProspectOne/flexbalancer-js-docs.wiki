@@ -1,8 +1,8 @@
 # Advanced Use Cases
 1. [Basic Structure.](#basic-structure)
 2. [Use Cases:](#use-cases)
-    * [Case 1: Optimal Round Trip Time with Sonar Availability.](#case1)
-    * [Case 2: Performance with Penalty and Availability.](#case2)
+    * [Case 1: The Optimal Round Trip Time with The Sonar Availability.](#case1)
+    * [Case 2: The Performance with Penalty and Availability.](#case2)
 
 # Basic Structure <a name="basic-structure"></a>
 In fact, a Custom Answer Configuration structure does not have any strict rules. Below, we just describe the *recommended* structure, that, in our opinion, is the best one for a Custom Answer Script. So feel free to use your own approach, experiment and invent.
@@ -102,7 +102,7 @@ function onRequest(req: IRequest, res: IResponse) {
 As we have mentioned, feel free to implement your own structure and solutions. The only **the must** is  `onRequest(req: IRequest, res: IResponse)` (Main function) usage.
 
 # Use Cases: <a name="use-cases"></a> 
-## Case 1: Optimal Round Trip Time with Sonar Availability. <a name="case1"></a>
+## Case 1: The Optimal Round Trip Time with The Sonar Availability. <a name="case1"></a>
 
 The Case: we have the bunch of answers, that are inspected by our previously created [Monitors](https://panel.perfops.net). 
 We need to get answer that has:

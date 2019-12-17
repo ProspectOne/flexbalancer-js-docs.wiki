@@ -319,14 +319,14 @@ If all providers have 'low' availability - we will use the `default` provider.
 First - our `configuration`:
 ```typescript
 const configuration = {
-    // List of providers we are interested in
-    // `name` must be one of the valid provider aliases from TCDNProvider type
+    // The List of the CDN providers we are interested in
+    // The `name` must be one of the valid provider aliases from TCDNProvider type
     providers: [
         {
             name: 'jsdelivr-cdn' as TCDNProvider,
             cname: 'www.foo.com',
             padding: 0,
-            ttl: 20, // We can provide different TTL for different providers
+            ttl: 20, // We can provide different TTLs for different providers
         },
         {
             name: 'akamai' as TCDNProvider,
@@ -340,13 +340,13 @@ const configuration = {
         }
     ],
 
-    // Default provider which will be chosen if no suitable providers will be found.
+    // The Default provider which will be chosen if no suitable providers are found.
     defaultProvider: 'jsdelivr-cdn',
 
-    // The TTL to be set when the application chooses a provider.
+    // The Default TTL to be set when the application chooses a provider.
     defaultTtl: 30,
 
-    // Minimum threshold under which provider will be considered unavailable
+    // The Minimal threshold under which a provider will be considered unavailable
     availabilityThreshold: 97,
 };
 ```
@@ -359,7 +359,7 @@ Now, add our functions (the same we have used in the previous case):
  */
 const getLowest = (array: number[]): number => array.indexOf(Math.min(...array));
 /**
- * Pick item with lowest value in property
+ * Picks item with lowest value in property
  */
 const getLowestByProperty = <T>(array: T[], property):T => array[getLowest(array.map(item => item[property]))];
 ```
@@ -369,22 +369,35 @@ Let's parse our `configuration` and keep providers with availability more than 9
     const {availabilityThreshold, defaultProvider, providers, defaultTtl} = configuration;
     let decision;
 
-    // Filter by availability threshold
+    // Filter by the availability threshold
     const availableProviders = providers.filter(
         (provider) => (req.location.country ?
             fetchCdnRumUptime(provider.name, 'country', req.location.country) :
             fetchCdnRumUptime(provider.name)) > availabilityThreshold);
 ```
-Now we get all CDN performances and apply penalties:
+Let's use our `req` (Request) to determine the country user came from - it provides such information:
 ```typescript
-    // Get performance and apply paddings for available providers
+    readonly location: {
+        ...
+        city?: number;
+        country?: TCountry; // This is one we need
+        state?: TState | null;
+        continent?: TContinent;
+        ...
+    };
+```
+You can get more information regarding our `Request` at [[Custom Answers API|Custom-Answers-API]].
+In case the country is not determined we will use the global (world) CDN provider performance.
+Now. let's get all CDN performances and apply penalties. 
+```typescript
+    // Get CDN performances and apply paddings for available providers
     const providersPerformance = availableProviders.map(
         (provider) => ({
             provider,
             performance: req.location.country ?
-                // Get performance for country if we know it
+                // Get the performance for the country if we know it
                 fetchCdnRumPerformance(provider.name, 'country', req.location.country) + provider.padding :
-                // Get global performance instead
+                // If we don't know the country - we get the global performance instead
                 fetchCdnRumPerformance(provider.name) + provider.padding
         })
     );

@@ -782,7 +782,7 @@ Now we check if we were able to get the country, and if it is one of the countri
                 && isProperCandidate(provider, requireMonitorData)
         );
 ```
-If we get the user from Poland or Japan and the validation of the candidate(candidates) for that country has passed - we randomly pick the answer from the country answers set and use tis `cname` for Response Address:
+If we get the user from Poland or Japan and the validation of the candidate(candidates) for that country has passed - we randomly pick the answer from the country answers set and use its `cname` for Response Address:
 ```typescript
         // If we found proper geo candidates, pick one of them randomly and use cname for the answer
         if (geoFilteredCandidates.length) {

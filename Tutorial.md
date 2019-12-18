@@ -162,7 +162,7 @@ testcustom.0b62ec.flexbalancer.net. 10 IN CNAME amsterdam.myanswer.net.
 
 ## Lesson 3: The ASN Lookup usage. <a name="asnbased">
 
-Another `lookup` function that we provide is `lookupAsn`, that returns info regarding the [Autonomous System Number](#https://en.wikipedia.org/wiki/Autonomous_system_(Internet)) of the IP provided:
+Another `lookup` function that we provide is `lookupAsn` (more info at [Custom Answers API](Custom-Answers-API#lookupasn)), that returns info regarding the [Autonomous System Number](#https://en.wikipedia.org/wiki/Autonomous_system_(Internet)) of the IP provided:
 ```typescript
 declare interface IAsnResponse {
     readonly autonomousSystemNumber: number;
@@ -217,7 +217,7 @@ const answers = [
     'googlecloud.myanswer.net'
 ];
 ```
-Then, get the CDN Uptime values, using `fetchCdnRumUptime` function, provided by our [[Custom Answers API|Custom-Answers-API]] (it returns CDN provider uptime for the last hour):
+Then, get the CDN Uptime values, using `fetchCdnRumUptime` function, provided by our [Custom Answers API](Custom-Answers-API#fetchcdnrumuptime) (it returns CDN provider uptime for the last hour):
 ```typescript
     // get Uptime values
     const jsDelivrUp = fetchCdnRumUptime('jsdelivr-cdn');
@@ -284,7 +284,7 @@ depending on the best CDN uptime.
 
 [CDNPerf](#https://www.cdnperf.com/) also provides the CDN Performance value, also based on the Real User Metrics data collected from users all over the world. So you can use that performance as the criteria.
 
-The code is very similar to the previous one - let's just focus on differences. [[Custom Answers API|Custom-Answers-API]] provides `fetchCdnRumPerformance` function (that returns CDN provider performance for the last hour), all we need is to modify the code of the previous lesson:
+The code is very similar to the previous one - let's just focus on differences. [Custom Answers API](Custom-Answers-API#fetchcdnrumperformance) provides `fetchCdnRumPerformance` function (that returns CDN provider performance for the last hour), all we need is to modify the code of the previous lesson:
 
 ```typescript
     // get Performance values
@@ -360,7 +360,7 @@ Notice, that the Monitor IDs must be of `TMonitor` type:
 ```typescript
 declare type TMonitor = 593 | 594; // your monitor IDs
 ```
-And we are going to use our *fetchMonitorUptime(monitor: TMonitor)* and *isMonitorOnline(monitor: TMonitor)* functions, described at [[Custom Answers API|Custom-Answers-API]].
+And we are going to use our *fetchMonitorUptime(monitor: TMonitor)* and *isMonitorOnline(monitor: TMonitor)* functions, described at [Custom Answers API](Custom-Answers-API#fetchmonitoruptime).
 
 Now, let's write our script. First, we check if our monitors are online:
 ```typescript

@@ -219,7 +219,7 @@ declare type TLocationSelectorContinent = 'continent';
 
 * **monitor** - *(TMonitor)* - User Monitor ID.
 
-Returns your monitor uptime value, a monitor id is passed as an argument.
+Returns your monitor uptime value, a monitor id is passed as an argument. **Monitors data is collected every 10 seconds.**
 
 Example:
 

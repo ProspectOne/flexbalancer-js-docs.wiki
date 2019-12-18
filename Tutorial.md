@@ -208,7 +208,7 @@ Great, we've done it.
 
 Let's imagine that you have two answers hosted on two different CDN providers: `jsdelivr.myanswer.net` and `googlecloud.myanswer.net`.
 
-[CDNPerf](#https://www.cdnperf.com/) provides the CDN Uptime value, based on the RUM (Real User Metrics) data from users all over the world. You want to check that Uptimes and return answer from CDN with better uptime. And if uptimes are equal - return random answer. 
+[CDNPerf](#https://www.cdnperf.com/) provides the CDN Uptime value, based on the RUM (Real User Metrics) data from users all over the world. You want to check that Uptimes for the last hour and return answer from CDN with better uptime. And if uptimes are equal - return random answer. 
 
 First, let make an array of our answers:
 ```typescript
@@ -217,7 +217,7 @@ const answers = [
     'googlecloud.myanswer.net'
 ];
 ```
-Then, get the CDN Uptime values, using `fetchCdnRumUptime` function, provided by our [[Custom Answers API|Custom-Answers-API]]:
+Then, get the CDN Uptime values, using `fetchCdnRumUptime` function, provided by our [[Custom Answers API|Custom-Answers-API]] (it returns CDN provider uptime for the last hour):
 ```typescript
     // get Uptime values
     const jsDelivrUp = fetchCdnRumUptime('jsdelivr-cdn');
@@ -284,7 +284,7 @@ depending on the best CDN uptime.
 
 [CDNPerf](#https://www.cdnperf.com/) also provides the CDN Performance value, also based on the Real User Metrics data collected from users all over the world. So you can use that performance as the criteria.
 
-The code is very similar to the previous one - let's just focus on differences. [[Custom Answers API|Custom-Answers-API]] provides `fetchCdnRumPerformance` function, all we need is to modify the code of the previous lesson:
+The code is very similar to the previous one - let's just focus on differences. [[Custom Answers API|Custom-Answers-API]] provides `fetchCdnRumPerformance` function (that returns CDN provider performance for the last hour), all we need is to modify the code of the previous lesson:
 
 ```typescript
     // get Performance values

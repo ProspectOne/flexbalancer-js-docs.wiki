@@ -112,7 +112,7 @@ We need to get answer that has:
 * CDN provider availability for the last hour higher than 90%
 * The best CDN provider performance for the last hour. 
 
-In case of all monitors are down it should simply return a random answer. And if all CDN uptimes are 'poor' it should fall back with the answer that has the highest provider uptime (we will use our [fetchCDN-functions](Custom-Answers-API#fetchcdnrumuptime)). 
+In case of all monitors are down it should simply return a random answer. And if all CDN uptimes are 'poor' it should fall back with the answer that has the highest provider uptime. [Co to the Example](Case-1) (we will use our [fetchCDN-functions](Custom-Answers-API#fetchcdnrumuptime)). 
 
 Let's create our `configuration` object:
 ```typescript

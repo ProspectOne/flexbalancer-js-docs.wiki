@@ -106,7 +106,7 @@ As we have mentioned, feel free to implement your own structure and solutions. T
 # Use Cases: <a name="use-cases"></a> 
 ## Case 1: The Optimal Round Trip Time with The Sonar Availability. <a name="case1"></a>
 
-The Case: we have the bunch of answers, that are inspected by our previously created [Monitors](https://panel.perfops.net). 
+The Case: we have the bunch of answers, that are inspected by our previously created [Monitors](https://panel.perfops.net/monitors). 
 We need to get answer that has:
 * Corresponding Monitor online, 
 * CDN provider availability for the last hour higher than 90%

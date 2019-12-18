@@ -111,7 +111,7 @@ We need to get answer that has:
 * CDN provider availability for the last hour higher than 90%
 * The best CDN provider performance for the last hour. 
 
-In case of all monitors are down it should simply return a random answer. And if all CDN uptimes are 'poor' it should fall back with the answer that has the highest provider uptime.
+In case of all monitors are down it should simply return a random answer. And if all CDN uptimes are 'poor' it should fall back with the answer that has the highest provider uptime (we will use our [fetchCDN-functions](Custom-Answers-API#fetchcdnrumuptime)). 
 
 Let's create our `configuration` object:
 ```typescript
@@ -159,7 +159,7 @@ const getLowest = (array: number[]): number => array.indexOf(Math.min(...array))
  */
 const getLowestByProperty = <T>(array: T[], property):T => array[getLowest(array.map(item => item[property]))];
 ```
-Let's parse the configuration and get all providers that have monitors online:
+Let's parse the configuration and get all providers that have monitors online, we will use our `isMonitorOnline` function (more info at [Custom Answers API](Custom-Answers-API#ismonitoronline)):
 ```typescript
     const { providers, defaultTtl, availabilityThreshold } = configuration;
     // Filter providers by monitor - check if the monitor is 'UP'
@@ -307,7 +307,7 @@ function onRequest(req: IRequest, res: IResponse) {
 }
 ```
 ## Case 2: The Performance with Penalty and Availability. <a name="case2"></a>
-The case: we need to select the answer with the best provider performance and uptime(availability) bigger than 97 percents (both for the last hour, as it is provided by `fetchCdnRumUptime` and `fetchCdnRumPerformance` functions). 
+The case: we need to select the answer with the best provider performance and uptime(availability) bigger than 97 percents (both for the last hour, as it is provided by `fetchCdnRumUptime` and `fetchCdnRumPerformance` [functions](Custom-Answers-API#fetchcdnrumuptime)). 
 
 We also want to apply penalty for the particular provider performance, making it bigger...
 
@@ -387,7 +387,7 @@ Let's use our `req` (Request) to determine the country user came from - it provi
         ...
     };
 ```
-You can get more information regarding our `Request` at [[Custom Answers API|Custom-Answers-API]].
+You can get more information regarding our `Request` at [Custom Answers API](Custom-Answers-API#interfaces).
 
 In case the country is not determined we will use the global (world) CDN provider performance for the last hour.
 
@@ -508,7 +508,7 @@ function onRequest(req: IRequest, res: IResponse) {
 }
 ```
 ## Case 3: The Weighted Random Selection. <a name="case3"></a>
-In this example we will add 'weight' properties to our providers. We will also have the availability threshold and if all providers uptimes are less or equal to that (or only one provider 'passes' test) - will simply return the answer based on 'cname' related to the provider with the best uptime for the last hour. And if we have more than one provider with required availability - we will choose the answer based on the weighted random selection that will use our new 'weight' property.
+In this example we will add 'weight' properties to our providers. We will also have the availability threshold and if all providers uptimes are less or equal to that (or only one provider 'passes' test) - will simply return the answer based on 'cname' related to the provider with the best uptime for the last hour. And if we have more than one provider with required availability - we will choose the answer based on the weighted random selection that will use our new 'weight' property. We will use our [fetchCDN-functions](Custom-Answers-API#fetchcdnrumuptime) to get CDNs uptimes and performances.
 
 Our `configuration` goes first:
 ```typescript

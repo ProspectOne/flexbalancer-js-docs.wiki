@@ -1,10 +1,10 @@
 # Advanced Use Cases
 1. [Basic Structure.](#basic-structure)
 2. [Use Cases:](#use-cases)
-    * [Case 1: The Optimal Round Trip Time with The Sonar Availability.](#case1)
-    * [Case 2: The Performance with Penalty and Availability.](#case2)
-    * [Case 3: The Weighted Random Selection.](#case3)
-    * [Case 4: Multi Geo-Random with Monitor Overrides.](#case4)
+    * [Case 1: The Optimal Round Trip Time with The Sonar Availability.](Case-1)
+    * [Case 2: The Performance with Penalty and Availability.](Case-2)
+    * [Case 3: The Weighted Random Selection.](Case-3)
+    * [Case 4: Multi Geo-Random with Monitor Overrides.](Case-4)
 
 # Basic Structure <a name="basic-structure"></a>
 In fact, a Custom Answer Configuration structure does not have any strict rules. Below, we just describe the *recommended* structure, that, in our opinion, is the best one for a Custom Answer Script. So feel free to use your own approach, experiment and invent.

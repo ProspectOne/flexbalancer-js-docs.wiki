@@ -108,8 +108,8 @@ As we have mentioned, feel free to implement your own structure and solutions. T
 The Case: we have the bunch of answers, that are inspected by our previously created [Monitors](https://panel.perfops.net). 
 We need to get answer that has:
 * Corresponding Monitor online, 
-* CDN provider availability higher than 90%
-* The best CDN provider performance. 
+* CDN provider availability for the last hour higher than 90%
+* The best CDN provider performance for the last hour. 
 
 In case of all monitors are down it should simply return a random answer. And if all CDN uptimes are 'poor' it should fall back with the answer that has the highest provider uptime.
 
@@ -176,14 +176,14 @@ Well... bad thing happened and all our monitors are down. We can't determine the
         return;
     }
 ```
-If everything is fine and we have providers with working monitors - let's keep only those CDN providers that have availability more than 90 percent:
+If everything is fine and we have providers with working monitors - let's keep only those CDN providers that have availability more than 90 percent for the last hour:
 ```typescript
     // Filter the previously obtained result. Choose providers that have 'UPTIME' value more that threshold.
     const availableFilteredProviders = monitorFilteredProviders.filter(
         (provider) => fetchCdnRumUptime(provider.name) > availabilityThreshold
     );
 ```
-Everything is perfect, we have the list of CDN providers with good uptime, let's analyze their performance data and return the one with the lowest performance value as the answer. Remember - [the lower 'performance' value - the better](https://www.cdnperf.com/) - it represents value based on response time, so yes- we need the lowest one.
+Everything is perfect, we have the list of CDN providers with good uptime, let's analyze their performance data and return the one with the lowest performance value for the last hour as the answer. Remember - [the lower 'performance' value - the better](https://www.cdnperf.com/) - it represents value based on response time, so yes- we need the lowest one.
 ```typescript
     // If the filtered results list is not empty
     if (availableFilteredProviders.length) {
@@ -307,7 +307,7 @@ function onRequest(req: IRequest, res: IResponse) {
 }
 ```
 ## Case 2: The Performance with Penalty and Availability. <a name="case2"></a>
-The case: we need to select the answer with the best provider performance and uptime(availability) bigger than 97 percents. 
+The case: we need to select the answer with the best provider performance and uptime(availability) bigger than 97 percents (both for the last hour, as it is provided by `fetchCdnRumUptime` and `fetchCdnRumPerformance` functions). 
 
 We also want to apply penalty for the particular provider performance, making it bigger...
 
@@ -315,7 +315,7 @@ We also want to apply penalty for the particular provider performance, making it
 
 Well, it might happen that one of our CDN Providers has stable better performance statistics than others and thus always will be the only one selected, so all our 'balancing' with the single provider will make no sense. So we are going to apply 'penalty' - let's call it `padding` and worsen the performance results with the purpose to have our answers balanced.
 
-If all providers have 'low' availability - we will use the `default` provider.  
+If all providers have 'low' availability for the last hour - we will use the `default` provider.  
 
 First - our `configuration`:
 ```typescript
@@ -389,7 +389,7 @@ Let's use our `req` (Request) to determine the country user came from - it provi
 ```
 You can get more information regarding our `Request` at [[Custom Answers API|Custom-Answers-API]].
 
-In case the country is not determined we will use the global (world) CDN provider performance.
+In case the country is not determined we will use the global (world) CDN provider performance for the last hour.
 
 Now, let's get all CDN performances and apply the penalties. 
 ```typescript
@@ -490,7 +490,7 @@ function onRequest(req: IRequest, res: IResponse) {
         })
     );
 
-    // If we have a providers to choose from - choose the one with the best performance
+    // If we have a providers to choose from - choose the one with the best performance for the last hour
     if (providersPerformance.length) {
         decision = getLowestByProperty(providersPerformance, 'performance').provider;
         res.setAddr(decision.cname);
@@ -508,7 +508,7 @@ function onRequest(req: IRequest, res: IResponse) {
 }
 ```
 ## Case 3: The Weighted Random Selection. <a name="case3"></a>
-In this example we will add 'weight' properties to our providers. We will also have the availability threshold and if all providers uptimes are less or equal to that (or only one provider 'passes' test) - will simply return the answer based on 'cname' related to the provider with the best uptime. And if we have more than one provider with required availability - we will choose the answer based on the weighted random selection that will use our new 'weight' property.
+In this example we will add 'weight' properties to our providers. We will also have the availability threshold and if all providers uptimes are less or equal to that (or only one provider 'passes' test) - will simply return the answer based on 'cname' related to the provider with the best uptime for the last hour. And if we have more than one provider with required availability - we will choose the answer based on the weighted random selection that will use our new 'weight' property.
 
 Our `configuration` goes first:
 ```typescript
@@ -567,13 +567,13 @@ Then let's calculate the weight SUM of that 'available' providers from the list,
     // Calculate the total weight for available providers
     const totalWeight = getSumByProperty(availableProviders, 'weight');
 ```
-If all providers have 'bad' uptime, or the Sum of `available` providers = 0 - we will return the answer based on provider with the best uptime:
+If all providers have 'bad' uptime, or the Sum of `available` providers = 0 - we will return the answer based on provider with the best uptime for the last hour:
 ```typescript
     // If the filtered providers list is empty or total weight is less or equal to 0 - go with fallback option
     if (availableProviders.length === 0 || totalWeight <= 0) {
         // Create the map with 'uptime' value for each provider
         const CDNUptimeData = providers.map(
-            // uptime data for 10 minutes
+            // uptime data for the last hour
             (provider) => ({
                 provider,
                 uptime: fetchCdnRumUptime(provider.name)

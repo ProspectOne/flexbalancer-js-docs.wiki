@@ -1,6 +1,6 @@
 # Advanced Use Cases
 1. [Basic Structure.](#basic-structure)
-2. [Use Cases:](#use-cases)
+2. Use Cases:
     * [Case 1: The Optimal Round Trip Time with The Sonar Availability.](Case-1)
     * [Case 2: The Performance with Penalty and Availability.](Case-2)
     * [Case 3: The Weighted Random Selection.](Case-3)

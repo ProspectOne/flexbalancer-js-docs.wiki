@@ -4,7 +4,7 @@
 
 [[Tutorial|Tutorial]]
 
-[[Custom Answers API|Custom-Answers-API]]
+[[Custom Answers API:|Custom-Answers-API]]
 * [Interfaces](Custom-Answers-API#interfaces)
 * [Types](Custom-Answers-API#types)
 * [Functions](Custom-Answers-API#functions)

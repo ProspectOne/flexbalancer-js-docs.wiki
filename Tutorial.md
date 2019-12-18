@@ -40,7 +40,7 @@ const ipTo = '134.249.250.0';
 
 Let's presume that our current ip is at that range, so it should be processed by custom answer. You can use your own IP with own range, just be sure that your IP is in that range.
 
-So let's edit our 'onRequest' logic. We will use our predefined **isIpInRange(ip: TIp, startIp: TIp, endIp: TIp):boolean** function: 
+So let's edit our 'onRequest' logic. We will use our predefined **isIpInRange(ip: TIp, startIp: TIp, endIp: TIp):boolean** function, you can find out more about it at [Custom Answers API](Custom-Answers-API#isipinrange): 
 
 ```typescript
 function onRequest(req: IRequest, res: IResponse) {
@@ -114,7 +114,7 @@ lookupCity(ip: string) // We won't need this now. And in most cases we have that
 ...
 lookupCity(ip: string, target: number, threshold: number) // This is one we need
 ```
-You can find out more information in our documentation [[Custom Answers API|Custom-Answers-API]]
+You can find out more information in our documentation [Custom Answers API](Custom-Answers-API#lookupcity)
 
 First let's define the city and the answers:
 ```typescript

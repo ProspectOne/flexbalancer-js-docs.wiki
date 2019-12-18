@@ -255,7 +255,7 @@ function onRequest(req: IRequest, res: IResponse) {
 
 * **provider** - *(TCDNProvider)* - the provider alias, described at the `Types` section.
 
-Returns world uptime value for the particular CDN provider. 
+Returns world uptime value for the particular CDN provider. **The data is collected every minute for the last hour.**
 
 Example:
 
@@ -276,7 +276,7 @@ This function also accepts additional parameters `selector` and `identifier`:
 * **selector** - *(TLocationSelectorContinent | TLocationSelectorCountry | TLocationSelectorState)* - selector type, must be the same location type (continent, country or state) as the third param.
 * **identifier** - *(TContinent | TCountry | TState)* - the location ISO, described at `Types` section.
 
-Returns location-based uptime value for the particular CDN provider.
+Returns location-based uptime value for the particular CDN provider. **The data is collected every minute for the last hour.**
 
 Example:
 
@@ -293,7 +293,7 @@ function onRequest(req: IRequest, res: IResponse) {
 
 * **provider** - *(TCDNProvider)* - provider alias, described at `Types` section.
 
-Similar to the previous function but returns World RUM Performance value.
+Similar to the previous function but returns World RUM Performance value. **The data is collected every minute for the last hour.**
 
 Example:
 
@@ -314,7 +314,7 @@ This function also accepts additional parameters `selector` and `identifier`:
 * **selector** - *(TLocationSelectorContinent | TLocationSelectorCountry | TLocationSelectorState)* - selector type, must be the same location type (continent, country or state) as the third param.
 * **identifier** - *(TContinent | TCountry | TState)* - location ISO, described at `Types` section.
 
-Returns the location-based performance value. 
+Returns the location-based CDN performance value. **The data is collected every minute for the last hour.**
 
 Example:
 

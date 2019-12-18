@@ -742,7 +742,7 @@ const configuration = {
 ```
 We have defined three answer providers, created sets for two countries (Poland and Japan), at `countriesAnswersSets` assigned two of our answer candidate 'names' to Poland and one - to Japan. We have added that mentioned above boolean property `requireMonitorData` and set it to 'false' for our example. 
 
-Now we add one our 'common' function for random:
+Now we add one our 'common' function for random element:
 ```typescript
 /**
  * Picks random item from array of items
@@ -763,7 +763,7 @@ const isProperCandidate = (candidate, requireMonitorData) => {
     return !requireMonitorData;
 };
 ```
-Now let's our logic inside `onResponse` (Main) function.
+Now let's implement our logic inside `onResponse` (Main) function.
 
 First, we parse our `configuration` and try to determine the user country:
 ```typescript

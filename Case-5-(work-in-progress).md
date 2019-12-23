@@ -117,7 +117,16 @@ function calculateTotalScore(
 }
 ```
 We will also add our common `getHighest` and `getRandom` functions.
-
+```typescript
+/**
+ * Pick highest value from given array of numbers
+ */
+const getHighest = (array: number[]): number => array.indexOf(Math.max(...array));
+/**
+ * Pick random element from given array of type
+ */
+const getRandom = <T>(items:T[]):T =>  items[Math.floor(Math.random() * items.length)];
+```
 
 Now, our logic. First let's parse our configuration, get the user location and filter all providers, removing those with no continent and 'bad' uptime:
 ```typescript
@@ -132,7 +141,45 @@ Now, our logic. First let's parse our configuration, get the user location and f
                 fetchCdnRumUptime(provider.name)) > availabilityThreshold // uptime data for 60 minutes
     );
 ```  
-
+If they are all 'bad' - let's pick a random one as an answer:
+```typescript
+    // Return random provider from available.
+    if (!availableProviders.length) { // availableProviders
+        response.setAddr(getRandom(providers).cname);
+        response.setTTL(defaultTtl);
+        return;
+    }
+```
+If we have the array of providers - let's get performances for the every available provider:
+```typescript
+    // Else create array with performance data for each provider
+    const cdnPerformanceData = availableProviders.map(
+        (provider) => ({
+            provider,
+            perf:
+                continent &&
+                fetchCdnRumPerformance(provider.name, 'continent', continent) ||
+                fetchCdnRumPerformance(provider.name)
+        })
+    );
+```
+And use our Total Score function to get score per provider:
+```typescript
+    // Calculate total score by
+    const totalScores = calculateTotalScore(
+        cdnPerformanceData,
+        rankPlatforms(cdnPerformanceData),
+        request.location.continent
+    );
+```
+And finally - return the best one:
+```typescript
+    // Return as default, provider with highest score
+    response.setAddr(cdnPerformanceData[getHighest(totalScores)].provider.cname);
+    response.setTTL(defaultTtl);
+    return;
+```
+Here we go. **Our script looks like**:
 ```typescript
 // Main configuration
 const configuration = {

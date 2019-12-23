@@ -67,12 +67,71 @@ const configuration = {
     availabilityThreshold: 80 // Board value for providers 'Uptime' to compare with
 };
 ```
-Round Trip Time set to default profile.
+Notice that we have three types of profile, the values represent `ratio` that we use for the platroms ranking. In our example we will use Round Trip Time based set as the default profile.
 
-Functions:
+Now let's prepare the function for platforms ranking. We will find the best CDN performance (minimal), and calculate rank based on formula `floor((best_performance / current_cdn_performance) * 1000) * profile_ratio`:
 ```typescript
-//
+/**
+ * Generates rank by performance data
+ */
+function rankPlatforms(cdnPerformanceData) {
+    // Get array of all providers and rtt in milliseconds
+    // for each one.
+    const maxPoints = 1000;
+    const min = Math.min(...cdnPerformanceData.map((item) => item.perf));
+    const {  profiles, defaultProfile } = configuration;
+
+    // Score is not based on the range, so I don't expect scores of 0 (which makes the weights in the next step more effective)
+    // For RTT
+    // 1000 for min, x for max
+    return cdnPerformanceData.map((provider): number => {
+        if (provider.perf <= 0) {
+            return 0;
+        }
+        const flooredPoints = Math.floor((min / provider.perf) * maxPoints);
+        return flooredPoints * profiles[defaultProfile];
+    });
+}
+
 ```
+And total score formula that will use preferredMarket value for particular continent:
+```typescript
+/**
+ * Calculate Total Score from given score and data
+ */
+function calculateTotalScore(
+    cdnPerformanceData,
+    scores: number[],
+    continent?: TContinent,
+): number[] {
+    return cdnPerformanceData.map((provider, index) => {
+        let totalScore = scores[index];
+
+        // apply pricing penalties / boosts for (non) EU/NA traffic
+        if (continent && provider.provider.preferredMarkets[continent]) {
+            totalScore *= provider.provider.preferredMarkets[continent];
+        }
+
+        return totalScore;
+    });
+}
+```
+We will also add our common `getHighest` and `getRandom` functions.
+
+
+Now, our logic. First let's parse our configuration, get the user location and filter all providers, removing those with no continent and 'bad' uptime:
+```typescript
+    const { providers, defaultTtl, availabilityThreshold } = configuration;
+    const { continent } = request.location;
+
+    // Filter providers by uptime more the
+    const availableProviders = providers.filter(
+        (provider) =>
+            (continent &&
+                fetchCdnRumUptime(provider.name, 'continent', continent) ||
+                fetchCdnRumUptime(provider.name)) > availabilityThreshold // uptime data for 60 minutes
+    );
+```  
 
 ```typescript
 // Main configuration

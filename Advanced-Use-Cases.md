@@ -1,7 +1,7 @@
 # Advanced Use Cases
 1. [Basic Structure.](#basic-structure)
 2. Use Cases:
-    * [Case 1: The Optimal Round Trip Time with The Sonar Availability.](Case-1)
+    * [Case 1: The Optimal Round Trip Time with The Monitor Availability.](Case-1)
     * [Case 2: The Performance with Penalty and Availability.](Case-2)
     * [Case 3: The Weighted Random Selection.](Case-3)
     * [Case 4: Multi Geo-Random with Monitor Overrides.](Case-4)
@@ -104,7 +104,7 @@ function onRequest(req: IRequest, res: IResponse) {
 As we have mentioned, feel free to implement your own structure and solutions. The only **the must** is  `onRequest(req: IRequest, res: IResponse)` (Main function) usage.
 
 # Use Cases: <a name="use-cases"></a> 
-## Case 1: The Optimal Round Trip Time with The Sonar Availability. <a name="case1"></a>
+## Case 1: The Optimal Round Trip Time with The Monitor Availability. <a name="case1"></a>
 
 The Case: we have the bunch of answers, that are inspected by our previously created [Monitors](https://panel.perfops.net/monitors). 
 We need to get answer that has:

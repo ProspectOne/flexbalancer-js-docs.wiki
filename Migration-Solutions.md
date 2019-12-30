@@ -1,4 +1,4 @@
-Sometimes we face a sitiations when a customer decides to migrate from one to another balancing system and he has a bunch of own scripts. And yes- those are to be rewritten to fit a new environment.
+Sometimes we face a sitiation when a customer decides to migrate from one to another balancing system and he has a bunch of own scripts. And yes - all those are to be changed to fit a new environment.
 
 We have prepared a couple of script samples rewritten for the PerfOps Custom Answers Environment. The cases are quite typical so you might find those useful.
 

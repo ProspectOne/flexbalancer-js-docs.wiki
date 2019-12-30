@@ -1,6 +1,6 @@
 Sometimes we face a sitiation when a customer decides to migrate from one to another balancing system and he has a bunch of own scripts. And yes - all those are to be changed to fit a new environment.
 
-We have prepared a couple of script samples rewritten for the PerfOps Custom Answers Environment. The cases are quite typical so you might find those useful.
+We have prepared a couple of script samples rewritten for the PerfOps Custom Answers Environment and also turned those to 'step-by-step tutorial' format to make script logic more clear. The cases are quite typical so you might find those useful.
 
 * [Solution 1: The Optimal Round Trip Time with The Monitor Availability.](Solution-1)
 * [Solution 2: The Performance with Penalty and Availability.](Solution-2)

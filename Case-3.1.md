@@ -17,31 +17,33 @@ const configuration = {
         }
     ],
     defaultProvider: 'jsdelivr-cdn', // Use If no country match
-    defaultTtl: 20 // The DNS TTL to be applied to DNS responses in seconds.
+    defaultTtl: 20, // The DNS TTL to be applied to DNS responses in seconds.
+    fallBack: 'www.baz.com'
 };
 
-
 function onRequest(req: IRequest, res: IResponse) {
-    const { providers, defaultProvider, defaultTtl } = configuration;
+    const { providers, defaultProvider, defaultTtl,fallBack } = configuration;
 
-    let defaultCandidate = providers.filter(
+    let defaultCandidate = providers.find(
         (provider) => provider.name == defaultProvider
     );
 
+    let defaultAnswer = (defaultCandidate) ? defaultCandidate.cname : fallBack;
+
     if (!req.location.country) {
-        res.setAddr(defaultCandidate[0].cname);
+        res.setAddr(defaultAnswer);
         res.setTTL(defaultTtl);
     return;
     }
 
-    let candidate = providers.filter(
+    let candidate = providers.find(
         (provider) => provider.iso == req.location.country 
     );
 
-    if (!candidate.length) {
-        res.setAddr(defaultCandidate[0].cname)
+    if (!candidate) {
+        res.setAddr(defaultAnswer)
     } else {
-        res.setAddr(candidate[0].cname);
+        res.setAddr(candidate.cname);
     }
 
     res.setTTL(defaultTtl);

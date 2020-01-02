@@ -21,3 +21,79 @@ const configuration = {
     defaultTtl: 20 // The DNS TTL to be applied to DNS responses in seconds.
 };
 ```
+As far as we need the lowest (the fastest response) performance value - let's add appropriate functions:
+```typescript
+/**
+ * Returns index of lowest number in array
+ */
+const getLowest = (array: number[]): number => array.indexOf(Math.min(...array));
+/**
+ * Picks item with lowest value in property
+ */
+const getLowestByProperty = <T>(array: T[], property):T => array[getLowest(array.map(item => item[property]))];
+```
+Now, time for our main `onRequest` function. Let's parse the configuration and get performances for our providers:
+```typescript
+function onRequest(req: IRequest, res: IResponse) {
+    const { providers, defaultTtl } = configuration;
+
+    // get Providers performances
+    const perfProvidersData = providers.map(
+        (provider) => ({
+            provider,
+            perf: fetchCdnRumPerformance(provider.name)
+        })
+    );
+    ...
+}
+```
+And all you have to do now - retreive the provider with the lowest performance value, get `cname` for the answer and finish our script:
+```typescript
+    res.setAddr(getLowestByProperty(perfProvidersData, 'perf').provider.cname);
+    res.setTTL(defaultTtl);
+    return;
+```
+And that's it! Quite simple but very useful. Here is the whole script code:
+
+```typescript
+const configuration = {
+    /** List of  providers configuration*/
+    providers: [
+        {
+            name: ('jsdelivr-cdn' as TCDNProvider), // CDN Provider alias to work with
+            cname: 'www.foo.com' // cname to pick as a result
+        },
+        {
+            name: ('cloudflare' as TCDNProvider),
+            cname: 'www.bar.com'
+        }
+    ],
+    defaultTtl: 20 // The DNS TTL to be applied to DNS responses in seconds.
+};
+
+/**
+ * Returns index of lowest number in array
+ */
+const getLowest = (array: number[]): number => array.indexOf(Math.min(...array));
+/**
+ * Picks item with lowest value in property
+ */
+const getLowestByProperty = <T>(array: T[], property):T => array[getLowest(array.map(item => item[property]))];
+
+function onRequest(req: IRequest, res: IResponse) {
+    const { providers, defaultTtl } = configuration;
+
+    // get Providers performances
+    const perfProvidersData = providers.map(
+        (provider) => ({
+            provider,
+            perf: fetchCdnRumPerformance(provider.name)
+        })
+    );
+
+    res.setAddr(getLowestByProperty(perfProvidersData, 'perf').provider.cname);
+    res.setTTL(defaultTtl);
+    return;
+}
+```
+

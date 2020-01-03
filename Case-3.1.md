@@ -2,7 +2,7 @@
 
 The Case: User has different providers for 2 regions - using 1 CDN for the USA and another CDN for the rest of the world.
 
-First of all let's create our `configuration`. We will add `iso` property for the provider that needs to be used in case the user requested from the USA. We will also set properties for the default provider and fallback (we have default provider in our sample, but in your case you may not have one and want to use a fallback).
+First of all let's create our `configuration`. We will add an `iso` property for the provider that needs to be used in case the user 'came' from the particular country. We will also set properties for the default provider and fallback (we have set the default provider in our sample, but in your case you may not have one and want to use a fallback).
 ```typescript
 const configuration = {
     /** List of  providers configuration*/
@@ -22,10 +22,10 @@ const configuration = {
     fallBack: 'www.baz.com'
 };
 ```
-We  do not need any special functions here so let's proceed to onRequest, parse the configuration and determine the default answer candidate:
+We do not need any special functions here, so let's proceed to onRequest, parse the configuration and determine the default answer candidate:
 ```typescript
 function onRequest(req: IRequest, res: IResponse) {
-    const { providers, defaultProvider, defaultTtl,fallBack } = configuration;
+    const { providers, defaultProvider, defaultTtl, fallBack } = configuration;
 
     // Select default candidate from providers list
     let defaultCandidate = providers.find(
@@ -34,7 +34,7 @@ function onRequest(req: IRequest, res: IResponse) {
     ...
 }
 ```
-We have default provider (that is used for all countries other than the USA) in our configuration, but in case you are not going to have it - let's set a fallback and prepare the default response:
+We have the default provider (that is used for all countries other than the USA) in our configuration example, but in case you are not going to have it - let's set a fallback and prepare the default response:
 ```typescript
     // Set default answer
     let defaultAnswer = (defaultCandidate) ? defaultCandidate.cname : fallBack;
@@ -75,7 +75,7 @@ const configuration = {
 };
 
 function onRequest(req: IRequest, res: IResponse) {
-    const { providers, defaultProvider, defaultTtl,fallBack } = configuration;
+    const { providers, defaultProvider, defaultTtl, fallBack } = configuration;
 
     // Select default candidate from providers list
     let defaultCandidate = providers.find(

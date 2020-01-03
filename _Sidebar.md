@@ -11,6 +11,7 @@
 
 [[Advanced Use Cases:|Advanced-Use-Cases]]
 * [[Case 1.1: Provider Availability with Weights.|Case-1.1]]
+* [[Case 1.2: Availability based on Monitor Uptime.|Case-1.2]]
 
 [[Migration Solutions:|Migration-Solutions]]
 

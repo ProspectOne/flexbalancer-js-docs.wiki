@@ -10,12 +10,12 @@ const configuration = {
         {
             name: ('jsdelivr-cdn' as TCDNProvider), // CDN Provider alias to work with
             cname: 'www.foo.com', // cname to pick as a result
-            weight: 50 // 
+            weight: 60 // 
         },
         {
             name: ('cloudflare' as TCDNProvider),
             cname: 'www.bar.com',
-            weight: 30
+            weight: 40
         }
     ],
     defaultTtl: 20 // The DNS TTL to be applied to DNS responses in seconds.

@@ -12,6 +12,7 @@
 [[Advanced Use Cases:|Advanced-Use-Cases]]
 * [[Case 1.1: Provider Availability with Weights.|Case-1.1]]
 * [[Case 1.2: Availability based on Monitor Uptime.|Case-1.2]]
+* [[Case 2.1: Balancing based on the CDN with the better Performance.|Case-2.1]]
 
 [[Migration Solutions:|Migration-Solutions]]
 

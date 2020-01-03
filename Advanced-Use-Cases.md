@@ -104,4 +104,6 @@ As we have mentioned, feel free to implement your own structure and solutions. T
 **The Case**: A customer uses 2+ CDN providers. A user is directed to the CDN that is available at a given point in time. If both CDNs are available the decision is based on weight. [Go to the Use Case](Case-1.1)
 ## Case 1.2: Availability based on Monitor Uptime. <a name="case1.2"></a>
 **The Case**: A customer uses 2+ nodes, monitored by [PerfOps Monitoring Feature](https://panel.perfops.net/monitors). A user is directed to the node that has the best Monitor Uptime at a given point in time. If both Monitors are down returns random answer. [Go to the Use Case](Case-1.2)
+## Case 2.1: Balancing based on the CDN with the better Performance <a name="case2.1"></a>
+The Case: A customer uses 2+ CDN providers. Their user is simply balanced to the better performing one. [Go to the Use Case](Case-2.1)
 ## Advanced Use Cases coming soon!

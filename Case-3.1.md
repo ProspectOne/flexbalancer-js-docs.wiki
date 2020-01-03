@@ -24,29 +24,26 @@ const configuration = {
 function onRequest(req: IRequest, res: IResponse) {
     const { providers, defaultProvider, defaultTtl,fallBack } = configuration;
 
+    // Select default candidate from providers list
     let defaultCandidate = providers.find(
         (provider) => provider.name == defaultProvider
     );
 
+    // Set default answer
     let defaultAnswer = (defaultCandidate) ? defaultCandidate.cname : fallBack;
-
-    if (!req.location.country) {
-        res.setAddr(defaultAnswer);
-        res.setTTL(defaultTtl);
-    return;
-    }
-
-    let candidate = providers.find(
-        (provider) => provider.iso == req.location.country 
-    );
-
-    if (!candidate) {
-        res.setAddr(defaultAnswer)
-    } else {
-        res.setAddr(candidate.cname);
-    }
-
+    res.setAddr(defaultAnswer);
     res.setTTL(defaultTtl);
+
+    // Check if user country is determined and has corresponding provider
+    if (req.location.country) {
+        let candidate = providers.find(
+            (provider) => provider.iso == req.location.country 
+        );
+
+        if (candidate) {
+            res.setAddr(candidate.cname);
+        }
+    }
     return;
 }
 ```

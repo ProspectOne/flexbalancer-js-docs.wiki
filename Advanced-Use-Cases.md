@@ -1,5 +1,6 @@
 # Advanced Use Cases
 1. [Basic Structure.](#basic-structure)
+2. [Use Cases.](#use-cases)
 
 # Basic Structure <a name="basic-structure"></a>
 In fact, a Custom Answer Configuration structure does not have any strict rules. Below, we just describe the *recommended* structure, that, in our opinion, is the best one for a Custom Answer Script. So feel free to use your own approach, experiment and invent.
@@ -98,4 +99,7 @@ function onRequest(req: IRequest, res: IResponse) {
 ``` 
 As we have mentioned, feel free to implement your own structure and solutions. The only **the must** is  `onRequest(req: IRequest, res: IResponse)` (Main function) usage.
 
+# Use Cases <a name="use-cases"></a>
+## Case 1.1: Provider Availability with Weights. <a name="case1.1"></a>
+The Case: A customer uses 2+ CDN providers. A user is directed to the CDN that is available at a given point in time. If both CDNs are available the decision is based on weight. [Go to the Use Case](Case-1.1)
 ## Advanced Use Cases coming soon!

@@ -101,5 +101,7 @@ As we have mentioned, feel free to implement your own structure and solutions. T
 
 # Use Cases <a name="use-cases"></a>
 ## Case 1.1: Provider Availability with Weights. <a name="case1.1"></a>
-The Case: A customer uses 2+ CDN providers. A user is directed to the CDN that is available at a given point in time. If both CDNs are available the decision is based on weight. [Go to the Use Case](Case-1.1)
+**The Case**: A customer uses 2+ CDN providers. A user is directed to the CDN that is available at a given point in time. If both CDNs are available the decision is based on weight. [Go to the Use Case](Case-1.1)
+## Case 1.2: Availability based on Monitor Uptime. <a name="case1.2"></a>
+**The Case**: A customer uses 2+ nodes, monitored by [PerfOps Monitoring Feature](https://panel.perfops.net/monitors). A user is directed to the node that has the best Monitor Uptime at a given point in time. If both Monitors are down returns random answer. [Go to the Use Case](Case-1.2)
 ## Advanced Use Cases coming soon!

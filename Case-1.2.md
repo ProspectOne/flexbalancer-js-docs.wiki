@@ -37,7 +37,7 @@ const getHighest = (array: number[]): number => array.indexOf(Math.max(...array)
  */
 const getHighestByProperty = <T>(array: T[], property):T => array[getHighest(array.map(item => item[property]))];
 ```
-Let's proceed to `onRequest`. We will use [fetchMonitorUptime](Custom-Answers-API#fetchmonitoruptime) and [isMonitorOnline](Custom-Answers-API#ismonitoronline) functions, provided by PerfOps that determines particular monitor availability and uptime value.
+Let's proceed to `onRequest`. We will use [fetchMonitorUptime](Custom-Answers-API#fetchmonitoruptime) and [isMonitorOnline](Custom-Answers-API#ismonitoronline) functions, provided by PerfOps that determine particular monitor availability and uptime value.
 ```typescript
 function onRequest(req: IRequest, res: IResponse) {
     const { providers, defaultTtl, availabilityThreshold } = configuration;

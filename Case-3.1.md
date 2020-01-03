@@ -22,7 +22,7 @@ const configuration = {
     fallBack: 'www.baz.com'
 };
 ```
-We do not need any special functions here, so let's proceed to onRequest, parse the configuration and determine the default answer candidate:
+We do not need any special functions here, so let's proceed with `onRequest`, parse the configuration and determine the default answer candidate:
 ```typescript
 function onRequest(req: IRequest, res: IResponse) {
     const { providers, defaultProvider, defaultTtl, fallBack } = configuration;

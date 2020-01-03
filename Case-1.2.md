@@ -1,4 +1,4 @@
-## Case 1.2: Provider Availability with Weights. <a name="case1.2"></a>
+## Case 1.2: Availability based on Monitor Uptime. <a name="case1.2"></a>
 
 The Case: A customer uses 2+ nodes, monitored by [PerfOps Monitoring Feature](https://panel.perfops.net/monitors). A user is directed to the node that has the best Monitor Uptime at a given point in time. If both Monitors are down returns random answer.
 
@@ -37,21 +37,20 @@ function onRequest(req: IRequest, res: IResponse) {
     const monitorFilteredProviders = providers.filter(
         (provider) => isMonitorOnline(provider.monitorId)
     );
-    // If all monitors states are 'DOWN', choose random provider.
+    // If all monitors states are 'DOWN', choose random answer.
     if (monitorFilteredProviders.length === 0) {
         res.setAddr(providers[Math.floor(Math.random() * providers.length)].cname);
         res.setTTL(defaultTtl);
         return;
     }
-    // Create array map with the performance data for each provider we have in the results list
+    // Create array map with the monitored uptime for each answer we have in the results list
     const perfProvidersData = monitorFilteredProviders.map(
         (provider) => ({
             provider,
             uptime: fetchMonitorUptime(provider.monitorId)
         })
     );
-        // Set the response TTL to the defaultTtl, select the provider with the best (lowest) performance value
-        // and set the response Address to the cname associated with that provider
+        // Set the response TTL to the defaultTtl, select the answer with the best monitor uptime
     res.setAddr(getHighestByProperty(perfProvidersData, 'uptime').provider.cname);
     res.setTTL(defaultTtl);
     return;

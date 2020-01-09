@@ -1,8 +1,8 @@
 # Basic Use Cases
-1. [Basic Structure.](#basic-structure)
+1. [Main Structure.](#basic-structure)
 2. [Use Cases.](#use-cases)
 
-# Basic Structure <a name="basic-structure"></a>
+# Main Structure <a name="basic-structure"></a>
 In fact, a Custom Answer Configuration structure does not have any strict rules. Below, we just describe the *recommended* structure, that, in our opinion, is the best one for a Custom Answer Script. So feel free to use your own approach, experiment and invent.
 
 A typical Custom Answer has three 'sections':

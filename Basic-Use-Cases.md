@@ -1,4 +1,4 @@
-# Advanced Use Cases
+# Basic Use Cases
 1. [Basic Structure.](#basic-structure)
 2. [Use Cases.](#use-cases)
 
@@ -108,4 +108,6 @@ As we have mentioned, feel free to implement your own structure and solutions. T
 The Case: A customer uses 2+ CDN providers. Their user is simply balanced to the better performing one. [Go to the Use Case](Case-2.1)
 ## Case 3.1: Geolocation with excluded country <a name="case3.1"></a>
 The Case: User has different providers for 2 regions - using 1 CDN for the USA and another CDN for the rest of the world. [Go to the Use Case](Case-3.1)
-## More Advanced Use Cases coming soon!
+## Case 3.2: The specific answer for the specific region <a name="case3.2"></a>
+The Case: User has different CDN provider for each continent, we need to set corresponding answer or fallback if continent is not determined.[Go to the Use Case](Case-3.2)
+## More Use Cases coming soon!

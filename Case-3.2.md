@@ -7,7 +7,7 @@ We have the special type for continents that represent their ISO codes:
 ```typescript
 declare type TContinent = 'AF' | 'AS' | 'EU' | 'NA' | 'OC' | 'SA';
 ```
-We add an `iso` property for the provider that determines the continent for the answer and also set our fallback answer.
+We add an `iso` property for the provider that assigns the continent for the answer and also set our fallback answer.
 ```typescript
 const configuration = {
     /** List of  providers configuration*/

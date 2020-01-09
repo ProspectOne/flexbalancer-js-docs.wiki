@@ -58,7 +58,7 @@ function onRequest(req: IRequest, res: IResponse) {
     ...
 }
 ```
-The rest of the code is almost the same as at the previous sample, we just check if the user continent was determined and if it is - set answer to the corresponding one:
+The rest of the code is almost the same as at the previous sample, we just check if the user continent was recognized and if it is - set answer to the corresponding one:
 ```typescript
     // Check if user continent is determined and select corresponding answer
     if (req.location.continent) {

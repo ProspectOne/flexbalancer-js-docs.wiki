@@ -1,6 +1,6 @@
 ## Case 3.2: The specific answer for the specific region <a name="case3.2"></a>
 
-The Case: User has different CDN provider for each continent, corresponding answer or fallback if continent is not determined.
+The Case: User has different CDN provider for each continent, we need to set corresponding answer or fallback if continent is not determined.
 
 This case is quite similar to the previous one, First of all let's create our `configuration`. 
 We have the special type for continents that represent their ISO codes:

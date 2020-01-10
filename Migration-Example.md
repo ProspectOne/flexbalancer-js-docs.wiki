@@ -1,5 +1,5 @@
 # IN PROGRESS
-## Case 5: The Performance-Based Answer with Preferred Market Weights
+## The Performance-Based Answer with Preferred Market Weights
 
 The Case: we have a set of answers with CDN providers. Each provider in our set has special `weigth` number for every continent, that determines the location preferences for that particular provider. For example, we want the users from Europe get preferred (so appear more oftenly) answer from `CDN provider 1`, and users from South America should preferrably get answer from `CDN Provider 2`.
 

@@ -1,4 +1,4 @@
-We have prepared a couple of advanced script samples and explained those using 'step-by-step tutorial' format to make script logic more clear. We also have used the recommended structure we have described at [Basic Structure](Advanced-Use-Cases#basic-structure) section of [Advanced Use Cases](Advanced-Use-Cases) for that scripts. The cases are quite typical so you might find those useful.
+We have prepared a couple of advanced script samples and explained those using 'step-by-step tutorial' format to make script logic more clear. We also have used the recommended structure we have described at [Main Structure](Basic-Use-Cases#basic-structure) section of [Basic Use Cases](Basic-Use-Cases) for that scripts. The cases are quite typical so you might find those useful.
 
 * [Solution 1: The Optimal Round Trip Time with The Monitor Availability.](Solution-1)
 * [Solution 2: The Performance with Penalty and Availability.](Solution-2)

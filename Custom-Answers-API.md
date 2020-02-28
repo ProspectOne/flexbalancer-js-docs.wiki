@@ -665,7 +665,7 @@ Example:
 ```typescript
 function onRequest(req: IRequest, res: IResponse) {
     let asnInfo = lookupAsn(req.ip);
-    if(asnInfo && asnInfo.autonomousSystemNumber == 'AS15169') {
+    if(asnInfo && asnInfo.autonomousSystemNumber === 15169) {
         ...​
         return;
     }

@@ -33,3 +33,14 @@ const configuration = {
 ```
 We simply list our providers candidates, their [TCDNProvider-type](Custom-Answers-API#tcdnprovider) names and the desired answers.
 
+Then, we define our functions, we need those to determine the lowest array index and the lowest property (it will be `performance`, remember, [The lower value - the better performance.](https://www.cdnperf.com/))
+```typescript
+/**
+ * Returns index of lowest number in array
+ */
+const getLowest = (array: number[]): number => array.indexOf(Math.min(...array));
+/**
+ * Picks item with lowest value in property
+ */
+const getLowestByProperty = <T>(array: T[], property):T => array[getLowest(array.map(item => item[property]))];
+```

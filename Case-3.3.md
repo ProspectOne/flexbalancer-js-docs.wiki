@@ -56,7 +56,7 @@ function onRequest(req: IRequest, res: IResponse) {
         country = countryInfo.isoCode;
     }
 ```
-Now, let's get the array of objects with our providers and their performance. If country is not null - we will get CDN RUM performance per provider for that country, otherwise we use the world RUM performance. In both cases we use [fetchCdnRumPerformance function](Custom-Answers-API#fetchcdnrumperformance) can take either one argument for the world performance, or three arguments for a particular location performance.
+Now, let's get the array of objects with our providers and their performance. If country is not null - we will get CDN RUM performance per provider for that country, otherwise we use the world RUM performance. In both cases we use [fetchCdnRumPerformance function](Custom-Answers-API#fetchcdnrumperformance) that can take either one argument for the world performance, or three arguments for a particular location performance.
 ```typescript
     // get Providers performances
     const perfProvidersData = providers.map(

@@ -44,7 +44,8 @@ const getLowest = (array: number[]): number => array.indexOf(Math.min(...array))
  */
 const getLowestByProperty = <T>(array: T[], property):T => array[getLowest(array.map(item => item[property]))];
 ```
-Now, the `main` part, our `onRequest` block. Let's parse the configuration, try to figure out user country with PerfOps [lookupCountry function](Custom-Answers-API#lookupcountry), and if it is set - get ISO code of that country. Notice, that in some cases country can not be determined, so let's also declare that `country` variable that will either contain ISO code or be `null`. 
+Now, the `main` part, our `onRequest` block.
+Let's parse the configuration, try to figure out user country with PerfOps [lookupCountry function](Custom-Answers-API#lookupcountry), and if it is set - get ISO code of that country. Notice, that in some cases country can not be determined, so let's also declare that `country` variable that will either contain ISO code or be `null`. 
 
 ```typescript
 function onRequest(req: IRequest, res: IResponse) {

@@ -76,7 +76,7 @@ And the last touch: we get the `cname` for the best-performance-provider and set
     return;
 ```
 
-The whole script looks like:
+**The whole script looks like:**
 
 ```typescript
 const configuration = {

@@ -55,7 +55,7 @@ function onRequest(req: IRequest, res: IResponse) {
         country = countryInfo.isoCode;
     }
 ```
-Now, let's get the array of objects with our providers and their performance. If country is not null - we will get CDN RUM performance per provider for that country, otherwise we use the world RUM performance. In both cases we use [fetchCdnRumPerformance function](Custom-Answers-API#fetchcdnrumperformance) can take either one argument for world data, or three arguments for a particular location data.
+Now, let's get the array of objects with our providers and their performance. If country is not null - we will get CDN RUM performance per provider for that country, otherwise we use the world RUM performance. In both cases we use [fetchCdnRumPerformance function](Custom-Answers-API#fetchcdnrumperformance) can take either one argument for the world performance, or three arguments for a particular location performance.
 ```typescript
     // get Providers performances
     const perfProvidersData = providers.map(
@@ -68,10 +68,15 @@ Now, let's get the array of objects with our providers and their performance. If
     );
 ```
 
+And the last touch: we get the `cname` for the best-performance-provider and set it as our `answer`. **That's it!** 
+```typescript
+    const {provider} = getLowestByProperty(perfProvidersData, 'perf');
+    res.setAddr(provider.cname);
+    res.setTTL(defaultTtl);
+    return;
+```
 
-
-
-
+The whole script looks like:
 
 ```typescript
 const configuration = {
@@ -125,8 +130,8 @@ function onRequest(req: IRequest, res: IResponse) {
             fetchCdnRumPerformance(provider.name)
         })
     );
-    const {provider, perf} = getLowestByProperty(perfProvidersData, 'perf');
-    res.setAddr(`${country}.${perf}.${provider.cname}`);
+    const {provider} = getLowestByProperty(perfProvidersData, 'perf');
+    res.setAddr(provider.cname);
     res.setTTL(defaultTtl);
     return;
 }

@@ -140,7 +140,7 @@ declare type TState = 'AL' | 'AK' | 'AZ' | 'AR' | 'CA' ...  'WI' | 'WY';
 ```
 See [US-states ISO codes on Wikipedia](https://en.wikipedia.org/wiki/ISO_3166-2:US#Current_codes) for the full list.
 ***
-**TCDNProvider**
+**TCDNProvider** <a name="tcdnprovider"></a>
 
 This type represents the list of the CDN providers aliases:
 

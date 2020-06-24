@@ -1,4 +1,4 @@
-## Case 3.3 Pick the best performance provider for user country <a name="case3.3"></a>
+## Case 3.3 Pick the best performance provider for visitor's country <a name="case3.3"></a>
 
 The Case. In fact, this is one of the most popular cases: select the CDN with the best performance for user's country. It is very useful and not complicated at all.
 

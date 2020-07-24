@@ -4,8 +4,6 @@
 
 [[Tutorial|Tutorial]]
 
-[[Logger Usage|Logger-Usage]]
-
 [[Custom Answers API:|Custom-Answers-API]]
 * [Interfaces](Custom-Answers-API#interfaces)
 * [Types](Custom-Answers-API#types)

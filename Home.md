@@ -16,6 +16,5 @@ With the Custom Code FlexBalancer feature you are able to write your own javascr
 * [[Use all benefits of Custom Answers API|Custom-Answers-API]]
 * [[Set up IDE text editor (VSCode)|Setting-up-VSCode]]
 * [[Basic Use Cases|Basic-Use-Cases]]
-* [[How to use Logger and PerfOps Raw logs|Logger-Usage]]
 * [[Advanced Solutions|Advanced-Solutions]]
 * [[Cedexis Migration Example|Cedexis-Migration-Example]]

@@ -25,6 +25,8 @@
 * [[Solution 3: The Weighted Random Selection.|Solution-3]]
 * [[Solution 4: Multi Geo-Random with Monitor Overrides.|Solution-4]]
 
+[How to use Logger?](https://perfops.net/support/flexbalancers/how-to-use-logger-for-custom-flexbalancers)
+
 [[Set up VSCode|Setting-up-VSCode]]
 
 [[Cedexis Migration Example|Cedexis-Migration-Example]]

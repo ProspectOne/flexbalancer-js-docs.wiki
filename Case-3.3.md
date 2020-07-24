@@ -72,7 +72,7 @@ Now, let's get the array of objects with our providers and their performance. If
 And the last touch: we get the `cname` for the best-performance-provider and set it as our `answer`. **That's it!** 
 ```typescript
     const {provider} = getLowestByProperty(perfProvidersData, 'perf');
-    res.setAddr(provider.cname);
+    res.setCNAMERecord(provider.cname);
     res.setTTL(defaultTtl);
     return;
 ```
@@ -132,7 +132,7 @@ function onRequest(req: IRequest, res: IResponse) {
         })
     );
     const {provider} = getLowestByProperty(perfProvidersData, 'perf');
-    res.setAddr(provider.cname);
+    res.setCNAMERecord(provider.cname);
     res.setTTL(defaultTtl);
     return;
 }

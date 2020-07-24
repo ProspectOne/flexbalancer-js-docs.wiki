@@ -4,6 +4,8 @@
 
 [[Tutorial|Tutorial]]
 
+[[Logger Usage|Logger-Usage]]
+
 [[Custom Answers API:|Custom-Answers-API]]
 * [Interfaces](Custom-Answers-API#interfaces)
 * [Types](Custom-Answers-API#types)
@@ -27,3 +29,6 @@
 [[Set up VSCode|Setting-up-VSCode]]
 
 [[Cedexis Migration Example|Cedexis-Migration-Example]]
+
+[How to test my FlexBalancer?](https://perfops.net/support/flexbalancers/how-to-test-my-flexbalancer)
+

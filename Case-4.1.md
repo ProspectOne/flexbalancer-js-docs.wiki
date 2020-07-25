@@ -6,7 +6,7 @@ So the list of countries and answers is placed on remote source as JSON file and
 
 The task is to write our script with the usage of some remote source for fetching that mentioned above answers list.
 
-We have prepared some demo JSON file `answers.json` with country-answer relations, and placed it at our repo as https://github.com/ProspectOne/flexbalancer-js-docs/blob/master/demo/answers.json,
+We have prepared some demo JSON file `answers.json` with country-answer relations, and placed it at https://perfops-rom.s3-eu-west-1.amazonaws.com/test.json,
 so it can be used for simple tests:
 ```json
 {
@@ -30,7 +30,7 @@ function onSetup():IApplicationConfig {
     return {
         remotes: {
             // Set up remote data source
-            'mydata': { url: 'https://github.com/ProspectOne/flexbalancer-js-docs/blob/master/demo/answers.json' }
+            'mydata': { url: 'https://perfops-rom.s3-eu-west-1.amazonaws.com/test.json' }
         }
     }
 }
@@ -84,7 +84,7 @@ function onSetup():IApplicationConfig {
     return {
         remotes: {
             // Set up remote data source
-            'mydata': { url: 'https://github.com/ProspectOne/flexbalancer-js-docs/blob/master/demo/answers.json' }
+            'mydata': { url: 'https://perfops-rom.s3-eu-west-1.amazonaws.com/test.json' }
         }
     }
 }

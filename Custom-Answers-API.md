@@ -134,7 +134,7 @@ The interface that `onSetup` function returns.
 declare interface IApplicationConfig {
     remotes?: {
         [key: string]: {
-            url: string
+            url: string;
             headers?: {
                 [key: string]: string;
             }
